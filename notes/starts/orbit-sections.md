@@ -138,7 +138,10 @@ short start. All others fail. The 133 successes give 21 different
 tables in this direction. Each was [already known to require
 separate blocks](../other-designs/near-mixtures.md#from-counts-to-blocks).
 In particular no round 5,002 on W has exactly six close matches
-including the identity. The printed 393 has twenty.
+including the identity. The printed 393 has twenty. The
+[other omission lists](../other-designs/close-matches.md#five-or-six-matches-including-the-identity)
+complete the proof that a different single-block design could have at
+most three close matches besides the identity.
 
 ## Reproduction
 

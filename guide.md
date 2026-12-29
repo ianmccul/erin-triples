@@ -116,7 +116,7 @@ alter twelve marks, allowing reversal for odd permutations.
 The next nearest changes 210. [Proof](notes/other-designs/near-actions.md) ·
 [Callings and checker](downloads/near-actions.zip)
 The [search for close matches](notes/other-designs/close-matches.md) shows that any
-different single-block design has at most five of those 5,039
+different single-block design has at most **three** of those 5,039
 changes of name within twelve marks. A single close [five-cycle](notes/starts/five-cycle.md)
 or seven-cycle already forces Weeks's design or its reverse.
 
