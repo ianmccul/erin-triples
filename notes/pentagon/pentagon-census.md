@@ -6,8 +6,9 @@
 
 **The known round 5,002s and open 5,039s share the design. The
 5,040s with singles include several other designs.** In the public
-Complib search of 29 December 2026, 80 entries used only ordinary
-Erin sixes, plains, bobs and `567` singles. Of these, **15** had the
+Complib search of 29 December 2026, 80 of the 89 entries titled
+*5040 Erin Triples* used only ordinary Erin sixes, plains, bobs and
+`567` singles. Of these, **15** had the
 sixes for Wren’s twenty passages. A further **45** had a pentagonal
 symmetry in the counts. The other **20** had neither.
 
@@ -134,8 +135,11 @@ and have no such passage.
 
 * **5,002.** All [2,670,882 round callings at Weeks’s counts and omissions](../missing-rows/shared-passages.md)
   have all twenty, including [Weeks’s 468](https://complib.org/composition/124721)
-  and the [393](../../callings/5002-393.txt). The 38 omissions themselves have no
-  nontrivial relabelling symmetry.
+  and the [393 after Weeks](https://complib.org/composition/175562).
+  The same twenty starting rows occur in both. Only one passage
+  keeps its [place in the calling](../../data/pentagon-positions.tsv),
+  beginning at `4261357` after seven changes. The 38 omissions
+  themselves have no nontrivial relabelling symmetry.
 * **5,039.** The [97,374,548 open callings counted](twenty-open.md)
   have all 320 sixes. In 48,549,436 the twenty passages are intact.
   In 48,825,112 a join breaks one. The possibility of a different
@@ -165,9 +169,9 @@ python3 -B python/pentagon_census.py FOLDER
 ~~~
 
 Save the pages of the [public search](https://api.complib.org/composition/search?title=Erin%20Triples&stage=7&page=1)
-as `c1.json`, `c2.json` and so on. There were 328 entries on 14
+as `c1.json`, `c2.json` and so on. There were 329 entries on 14
 pages. Take lengths of 4,900 and above, omitting two spliced entries
-and one Erin Minimus title. That leaves 96 entries with method ID
+and one Erin Minimus title. That leaves 97 entries with method ID
 27984. Put their row files alongside the pages, for example
 [161968rows.json](https://api.complib.org/composition/161968/rows).
 The [table](../../data/pentagon-census.tsv) lists all the IDs. The checker reads

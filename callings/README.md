@@ -36,7 +36,7 @@ the five internal changes for the last dash. Expect `2143765`.
 The usual start has a decision at rounds. Some examples move it by
 one, two or three changes. Follow the instructions on each sheet.
 
-- [393 after Richard Weeks](5002-393.txt) · [Complib grid](../data/5002-393-complib.tsv) · [Note for the entry](5002-393-note.txt)
+- [393 after Richard Weeks](5002-393.txt) · [Complib 175562](https://complib.org/composition/175562) · [Complib grid](../data/5002-393-complib.tsv) · [Note for the entry](5002-393-note.txt)
 - [Another 393](5002-second-393.txt) · [The reverse direction](5002-reversed.txt) · [Which rows are omitted?](../notes/missing-rows/different-5002.md)
 - [393](5002-shared-393.txt) and [447](5002-shared-447.txt) differing at every changeable link · [Comparison](../notes/missing-rows/shared-passages.md)
 - [Seven examples as strings of P and B](5002-openings.txt), including Richard Weeks’s original 468

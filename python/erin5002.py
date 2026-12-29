@@ -7,6 +7,7 @@ The reduced calling and the 40 answers are not inputs to the search.
 
     python3 -B erin5002.py weeks.json > calling.tsv
     python3 -B erin5002.py --all > letters.txt
+    python3 -B erin5002.py weeks.json --check-393 175562.json 175562rows.json > calling.tsv
 
 See weeks-5002.md for the fixed-count proof. No global claim is made.
 """
@@ -259,6 +260,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('definition', type=Path, nargs='?')
     parser.add_argument('--rows', type=Path, help='Optional published rows of composition 124721')
+    parser.add_argument('--check-393', nargs=2, type=Path, metavar=('DEFINITION','ROWS'),
+                        help='Compare the result with both files from Complib 175562')
     parser.add_argument('--all', action='store_true', help='Print all 40 words instead of a grid')
     args = parser.parse_args()
     if args.definition:
@@ -273,6 +276,15 @@ def main():
     paths = generate(w)
     t = grid(paths[0])
     assert read_grid(t)[0] == paths[0]
+    if args.check_393:
+        definition, actual = (json.loads(f.read_text(encoding='utf-8'))
+                              for f in args.check_393)
+        assert definition['id'] == actual['id'] == 175562
+        assert actual['methodid'] == 27984
+        assert definition['length'] == 5002 and definition['callDefaultSpecifier'] == 'far'
+        assert read_grid(t)[1] == definition['calling'].replace('-', '–')
+        assert [r[0] for r in actual['rows'][1:]] == ring(paths[0])[0]
+        print('Complib 175562 matches all 834 decisions and every row.', file=sys.stderr)
     print('40 callings with 393 bobs. All 5,002 rows checked for each.', file=sys.stderr)
     sys.stdout.write('\n'.join(paths)+'\n' if args.all else t)
 

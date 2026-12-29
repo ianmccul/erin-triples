@@ -23,7 +23,7 @@ a different order.
 | 5,039 | 391 | 9 | `5126374` |
 | 5,039 | 394 | 9 | `6314527` |
 | 5,039 | 424 | 12 | `1325476` |
-| 5,002 | 393 | 10 | rounds |
+| 5,002 | [393 after Richard Weeks](https://complib.org/composition/175562) | 10 | rounds |
 | 5,002 | 462 | 19 | rounds |
 | 5,002 | [468 by Richard Weeks](https://complib.org/composition/124721) | 17 | rounds |
 

@@ -23,7 +23,7 @@ argument, with [proofs in Lean](lean/three/README.md).
 | ---: | --- | --- | --- |
 | **5,040** | 392 bobs and two singles | One true round block. The 6th is in sixths at both singles. | [One page](peal-392.pdf) · [Text](callings/5040-392-two-singles.txt) · [Checks](downloads/peal-392.zip) |
 | **5,039** | 391 bobs | All 5,040 rows once, counting rounds at the start. The last row is `2143765`. | [Text](callings/open-5039-for-392.txt) · [Why it ends there](notes/overview/5039-finish.txt) |
-| **5,002** | 393 bobs | Back to rounds, omitting the same 38 rows as [Richard Weeks's 468](https://complib.org/composition/124721). | [Far calls](callings/5002-393.txt) · [PDF](pdf/5002-393.pdf) · [After Richard Weeks](notes/overview/weeks-5002.md) |
+| **5,002** | [393 bobs](https://complib.org/composition/175562) | Back to rounds, omitting the same 38 rows as [Richard Weeks's 468](https://complib.org/composition/124721). | [Far calls](callings/5002-393.txt) · [PDF](pdf/5002-393.pdf) · [After Richard Weeks](notes/overview/weeks-5002.md) |
 
 ### How two plains turn the 5,039 into the 5,040
 

@@ -436,7 +436,7 @@ def public(folder,write,rescan):
     if rescan:
         print('\n'.join(output))
         return
-    assert len(exact)==89 and len(ordinary)==80 and len(data)==96
+    assert len(exact)==89 and len(ordinary)==80 and len(data)==97
     assert hist == {0:67,10:1,11:2,15:5,18:1,19:7,20:6}
     assert sum(bool(r['whole']) for r in exact.values()) == 22
     ordinary_checks(ordinary,rows_by_id)
@@ -445,11 +445,21 @@ def public(folder,write,rescan):
         assert data[k]['intact'] == (18 if k == 159417 else 20)
     assert {k for k,r in exact.items() if not r['full']} == {31190,157653,159452}
     assert data[159452]['bodies']['31a13'] == 4 and data[159452]['intact'] == 20
-    assert set(data)-set(exact) == {117429,154148,124721,35002,165714,44142,63805}
+    assert set(data)-set(exact) == {117429,154148,124721,175562,35002,165714,44142,63805}
     for k in (117429,154148,31190,157653):
         assert not data[k]['slots'] and not data[k]['intact']
-    for k in (124721,35002,165714):
+    for k in (124721,175562,35002,165714):
         assert data[k]['intact'] == 20 and len(data[k]['slots']) == 20
+    # The same rows and the same twenty passages, in a different order.
+    assert set(rows_by_id[175562]) == set(rows_by_id[124721])
+    old, new = (data[k]['places'] for k in (124721,175562))
+    assert old.keys() == new.keys()
+    assert [old[h] for h in old if old[h] == new[h]] == [[7]]
+    assert rows_by_id[175562][7] == rows_by_id[124721][7] == '4261357'
+    assert [data[k]['calls'].count('B') for k in (124721,175562)] == [468,393]
+    from erin5002 import read_grid, ring as ring_5002
+    word, _ = read_grid((HERE/'data'/'5002-393-complib.tsv').read_text())
+    assert rows_by_id[175562] == ring_5002(word)[0]
     a,b = data[44142],data[63805]
     assert a['intact'] == 40 and len(a['whole'])==1
     assert all(len(s)==2 for s in a['places'].values())
