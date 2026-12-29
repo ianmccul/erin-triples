@@ -1,0 +1,25 @@
+In Erin Triples with plains and bobs only, start at rounds at a
+six boundary. Suppose the 5,039 changes give all 5,040 rows once,
+counting the initial rounds. The last row must be 2143765 unless
+a plain or a bob will bring it round. This holds for any design.
+
+Add a trial plain. With either call, a six starting abcdefg gives
+a row beginning caeb. Give the places weights 3 2 4 1 0 0 0.
+Then a, b, c and d each lose one point and e gains four.
+
+Among the 2,520 even rows each bell occupies each place 360 times.
+The three even rows of each six agree in places 4 to 7. So at the
+840 six starts each bell occurs 120 times in each of those places,
+leaving 480 times in the front four.
+
+As 4 x 120 = 480, every bell regains its original weight. That
+puts 1234 back in place. Every change is odd, so the trial row is
+even. Undoing the trial plain gives
+
+    Trial row       After 5,039       To come round
+     1234567          2143657             Plain
+     1234675          2143765             Neither
+     1234756          2143576             Bob
+
+Finding either of the other two finishes would solve the 5,040
+problem.

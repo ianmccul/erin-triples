@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples, Can we exchange finishes?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with bobs only}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\linespread{1.13}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pick}[1]{{\color{copper}\bfseries #1}}
+\begin{document}
+\color{ink}
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{5,002 CHANGES}
+\heading{Can we exchange finishes?}
+
+{\large Two callings reach \row{2165734} together at the end of the
+25th course. Each rings 36 rows the other misses. Can we start with
+one, finish with the other and miss a different set again?\par}
+
+\sub{A meeting after 2,100 changes}
+Start with \href{https://complib.org/composition/124721}{Richard Weeks's
+5,002} with 468 bobs. There are 40 callings with 393 bobs at the
+same counts of the first four bells and with the same rows missing.
+Read each of the 40 strings of plains and bobs backwards, still
+starting from rounds with sevenths. All 40 now ring 36 of Weeks's
+omissions. The two they still miss, \row{1325476} and \row{3124567},
+are forced by the finish.
+
+Check all 59 complete course ends against Weeks's table, at the same
+change numbers. Just \key{one} of the 40 matches him anywhere. It
+matches once. Its calling is on page 4.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[quiet,font=\sffamily\footnotesize] at (0,1.25) {ROUNDS};
+\node[quiet,font=\sffamily\footnotesize] at (6.45,1.25) {COURSE 25};
+\node[quiet,font=\sffamily\footnotesize] at (13,1.25) {ROUNDS};
+\draw[accent,line width=1.35pt,rounded corners=8pt] (0,.64)--(3.7,.64)--(5.18,0)--(7.72,0)--(9.2,.64)--(13,.64);
+\draw[copper,line width=1.35pt,rounded corners=8pt] (0,-.64)--(3.7,-.64)--(5.18,0)--(7.72,0)--(9.2,-.64)--(13,-.64);
+\foreach \y in {0.64,-0.64}{
+\fill[ink] (0,\y) circle(2pt);
+\fill[ink] (13,\y) circle(2pt);}
+\node[accent,above,font=\sffamily\small] at (2,.65) {Weeks};
+\node[copper,below,font=\sffamily\small] at (2,-.65) {393};
+\node[accent,above,font=\sffamily\small] at (11,.65) {Weeks};
+\node[copper,below,font=\sffamily\small] at (11,-.65) {393};
+\node[fill=white,draw=ink,rounded corners=3pt,inner sep=6pt,font=\ttfamily\large] at (6.45,0) {2165734};
+\node[quiet,font=\sffamily\footnotesize] at (6.45,-.9) {2,100};
+\end{tikzpicture}
+\end{center}
+
+\sub{Both exchanges come round. Both are false.}
+In the first exchange the seventh row turns up again in course 49.
+In the second the seventh row returns in course 53.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrll@{}}
+\toprule
+\lab{First 25}&\lab{Finish}&\lab{Bobs}&\lab{Rows repeated}&\lab{Example}&\lab{Changes}\\
+\midrule
+Weeks & 393 & 421 & 1,236 & \row{4261357}& 7 and 4,073\\
+393 & Weeks & 440 & 1,242 & \row{4261735}& 7 and 4,369\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The bob totals already give them away. A true 5,002 in this position
+must have a multiple of three bobs. Count the rows from the first
+change through the final rounds.
+
+\sub{What if we try a different pair?}
+The same difficulty persists through \key{2,670,882 callings in
+each direction}. At any row reached at the same change, a single
+exchange of finishes either gives a false touch or reproduces one
+of the two callings. The next two pages explain why.
+
+\newpage
+\kicker{THE TWO SETS OF ROWS}{WHICH DECISIONS CAN GO TOGETHER?}
+\heading{Give the conductor a free choice}
+
+Write down the row immediately before each of the 834 decisions,
+including every plain. Do this for four callings. Take Weeks's
+original and the printed 393-bob calling. Write $A$ for
+all the different rows on those two sheets. Take the two strings
+of calls in reverse order and do the same for $B$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[accent!9] (0,0) rectangle (5,1.45);
+\fill[ink!9] (5,0) rectangle (8.8,1.45);
+\fill[copper!9] (8.8,0) rectangle (13.8,1.45);
+\foreach \x/\c/\n/\t in {2.5/accent/492/In $A$ alone,6.9/ink/378/In both,11.3/copper/492/In $B$ alone}{
+\node[\c,font=\large\bfseries] at (\x,.94){\n};
+\node[\c,font=\small\sffamily] at (\x,.42){\t};}
+\draw[accent] (0,1.62)--(0,1.8)--(8.8,1.8)--(8.8,1.62);
+\node[accent,above] at (4.4,1.8){$A$ \enspace 870 rows};
+\draw[copper] (5,-.17)--(5,-.35)--(13.8,-.35)--(13.8,-.17);
+\node[copper,below] at (9.4,-.35){$B$ \enspace 870 rows};
+\end{tikzpicture}
+\end{center}
+
+\key{Choose any of the 1,362 rows in any order.} Allow a plain
+or a bob at each one. Allow any total of bobs and any set of
+omissions. A true 5,002 must still use only $A$ or only $B$.
+Here is the calculation.
+
+\sub{How to cross rows off the sheets}
+Label each row by its last four bells. A whole six uses all six
+rows of its class. The short group at rounds takes four rows,
+so its label is taken too. We have to use 834 of the 840 labels
+once each. The bell counts in the accompanying note give 184
+possible lists of six missing labels.
+
+For each list cross out those six labels. A row we must use
+excludes its rivals with the same label. If just one row is left
+at a required label, mark it as compulsory.
+
+Draw the two arrows for a plain and a bob to the next decision.
+For the finish, imagine a further \row{1.3} after rounds. Treat
+an arrival at \row{3124567} as a return to rounds. Cross out
+any other arrival ending in \row{4567}.
+
+Cross out any row with no entrance or no exit. Where a compulsory
+row has only one way in or out, mark the row at the other end of
+that arrow too. Repeat until nothing changes or the list fails.
+
+\sub{Only two lists survive}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\lab{Six missing labels}&\lab{Rows left}&\lab{Compulsory}&\lab{Labels undecided}\\
+\midrule
+\row{1726 2467 3126 4265 5326 7546}&$A$&798&36\\
+\row{1472 2547 3172 4675 5267 6372}&$B$&798&36\\
+\bottomrule
+\end{tabular*}
+\end{center}
+No guesses are needed. A third list would require a row before a
+decision that is \key{absent from all four sheets}.
+
+\newpage
+\kicker{THE PROOF}{WHY ONE EXCHANGE CAN ONLY COPY A CALLING}
+\heading{The short piece is forced}
+
+Suppose a true exchange is possible. If the callings meet between
+decisions, follow the prescribed changes to the next decision.
+After the last decision they already have the same finish.
+
+By page 2 the result is wholly in $A$ or wholly in $B$. So the
+piece we borrowed from the other direction must use \key{only
+rows common to both} before its decisions. Include the meeting
+row. The common piece runs either from rounds to the meeting or
+from the meeting to rounds.
+
+\sub{Try walking in from each end}
+From rounds follow either letter, keeping to the 378 common rows.
+Stop before using a label twice. Try the same walk backwards from
+\row{3124567}, allowing for the two added changes. In both cases
+the longest strings on the different branches, read in the order
+of the walk, are
+
+\begin{center}
+{\large\ttfamily\color{accent}PBPBBBB\qquad PPPBPP\qquad PPPBBBBPPPP}
+\end{center}
+
+The borrowed piece is one of these strings or a shorter beginning
+of one. Could it replace something different of the same length?
+At length $n$ try all $2^n$ words, even ones that repeat rows or
+leave both sheets. For each of the endpoints on these walks exactly
+\key{one} word of that length reaches it. At most eleven decisions
+are involved. The borrowed piece must therefore be identical to
+the piece it replaces.
+
+\sub{Where do the 2,670,882 callings come from?}
+Each of the 36 undecided labels has two choices. The first four
+bells before a decision name a joint. Row \row{abcdefg} leaves at
+joint \row{abcd} and enters from \row{caeb}. For the entry to rounds
+use \row{3124567}. At each joint the number leaving and entering
+must be equal.
+
+Group decisions that can affect the same joint. We get nine groups
+of four. For each group try its 16 settings. Just two balance,
+keeping all four choices or changing all four. Neither alters any
+joint count. Thus $2^9=512$ sets of rows remain.
+
+In each set there are 20 complete Q-sets. Each has three decisions
+that must be all plain or all bobbed. All other letters are forced.
+Count the settings that put all 834 decisions in one circuit. This
+gives 2,670,882 in each direction, of which 40 have the minimum
+393 bobs. Other rows before decisions remain open to investigation.
+
+\smallskip
+{\small\color{quiet}Run \row{python3 -B both\_ways.py} to check the
+exchange and both lists. The optional C++ check recounts all
+$512\times 2^{20}$ settings in one direction. See the accompanying
+\row{README.md} for the commands.\par}
+
+\newpage
+
+\kicker{FAR CALLS}{GENERATED BY ERIN5002\enspace /\enspace AFTER RICHARD WEEKS}
+\heading{5,002 Erin Triples with 393 bobs}
+Start with sevenths at rounds. The numbers are the positions of the
+bobs in each course of 14 decisions. Ring \row{5} for a bob and
+\row{7} for a plain, with \row{3.1.3.1.3} between decisions.
+The 25th course end is shared with Weeks.
+
+\newcommand{\course}[3]{\noo{#1}&\row{#2}&\row{#3}}
+\newcommand{\initial}[3]{\noo{#1}&\row{\key{#2}}&\row{#3}}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.09}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rll@{\hspace{12pt}}rll@{}}
+\toprule
+\lab{No.}&\lab{End row}&\lab{Bobs}&\lab{No.}&\lab{End row}&\lab{Bobs}\\
+\midrule
+\course{1}{5261347}{4.6.10.11}&\course{31}{2145637}{2-5.7.9.11-14}\\
+\course{2}{6351724}{2.5.7.11.12}&\course{32}{7624351}{2.4.7.9.11}\\
+\course{3}{1647253}{1.3.5.8.13.14}&\course{33}{1756243}{1.4.9.10.14}\\
+\course{4}{4576132}{4.6-9.14}&\course{34}{2417635}{2-5.10.12.13}\\
+\course{5}{5621437}{2.3.6.12.13}&\course{35}{7536214}{2.4.6-9.11.13}\\
+\addlinespace[4pt]
+\course{6}{6153427}{4.7.11.13.14}&\course{36}{2743165}{1-4.8-11.13}\\
+\course{7}{1572364}{5.8.10.12.14}&\course{37}{5764312}{1.3-6.8.10.12.14}\\
+\course{8}{7345612}{2-5.7.9.11-14}&\course{38}{2173465}{3.5.7-10.12.14}\\
+\course{9}{6413752}{4-7.9.11.13.14}&\course{39}{4751326}{2-5.9-12.14}\\
+\course{10}{5372164}{1.2.4.6.9.11.13}&\course{40}{6321457}{2.4-7.9.11.13}\\
+\addlinespace[4pt]
+\course{11}{4567231}{1.3-6.8.10.12-14}&\course{41}{7361245}{1.4.10.11}\\
+\course{12}{3654721}{1.5-8.10.12.14}&\course{42}{6271534}{2.5.7.11.12}\\
+\course{13}{5237416}{1-3.5.7.10.12.14}&\course{43}{2564731}{3.6.10.12.14}\\
+\course{14}{6723451}{4.7.12.13}&\course{44}{1357462}{3.5.7-10.12.14}\\
+\course{15}{7215364}{5.8.10.12.14}&\course{45}{4523716}{2-5.9-12.14}\\
+\addlinespace[4pt]
+\course{16}{1342675}{2-5.7.9.11-14}&\course{46}{6713425}{2.4-7.9.11.13}\\
+\course{17}{6473125}{4-7.9.11.13.14}&\course{47}{5763142}{1.4.10.11}\\
+\course{18}{2315764}{1.2.4.6.9.11.13}&\course{48}{2453671}{2.5.9.11.13}\\
+\course{19}{3761254}{3.6.11.12}&\course{49}{2456731}{2.8.9.14}\\
+\course{20}{6172435}{2.4.7.12.13}&\course{50}{2514637}{3.5.9.10}\\
+\addlinespace[4pt]
+\course{21}{1753264}{5.8.10.12.14}&\course{51}{4532176}{1.4.8.10.12}\\
+\course{22}{5247613}{2-5.7.9.11-14}&\course{52}{7653214}{1.3.5-8.10.12.14}\\
+\course{23}{6412573}{4-7.9.11.13.14}&\course{53}{5231467}{1-3.7-10.12.14}\\
+\course{24}{7253164}{1.2.4.6.9.11.13}&\course{54}{5471632}{2-5.7.9.11.13}\\
+\initial{25}{2165734}{3.6.11.12}&\course{55}{5476312}{2.8.9.14}\\
+\addlinespace[4pt]
+\course{26}{6517423}{2.4.7.12.13}&\course{56}{5724613}{3.5.9.10}\\
+\course{27}{5136742}{5.8.10.12}&\course{57}{4715236}{1.4.8.10.12}\\
+\course{28}{2751643}{2.5.10.11}&\course{58}{3671524}{1.3.5-8.10.12.14}\\
+\course{29}{7631542}{3.6.8.10.12.14}&\course{59}{7512463}{1-3.7-10.12.14}\\
+\course{30}{3527164}{1-3.5.7.9-12}&\course{60}{1234567}{2-5.7}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The last line has eight decisions. After the final plain at change
+4,999 ring \row{3.1.3} to rounds. The end row shown is the row
+actually reached. Adding two more changes would give the conventional
+bracketed course end \row{(3124567)}.
+
+\key{Check.} 59 courses of 84 changes and 46 changes to finish.
+There are 441 plains and 393 bobs. All 5,002 rows are distinct
+when the initial rounds is left out.
+\end{document}

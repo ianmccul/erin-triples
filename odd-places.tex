@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples, Which 38 rows are missing?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with bobs only}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\linespread{1.13}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pick}[1]{{\color{copper}\bfseries #1}}
+\begin{document}
+\color{ink}
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{5,002 CHANGES}
+\heading{Which 38 rows are missing?}
+{\large
+Keep every second row of a true 5,002. On each of those rows read
+just the bells in \key{4th, 5th and 6th place}. Six orders occur
+fewer than ten times. Those six orders determine all 38 omissions.\par}
+
+\sub{What to write down}
+Count changes \textbf{2, 4, 6, \ldots, 5,002}, including the final rounds.
+For example \row{725\pick{134}6} contributes one to \row{134}.
+Forget the order in which the rows were rung. There are 210 possible
+triples. With a full extent each would score twelve on this stroke.
+
+These are the six low scores for four true 393-bob callings.
+Each scores nine in these examples. The first has the omissions
+of \href{https://complib.org/composition/124721}{Richard Weeks's 468-bob 5,002}.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l l r@{}}
+\toprule
+\lab{Calling} & \lab{Six triples} & \lab{Of Weeks's 38 rung}\\
+\midrule
+Printed 393 & \row{172 246 312 426 532 754} & 0\\
+Reversed letters & \row{147 254 317 467 526 637} & 36\\
+One change earlier & \row{154 237 347 467 516 627} & 38\\
+Two changes earlier & \row{146 231 371 416 521 754} & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Reversing the 834 decisions recovers 36 of the 38 with a call
+position at the first change. The finish \row{3.1.3} forces the two
+remaining omissions. Moving the last \row{3} to the start of the
+original recovers all 38. These are related by renaming bells.
+
+\sub{Why there are six low scores}
+The changes \row{3} and \row{1} split the extent into 840 groups of
+six. In one group, the three even rows end in the same four bells
+$d e f g$. The three odd rows end in $e d g f$. The first three
+bells run through all six orders, three of each parity. Call the
+group by its even ending.
+
+Between consecutive decisions the changes \row{3.1.3.1.3} use a
+whole group. The fragments at the two ends belong to the same group,
+since both meet rounds. Together they use at most six rows, counting
+rounds once. As $5{,}002=833\times6+4$, they must use four.
+
+The six unused groups each remove three even rows from a single
+tally. We prove on page 3 that their fourth bells are all different.
+
+One even row is also missing from the rounds group. It ends in
+\row{4567}, so \row{456} scores eleven, or eight if it already lost
+three. This is the only tally that isn't divisible by three.
+
+\sub{If the other stroke was kept}
+On changes 1, 3, \ldots, 5,001 the exceptional triple is \row{547}.
+Use the same rule on page 2, then swap the first two and the last
+two bells of each four-bell ending before reading it as an even
+ending. The choice of the two extra rows stays the same.
+
+\newpage
+\kicker{THE SIX TRIPLES}{WORKED EXAMPLE}
+\heading{Turning six triples into 38 rows}
+
+For Weeks, read the first two figures of each triple as an arrow.
+Keep the third figure beside it.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+bell/.style={circle,draw=accent,fill=accent!5,thick,minimum size=8mm,font=\sffamily\bfseries},
+num/.style={font=\ttfamily\bfseries\large,text=copper}]
+\node[bell] (1) at (0,0){1};
+\node[bell] (7) at (1.43,0){7};
+\node[bell] (5) at (1.43,-1.33){5};
+\node[bell] (3) at (0,-1.33){3};
+\draw[->,thick] (1)--node[num,above]{2}(7);
+\draw[->,thick] (7)--node[num,right]{4}(5);
+\draw[->,thick] (5)--node[num,below]{2}(3);
+\draw[->,thick] (3)--node[num,left]{2}(1);
+\node[bell] (2) at (4,0){2};
+\node[bell] (4) at (4,-1.33){4};
+\draw[->,thick] (2) to[bend left=47]node[num,right]{6}(4);
+\draw[->,thick] (4) to[bend left=47]node[num,left]{6}(2);
+\node[align=left,anchor=west] at (5.4,-.67) {For instance, \row{17\pick{2}} gives the arrow\\[2pt]
+from 1 to 7 with \pick{2} alongside.\\[5pt]
+The 6 is absent from the circles.};
+\end{tikzpicture}
+\end{center}
+
+\key{Find the common bell $t$.} It is absent from both the first
+and second columns. Here $t=6$. Every missing group has the 6 in
+one of the last two places.
+
+\key{Find $x$ and $v$.} Look for a pair of arrows both ways between
+a low bell (1, 2 or 3) and a high bell (4 to 7). Here
+$2\leftrightarrow4$, so $x=2$ and $v=4$.
+
+\key{Find the companion of the 6.} At the arrow starting with $x$,
+read its third figure. If it differs from $t$, call it $u$.
+Here it is $t$ itself. So find the arrow with $v$ beside it.
+That is \row{754}, giving $u=7$. Call the remaining high bell
+$k$, here 5.
+
+The companions run $x\to u\to v\to k\to x$. The other two
+low bells both give $x$. So at 2 the companion is 7, at 7 it is 4,
+at 4 it is 5, and at 5, 1 and 3 it is 2.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+Triples &\row{172}&\row{246}&\row{312}&\row{426}&\row{532}&\row{754}\\
+Add $t$ or its companion &\row{172\pick{6}}&\row{246\pick{7}}&\row{312\pick{6}}&\row{426\pick{5}}&\row{532\pick{6}}&\row{754\pick{6}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{Fill in the front.} For example, \row{5326} leaves 1, 4 and 7.
+Choose an even row by counting inversions. Each pair in descending
+order counts one. Cycle the front three and apply \row{3} to get
+their partners.
+\begin{center}
+\row{1745326 \quad 7415326 \quad 4175326}\\
+\row{7143562 \quad 4713562 \quad 1473562}
+\end{center}
+The six groups give 36 rows. For $x=2$ add \row{1325476} and
+\row{3124567}. For $x=1$ add \row{2314567} and \row{3215476}.
+
+\sub{Try the reversed letters}
+Now $t=7$. The mixed pair $2\leftrightarrow5$ gives $x=2$ and
+$v=5$. The third figure of \row{254} gives $u=4$ directly, so
+$k=6$. The six endings are
+\row{1472 2547 3172 4675 5267 6372}. Only the final pair of
+omissions is shared with Weeks.
+
+\newpage
+\kicker{WHY IT WORKS}{THE COUNTING ARGUMENT}
+\heading{Where the common bell comes from}
+Every change reverses parity. Read the block in the direction
+that puts the start of the short group at an even row. Its four
+rows come from \row{3.1.3}. Its first row has the back four \row{4567}
+and the front a rotation of \row{123}. Here are the three possibilities, completing the group
+in imagination with \row{1.3}. The bell in seconds at the start is $x$.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}cl|l@{}}
+\toprule
+\lab{$x$} & \lab{Four rows used} & \lab{Two left out}\\
+\midrule
+2 & \row{\pick{1234567} 2135476 2314567 3215476} & \row{3124567 1325476}\\
+1 & \row{3124567 1325476 \pick{1234567} 2135476} & \row{2314567 3215476}\\
+3 & \row{2314567 3215476 3124567 1325476} & \row{\pick{1234567} 2135476}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line misses rounds, so only the first two can occur.
+
+\sub{Three balances}
+Let $D_i,E_i,F_i,G_i$ count occurrences of bell $i$ in places
+$d,e,f,g$ in the six missing endings. Follow each group including
+its closing plain or bob to the start of the next group.
+
+\key{First four.} The front four lose $d$ and gain $e$. Over a round
+block the changes cancel. They cancel over all 840 endings too.
+Subtracting gives $D_i=E_i$.
+
+\key{Weights.} Give places 1 to 7 weights $3,2,4,1,0,0,0$. In an
+ordinary group the weight of a bell changes by $-1$ in the front
+four, $+4$ in fifths, zero otherwise. Check from rounds, which goes
+to \row{3152746} or \row{3152467}. The short group goes instead
+to \row{2351746} or \row{2351467} up to renaming. This adds a correction
+$w_i$ of $+2$ on $x$, $-1$ on the other two low bells and zero on
+the high bells. Subtract as before to get
+\[
+                       5E_i+F_i+G_i=6+w_i .
+\]
+\key{Back three.} Square brackets allow cyclic rotations. The next
+start ends in $dfg$ after a bob or $gdf$ after a plain. Subtraction shows
+the six $[dfg]$ and the six $[efg]$ are the same multiset.
+
+\sub{One common bell}
+Thus $D_i=E_i\le1$. The six arrows $d\to e$ permute six bells
+without fixed points. Let $t$ be the seventh. Arrows carrying $t$
+in $fg$ have matching heads and tails, by keeping just the triples
+containing $t$ and cancelling their $fg$ contributions. Five such
+arrows are impossible as the remaining one would have to loop.
+
+The weights would require eight occurrences of $t$ if it were $x$,
+or five on either other low bell. So $t$ is high and occurs in all
+six tails. Its companions are $x$ three times and the other high
+bells once each. This proves the tally rule on page 1.
+
+\newpage
+\kicker{WHY IT WORKS}{RECOVERING A LOST PLACE}
+\heading{The four companions in order}
+
+Write $\pi(d)=e$ for the head of the arrow from $d$. Write
+$\tau(d)=y$ for the companion of $t$ on that arrow, so the end
+is either $yt$ or $ty$. These two orders will be called opposite.
+
+\sub{Matching triples}
+Match the triple $[efg]$ at the arrow from $d$ with its equal
+$[d'f'g']$ at another arrow. Put $t$ last in both triples by
+rotation. There are just two ways to match.
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \lab{Start $d'$} & \lab{Companion there} & \lab{Order of the end}\\
+\midrule
+Keep $e$ and $y$ & $e$ & $y$ & Same\\
+Exchange $e$ and $y$ & $y$ & $e$ & Opposite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With a high companion $y$, the first choice would require a second
+copy of $y$ as companion. Hence the second applies and
+$\pi(d)=\tau(y)$. The three matches of this kind use the three
+high starts. The other three
+matches start at low bells and have $y=x$. At a low start other
+than $x$ they must keep $e$ and $y$. So the two other low starts
+have companion $x$.
+
+It follows that $\tau$ permutes $x$ and the three high starts.
+No bell can accompany itself. Nor can two exchange, since at least
+one would have a high companion, giving $\pi(d)=\tau^2(d)=d$.
+The permutation must be a four-cycle.
+\[
+   {\color{accent}x\ \longrightarrow\ u\ \longrightarrow\ v\
+         \longrightarrow\ k\ \longrightarrow\ x}
+\]
+On the first three links the matching rule gives $\pi(x)=v$,
+$\pi(u)=k$, $\pi(v)=x$. This makes $x,v$ the only mixed pair
+with arrows each way. The orders on $x,u,v,k$ alternate.
+If $t$ comes first at $x$, it comes last at $u$, so $u$ is the
+start with $v$ in sixths. This proves the recipe on page 2.
+
+\sub{Reading the opposite stroke}
+Replacing $defg$ by $edgf$ exchanges $D$ with $E$, and $F$ with
+$G$. It also exchanges the two multisets of triples and reverses
+their cyclic orders. All three balances survive. Thus the recipe
+works directly on the odd endings, before converting them back.
+
+\sub{What this identifies}
+Many different callings can miss the same 38 rows.
+The balances admit 184 possible lists for each pair of extra rows.
+The two we know at the usual start are related by reversal. The
+test distinguishes every list allowed by these balances. It does
+not establish which other lists, if any, can actually be rung.
+
+\newpage
+\kicker{WITHOUT THE ORDER OR THE STROKE}{A SECOND METHOD}
+\heading{A triangle gives a whole six}
+{\large
+If the rows are all mixed up, keep the bells in places \key{1, 3, 5
+and 7} of every row. Mark each order occurring fewer than six times.
+It is enough to know which orders are marked.\par}
+
+Read \row{1752} as an arrow from 1 to 7 in the column headed
+\row{52}. The three even rows of one missing group make a triangle
+of arrows in column $eg$. Its odd rows give the opposite triangle
+in column $df$. There are twelve distinct columns.
+
+\begin{center}
+\begin{minipage}[c]{0.28\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.03,
+bell/.style={circle,draw=accent,fill=accent!5,thick,minimum size=7.5mm,font=\bfseries\sffamily}]
+\node[bell] (1) at (0,1.5){1};
+\node[bell] (7) at (.99,0){7};
+\node[bell] (4) at (-.99,0){4};
+\draw[->,thick] (1)--(7);
+\draw[->,thick] (7)--(4);
+\draw[->,thick] (4)--(1);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{0.64\linewidth}
+\key{Weeks, column \row{52}}\\[4pt]
+\row{1752\quad 7452\quad 4152}\\[4pt]
+\row{1473562\quad7143562\quad4713562}\\
+\row{4175326\quad1745326\quad7415326}
+\end{minipage}
+\end{center}
+
+\key{Separate the two extra rows.} Their marks are either
+\row{1246, 3257} or \row{3146, 2157}. In columns \row{46} and
+\row{57}, remove a lone arrow or the one extra arrow alongside a
+triangle. If there is just a triangle, leave it. An extra mark
+has then coincided with one already made.
+
+Both extra marks cannot be hidden. Both have $x$ in front and
+just one whole missing group has $x$ in front, since it appears
+five times at the back. Both would have to belong to that group.
+But its two columns \row{46} and \row{57} would force the back four
+to be \row{4567} or \row{5476}, and hence reproduce the missing
+short rows themselves. That group is already partly rung.
+
+For Weeks the arrows in column \row{46} are \row{12, 17, 31, 73}.
+Remove \row{12}, leaving $1\to7\to3\to1$. In \row{57} the only
+arrow is \row{32}. This tells us which pair of short rows to add.
+
+\key{Read the triangles.} The bell ending six column headings is
+$t$. No companion occurs more than three times. Take the six
+columns \emph{not} ending in $t$. In \row{52}, the three arrows
+give the front three. For \row{1752} the middle bell is 4. The 6
+must be in sixths and the only unused bell, 3, in fourths.
+This gives \row{1473562}. Apply \row{3} to get its partner.
+Repeat for the other arrows.
+
+\key{Why twelve distinct columns?} Put $t$ last by rotation in the
+matched triples on page 4. The first letters are $d$ and $e$ when
+$g=t$, and the common companion otherwise. Cancel the latter.
+Thus each active bell has $t$ in the same place on its two arrows.
+Its two columns have different ends, one $t$ and one companion.
+
+\end{document}

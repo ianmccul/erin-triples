@@ -1,0 +1,247 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. The 34 tables}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The 34 tables}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace THE 34 TABLES}{#1\enspace /\enspace #2 OF 3}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\claude}[2]{\href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/#1}{#2}}
+\markpage{THE CENSUS}{1}
+\heading{Where did the 34 tables come from?}
+
+How few round blocks of Erin Triples, with plains and bobs only, can
+cover all 5,040 rows once between them? One block would settle the peal
+problem. The tables came from studying the examples in several blocks.
+
+\sub{From ringing to a table}
+At the start of every six write down the first four bells, in order.
+There are $7\times6\times5\times4=840$ possible entries. Put a tick
+against the one you see. The 840 sixes give 840 ticks, some against
+the same entry.
+
+For example, in the open 5,039 with 424 bobs, the only two six starts
+beginning \head{1234} are \head{1234567} and \head{1234756}.
+Count the start of the last, unfinished six too.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw=accent,rounded corners=3pt,fill=accent!4,inner sep=7pt] (a) at (0,0.47) {\ttfamily\color{accent}\bfseries 1234\textcolor{quiet}{567}};
+\node[draw=accent,rounded corners=3pt,fill=accent!4,inner sep=7pt] (b) at (0,-0.47) {\ttfamily\color{accent}\bfseries 1234\textcolor{quiet}{756}};
+\node[draw=copper,rounded corners=3pt,fill=copper!5,inner sep=9pt] (c) at (4.2,0) {\head{1234}\quad\given{2}};
+\draw[->,accent,thick] (a.east) -- (c.west);
+\draw[->,accent,thick] (b.east) -- (c.west);
+\node[anchor=west,align=left] at (6,0) {\sffamily\small 260 orders get no ticks\\[-1pt]\sffamily\small 340 get one, 220 get two\\[-1pt]\sffamily\small 20 get three};
+\end{tikzpicture}
+\end{center}
+
+\sub{Why those four?}
+From \head{abcdefg}, a plain gives \head{caebgdf} and a bob gives
+\head{caebdfg}. Both give \head{caeb} in front. So the sixes tell us
+how many times we have to arrive at each front, before we decide
+which calls to make. Turning a full Q-set leaves the table unchanged.
+So does a four-six exchange, which redistributes the same fronts.
+
+\sub{Sixty kinds and thirty-four tables}
+Claude found 36 kinds by an exhaustive search with at least five
+relabelling symmetries and another 24 with fewer. Two examples belong to the same kind if one can be turned into the
+other by changes of bell names, reversal, Q-sets and four-six exchanges.
+When comparing tables we allow a change of names and reversal.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\lab{Kinds with the same counts}&\lab{Kinds}&\lab{Tables}\\ \midrule
+8, 9, 21, 22 &4&1\\
+11, 12, 39 to 48 &12&1\\
+23, 24 &2&1\\
+33, 49 to 59 &12&1\\
+All others, one apiece &30&30\\ \midrule
+\key{Total}&\key{60}&\key{34}\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Claude reported the 34 in the cube analysis. We independently
+regrouped the 60 and counted all the ways of filling in each table
+to give a bobs-only cover. \key{There could still be other tables.}
+
+\ruleline
+\notice{\href{https://lists.ringingworld.co.uk/pipermail/ringing-theory/2024-June/027324.html}{P.\ A.\ B.\ Saddleton, June 2024}
+\enspace$\cdot$\enspace \href{https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf\#page=3}{D.\ E.\ Knuth, April 2026, p.\ 3}
+\enspace$\cdot$\enspace Claude, December 2026,
+\claude{weak-solutions.md}{the 60 kinds} and
+\claude{cubes/README.md}{the 34 tables}.}
+
+\newpage
+\markpage{THE OLD EXAMPLES}{2}
+\heading{Four blocks with the same calling}
+
+When Philip Saddleton asked the question in 2024, he pointed to
+three compositions on Complib. We can recognise them in the tables.
+For each six, take whichever of its two ends is an even row. An even
+row has an even number of pairs of bells in the wrong order.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\lab{Example on Complib}&\lab{Kind}&\lab{Table}&\lab{Fewest blocks with P and B}\\
+\midrule
+\pub{29016}{Saddleton 29016}, \pub{124151}{Johnson 124151}&6&6&2\\
+\pub{23087}{Johnson 23087}&21&8&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We call a table by the first kind in it. Thus 21 appears under 8.
+Kinds 8, 9, 21 and 22 need at least 24, 24, 4 and 14 blocks
+respectively. Having the counts leaves plenty of scope for variation.
+
+\sub{Try Andrew Johnson's 23087}
+His ten-part peal has 30 singles. Undo them in 15 pairs and reconnect
+the pieces with bobs. All 420 plains and all 390 original bob connections
+survive. The result is four 1,260s with one 42-letter calling repeated
+five times in each.
+
+\begin{center}
+\lab{Ring 3.1.3.1.3 before every letter. P makes sevenths, B makes fifths.}\\[6pt]
+{\ttfamily\bfseries\color{accent}PPBBPBB BPBBBPB PPBBPPB PPBPPBP PPBPBBB PPPBBPB}\\[6pt]
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\lab{Johnson's names}&\lab{With the first renamed to rounds}&\lab{Length}\\
+\midrule
+\head{3152467}&\head{1234567}&1,260\\
+\head{3152476}&\head{1234576}&1,260\\
+\head{2315467}&\head{4123567}&1,260\\
+\head{2315476}&\head{4123576}&1,260\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Keep two of the singles}
+Use the middle column. Change the last bob in the first 1,260
+to a single, making 567. It takes us straight to the next start.
+Repeat exactly, including the single at the end.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[anchor=east] at (-0.15,.5) {\head{1234567}};
+\node[anchor=east] at (-0.15,-.5) {\head{1234576}};
+\foreach \y in {0.5,-0.5} {
+\draw[->,thick,accent] (0,\y) -- node[above]{\lab{1,259 changes}} (4,\y);
+\draw[->,thick,copper] (6.65,\y) -- node[above]{\lab{single}} (8.7,\y);}
+\node at (5.3,.5) {\head{2143576}};
+\node at (5.3,-.5) {\head{2143567}};
+\node at (10,.5) {\head{1234576}};
+\node at (10,-.5) {\head{1234567}};
+\end{tikzpicture}
+\end{center}
+
+That gives a two-part 2,520, with two separate 1,260s left.
+The 5th stays in fifths. In the original names the two connections
+are the singles at the ends of parts 5 and 10, read backwards.
+
+\ruleline
+\notice{We rang the full \pub{23087}{printed peal} and compared the 840 sixes.
+The program \head{johnson\_23087.py} checks every connection in both versions.}
+
+\newpage
+\markpage{THE PENTAGON}{3}
+\heading{An example from 1909}
+
+\pub{10817}{Joseph W.\ Parker's 5,040}, first rung on tower bells at Gateshead
+on 5 June 1909, has 360 bobs and 98 singles. Read all 840 sixes
+from their even ends. Claude recognised kind 2. We checked the
+printed calling directly.
+
+\sub{Twenty full Q-sets in common}
+Take Wren's pentagon in the order \head{1 2 6 3 4}. Rename Parker's
+\head{1234567} to \head{1243765} to line up the bells. For comparison
+use the rows \emph{before} the calls of the open 5,039 with 394 bobs
+from \head{6314527}, including its last row. These are its even ends.
+
+\begin{center}
+\begin{tikzpicture}[baseline=0]
+\foreach \i/\t in {0/2,1/6,2/3,3/4,4/1}{
+\coordinate (p\i) at (90-72*\i:1.72);}
+\draw[quiet!65,thick] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \i/\t/\c in {0/2/quiet,1/6/accent,2/3/copper,3/4/copper,4/1/accent}{
+\node[draw=\c,thick,circle,fill=\c!6,text=\c,minimum size=8mm] at (p\i) {\bfseries \t};}
+\node[anchor=west,align=left] at (3.35,1.1) {Leave out the \textbf{2nd}.};
+\node[anchor=west,align=left] at (3.35,.24) {\key{Near}\quad 1 and 6};
+\node[anchor=west,align=left] at (3.35,-.45) {\given{Far}\qquad 3 and 4};
+\node[anchor=west] at (3.35,-1.23) {\head{\given{3}\key{1}\given{4}\key{6}}\quad is far, near, far, near.};
+\end{tikzpicture}
+\end{center}
+
+There are four ways to put the two far bells in firsts and thirds,
+with the near bells in seconds and fourths. Leave out each corner
+in turn and there are twenty. \key{All twenty occur three times in
+both tables.} Other orders tell the two tables apart.
+
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+\lab{Positions relative to the missing bell}&\lab{Example}&\lab{Parker}&\lab{394}\\
+\midrule
+Far, near, far, near&\head{3146}&3&3\\
+Near, far, near, far&\head{1364}&1&2\\
+Far, near, near, far&\head{3164}&2&1\\
+All three other arrangements& &0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why this matters for the 5,039}
+We asked what else could have those twenty threes, allowing
+\emph{all} designs. A computer check leaves just these two tables,
+even allowing one missing connection. Parker's needs at least fifty
+bobs-only blocks. One gap cannot join them. So a bobs-only 5,039
+with those twenty threes must have the table of the 394.
+
+This is a conditional result. Another design could lack the twenty
+threes. The bobs-only 5,040 problem remains open.
+
+\ruleline
+\notice{Sources include \pub{10817}{Parker's calling}, \claude{weak-solutions.md}{Claude's census}
+and the checks in \head{parker\_10817.py} and \head{twenty\_fronts.py}.}
+\end{document}

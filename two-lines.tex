@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Can a ringer tell which 5,002 it is?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Identifying a 5,002}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\newcommand{\fifth}[2]{\texttt{#1\textcolor{copper}{\textbf{1}}#2}}
+\newcommand{\name}[2]{\texttt{#1\textcolor{accent}{\textbf{#2}}}}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{ONE BELL}
+\heading{Which 5,002 did we ring?}
+
+\large
+Suppose you rang the treble. You remember only at which bobs
+you made fifths. Can we tell which 5,002 you rang?
+Among \key{5,341,764 callings}, yes. We can even tell you
+which bell you rang if you leave that out.
+
+\sub{Listen to the bobs}
+Take the 393-bob arrangement after Richard Weeks. Number just the
+bobs, starting from 1. At the tenth bob, the first in the second
+course, the treble makes fifths for the first time.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrr@{\quad$\to$\quad}l@{\qquad}l@{}}
+\lab{Position}&\lab{Bob}&\lab{Before}&\lab{After}&\lab{Fifths}\\
+\midrule
+15 &10&\fifth{7562}{43}&\fifth{5726}{34}&Treble\\
+20 &12&\fifth{4367}{52}&\fifth{3476}{25}&Treble\\
+25 &16&\fifth{4365}{27}&\fifth{3456}{72}&Treble\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the whole list. The other 335 bobs never appear on it.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\ttfamily
+\begin{tabular}{@{}*{10}{r}@{}}
+\textcolor{copper}{10}&\textcolor{copper}{12}&\textcolor{copper}{16}&19&26&30&34&37&48&51\\
+55&69&71&79&90&93&97&99&113&122\\
+124&134&138&148&174&178&181&192&195&201\\
+209&211&214&225&228&232&258&268&272&282\\
+284&287&298&301&305&320&322&326&329&340\\
+351&355&358&369&372&376&380&391\\
+\end{tabular}
+\end{center}
+
+\sub{Which callings were compared?}
+Use the same 38 omitted rows as
+\href{https://complib.org/composition/124721}{Richard Weeks}, and
+the same number of occurrences of each ordered front four just
+after a call. These conditions still allow \key{2,670,882} true
+round callings. Include all their reverses, which change 36 of
+the 38 omissions. Begin with sevenths and finish \texttt{3.1.3}
+throughout.
+
+\sub{The check}
+We rang each calling by computer from rounds. Across all seven bells,
+all \key{37,392,348} lists were different. None had fewer than 49 or
+more than 73 entries. Numbering every position including plains
+worked just as well. The treble's list then starts 15, 20, 25.
+This second list can be read from the line alone, so changing the
+calling within this collection changes the work of every bell.
+
+\sub{How to compare so many lists}
+For each list, add up $3^{i-1}$ for all the numbers $i$ on it.
+Keep just the remainder on division by $2^{64}$. Sort these
+remainders and check that no neighbours are equal. If any two
+lists were identical, their remainders would have to be equal too.
+
+This is a test within two specified families of callings. To
+let the omitted rows and the front fours vary freely, we need
+a different argument.
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{ANY TWO BELLS}
+\heading{Let the missing rows change}
+
+\large
+Take two ringers who remember their places at every change.
+For the printed 393, or for Weeks's own 468, \key{any two lines}
+identify the calling among all true round 5,002s with bobs only.
+Here the other calling may leave out \emph{any} 38 rows.
+
+\sub{When could the call have been different?}
+At the first change, compare the two alternatives from rounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccr@{}}
+&\lab{Before}&\lab{After}&\lab{Place made}\\
+\midrule
+Plain & \name{1234}{567} & \name{2143}{657} & Sevenths\\
+Bob   & \name{1234}{567} & \name{2143}{576} & Fifths\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three bells at the back do something different. If either
+ringer is there, we know the call. When both are in the front
+four we have to try both ways. For the treble and second in the
+393 there are 238 such places among the 834 calls.
+
+\sub{How to try both ways}
+Cut just before each undecided call. From immediately after it
+to just before the next cut, we know all the changes. The rows in
+this piece can differ only by a renaming of the other five bells.
+The two versions have the same parity at each change, leaving
+only $5!/2=60$ possible renamings.
+
+At a cut, keep the same names or cycle the last three according
+to the change of call. The piece containing \texttt{3215476} just
+before the closing \texttt{3.1.3} has all its names fixed.
+
+Look at the last four bells in order immediately after each call.
+No two of these fours can be alike. A repeat would use the same
+six twice. So each time we settle a piece, we can rule out
+renamings elsewhere. Try all choices still left at each stage.
+
+\sub{What survived?}
+For each of 43 reference callings, including all 40 minima at
+Weeks's counts, we tried every pair of bells. In all
+\key{903 comparisons} the reference itself was the sole answer.
+So in any other true 5,002 at least six bells must do different
+work somewhere. Whether just one line suffices when the omissions
+are unrestricted remains open.
+
+\smallskip
+{\normalsize
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\lab{Reference}&\lab{Callings}&\lab{Comparisons}&\lab{Alternatives}\\
+\midrule
+393 bobs &40&840&0\\
+417, 423 and 468 bobs &3&63&0\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\smallskip
+{\small\color{quiet}The accompanying note \texttt{two-lines.md} explains the
+four starting positions and how to repeat both calculations.}
+\end{document}

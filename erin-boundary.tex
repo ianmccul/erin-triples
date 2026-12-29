@@ -1,0 +1,1583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Where the plain courses break}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{accent}\sffamily\bfseries\small ERIN TRIPLES}
+\fancyhead[R]{\color{quiet}\sffamily\small Bobs only\enspace / \enspace 28 December 2026}
+\fancyfoot[L]{\color{quiet}\sffamily\small Where the plain courses break}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\renewcommand\arraystretch{1.12}
+\newcommand{\heading}[1]{\par\medskip{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subheading}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\smallnote}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\cyc}[1]{[#1]}
+\newcommand{\ord}{\operatorname{sgn}}
+\newcommand{\F}{\mathbb F_2}
+\linespread{1.055}
+\begin{document}
+\color{ink}
+\newcommand{\starred}[1]{\ensuremath{\mathbf{#1}^{\color{accent}\ast}}}
+\newcommand{\bits}[1]{\ensuremath{\mathbf{#1}}}
+\newcommand{\datafile}{\href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt}{the 60 examples}}
+\heading{Where the plain courses break}
+An Erin \emph{cover} rings each of the 840 sixes once, in $k$ round blocks.
+A peal requires $k=1$. If every odd cover contained a complete plain
+course, that would rule out a peal. A plain course closes after just seven sixes.
+
+\key{A candidate explanation.}
+Pair each plain course with a second heptagon, reading every third
+bell. Counting selected pairs on just the heptagons associated with
+courses made of singleton plains predicts the sign in all 34 known
+patterns. The conjecture is open. Page~\pageref{gap} gives the precise
+missing step. See page~\pageref{fivepairs} for a short formula and page~\pageref{status} for the bounds.
+
+\subheading{Three uses of the same product}
+Each ordered suffix $defg$ has three possible even starting rows. Choose
+one per suffix and write $X_r$ for its indicator. From $r=abcdefg$ the
+next start after a plain or a bob respectively is
+\[
+     P r=caebgdf,\qquad B r=caebdfg,\qquad D=P^{-1}B .
+\]
+At a \emph{joint} the three sources $r_i=D^i r$ have possible targets
+$P r_i$ and $P r_{i+1}$, with indices modulo three. The selected sources
+must match the selected targets. This is sufficient for a cover because
+every chosen start is then used once as a source and once as a target. Set
+\[
+ s_i=X_{r_i},\qquad t_i=X_{P r_i},\qquad
+ Z_i=X_{B r_i}\,X_{B^{-1}P r_i}=s_{i-1}t_{i+1}.
+\]
+Here are all allowed joint states up to rotation. Each entry is $s_i t_i$.
+A star marks $Z_i=1$.
+\begin{center}
+\begin{tabular}{@{}lccc l@{}}
+\toprule
+Matching & \multicolumn{3}{c}{Cyclic positions} & What the stars record\\
+\midrule
+Empty & \bits{00}& \bits{00}& \bits{00}&\\
+One plain & \bits{11}& \bits{00}& \bits{00}&\\
+One bob & \bits{10}& \bits{01}& \bits{00}&\\
+Two plains & \bits{11}& \bits{11}& \starred{00}& Both ends missing\\
+Two bobs & \bits{10}& \starred{11}& \bits{01}& Both ends present\\
+Plain and bob & \starred{10}& \starred{01}& \bits{11}& Two changes of selection\\
+Complete Q-set & \starred{11}& \starred{11}& \starred{11}& Three pairs of ends present\\
+\bottomrule
+\end{tabular}
+\end{center}
+A mixed joint contributes one \starred{10} and one \starred{01}. Counting
+just the former gives the mixed term in the local sign formula.
+
+Only a \starred{11} can break a wholly selected plain course. Let $Y$ be
+the set of these positions. The two bobs needed to avoid a plain are
+available there. Bobbing every complete Q-set realizes every such
+break simultaneously. A plain course is forced exactly when all seven
+starts are selected and none belongs to $Y$.
+
+\subheading{Why the sign matters}
+The successor permutation has sign $(-1)^{840-k}=(-1)^k$. The only
+local choice left once the starts are selected is at a complete Q-set.
+Changing all three plains there to bobs permutes three destinations
+cyclically. In particular every choice has the same sign.
+
+\newpage
+\heading{Pairing the two heptagons}\label{pairing}
+At a singleton joint one source and one target are selected. If joined
+by a plain, call it a \emph{singleton plain}. A course $C$ of seven
+such plains is a separate block in every calling on those starts.
+
+The excluded third successor at a joint is $Fr=caebfgd$. It is useful
+as a permutation of the possible starts. The two word orders below
+turn $P$ and $F$ into left shifts of one letter.
+\[
+       W_P(r)=b\,a\,c\,e\,g\,f\,d,\qquad
+       W_F(r)=b\,a\,c\,e\,f\,g\,d.
+\]
+Read the first word in steps of three, starting at $f$. This gives
+$f\,a\,g\,b\,e\,d\,c$. In the second convention that is the word for
+$Tr=afgcbed$. Direct substitution gives $T^3=1$ and $FT=TP^3$.
+Thus $T$ pairs each plain course with a forbidden cycle.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.89]
+\foreach \x/\titletext in {0/{Plain course},8/{Paired forbidden cycle}} {
+  \node[font=\sffamily\bfseries,text=accent] at (\x,2.63) {\titletext};
+}
+\foreach \i/\a in {0/2,1/1,2/3,3/7,4/6,5/5,6/4}{
+  \coordinate (L\i) at ({90-\i*360/7}:1.85);
+  \coordinate (R\i) at ([xshift=8cm]{90-\i*360/7}:1.85);
+}
+\foreach \i in {0,...,6}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,7)}
+  \pgfmathtruncatemacro{\k}{mod(\i+3,7)}
+  \draw[->,accent,thick,shorten >=9pt,shorten <=9pt] (L\i)--(L\j);
+  \draw[->,quiet!60,shorten >=9pt,shorten <=9pt] (R\i)--(R\k);
+}
+\draw[->,copper,line width=1.8pt,shorten >=9pt,shorten <=9pt] (R5)--(R1);
+\foreach \i/\a in {0/2,1/1,2/3,3/7,4/6,5/5,6/4}{
+  \node[circle,fill=accent,text=white,minimum size=17pt,font=\bfseries] at (L\i) {\a};
+  \node[circle,draw=quiet!65,fill=white,minimum size=17pt,font=\bfseries] at (R\i) {\a};
+}
+\foreach \i/\a in {1/1,3/7,5/5}{
+  \node[circle,draw=accent,fill=accent,text=white,minimum size=17pt,font=\bfseries] at (R\i) {\a};
+}
+\node[font=\sffamily\small] at (0,-2.4) {All seven starts selected};
+\node[font=\sffamily\small] at (8,-2.4) {One adjacent selected pair};
+\end{tikzpicture}
+\end{center}
+\smallnote{Kind 33, course through 1234756. A vertex is labelled by
+the first letter of the word in its own convention. Green means a
+selected start. On the right read $5,1,6,2,7,4,3$ in that order. The
+highlighted edge joins 1563274 and 6125743. The third selected start,
+4732516, is isolated. No forbidden edge is rung.}
+
+\subheading{Each counted edge is one of the original products}
+Write $I_C=1$ when all seven plains of $C$ are singleton plains,
+and $I_C=0$ otherwise. For $h=DTr$ we have $D^{-1}h=Tr$ and
+$Bh=FTr$. Hence the score of all the paired cycles is
+\[
+     H=\sum_C I_C\sum_{r\in C} X_{Tr}X_{TP^3r}
+       =\sum_C I_C\sum_{r\in C} Z_{DTr}.
+\]
+\key{Step-three conjecture.} Every bobs-only Erin cover satisfies
+$k\equiv H\pmod2$. An odd total would require at least one complete
+plain course. This would rule out a peal.
+
+\newpage
+\heading{Why the test works on the known families}
+There are only three ways to pair the two kinds of heptagon while
+commuting with even relabellings. The rotations preserving a plain word
+have to act by rotations on its partner. So the second word is read
+in constant steps on the first. The two word conventions differ by a
+transposition. Multiplication of the indices modulo seven must be
+odd, leaving steps 3, 5 and 6. On kind 50 they give totals of
+\key{7, 36 and 0}. The block count is 47 with complete Q-sets bobbed.
+
+\subheading{Only three of the 34 patterns can contribute courses}
+For each count pattern first discard a course if any of its seven joints
+has count other than one. Test whether its seven starts can occur
+together by intersecting the allowed settings of each independent
+component (page~\pageref{count}). Every possible qualifying course
+turns out to be present at every setting of its counts. The table
+classifies the seven paired positions per course.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Courses & Positions & Empty & Single & Double\\
+\midrule
+A, kind 14 & 3 & 21 & 0 & 0 & 21\\
+Kind 32 & 12 & 84 & 12 & 72 & 0\\
+B, kind 33 & 12 & 84 & 0 & 72 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A all 21 positions carry stars. In kind 32 none can carry a star.
+The other 31 patterns have $H=0$ and only even covers.
+
+\subheading{The parity of absent pairs in B}
+Exactly one paired position per qualifying course can contribute.
+These twelve positions are precisely the twelve original stars $o$
+in the four-point diagram on page~\pageref{arrows}. At each point
+there are three potential incoming arrows. A pair contributes its
+original star when neither arrow is present. For $d_i$ arrows arriving
+at point $i$ and $m$ arrows in total,
+\[
+ H=\sum_{i=0}^3\binom{3-d_i}{2}
+   =12-2m+\sum_{i=0}^3\binom{d_i}{2}
+   \equiv k\pmod2 .
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$H$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 12\\
+Diagrams & 6 & 24 & 32 & 36 & 36 & 16 & 12 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The twelve identities and actual cycle counts are checked on all 163
+diagrams. The remaining independent choices preserve both the sign and
+these products. This proves the formula for all
+\key{28,658,395,895,718} labelled start sets having the known counts.
+
+\smallnote{The calculation in \texttt{heptagon.py} includes every
+choice compatible with the counts of \datafile. The paired score
+commutes with reversal because $T$ commutes with the reversal of a six.}
+
+\newpage
+\heading{What remains to prove}\label{gap}
+Write $z=\sum_r Z_r$. On page~\pageref{form} the binary calculation
+gives 204 products of linear forms whose sum $Q$ satisfies
+\[
+                     k\equiv z+Q\pmod2
+\]
+for every cover. The permutation $r\mapsto DTr$ uses each star exactly
+once if we include all 360 courses. The step-three conjecture is
+therefore exactly the assertion
+\[
+       \boxed{\displaystyle Q\equiv
+                   \sum_{C:I_C=0}\ \sum_{r\in C}Z_{DTr}\pmod2 .}
+\]
+It would say that $Q$ cancels precisely the parity of the contributions
+discarded in the heptagon test. At present there is no general argument
+for this cancellation.
+
+\subheading{A weaker target suffices for non-existence}
+Suppose that no plain course is forced. On every plain orbit there must
+then be a missing start or a break. Under just that hypothesis it would
+suffice to prove $Q\equiv z$. Indeed, a cover with one block cannot have
+a forced plain course, and $k=1$ contradicts this equality.
+
+\subheading{A smaller local question}
+Let $A_i(r)$ say that the particular arc $P^ir\to P^{i+1}r$ is a
+singleton plain. In every known count pattern,
+\[
+        Z_{DTr}\, A_0(r) A_1(r) A_3(r)=1
+             \quad\Longrightarrow\quad I_{C(r)}=1.
+\]
+Among all 35 choices of three indices, only $0,1,3$ and the reversed
+choice $1,2,6$ work throughout. All 21 choices of two have
+counterexamples. The implication and the resulting parity identity
+would both need proofs for unrestricted covers.
+
+\subheading{Two shortcuts fail}
+Counting every forced course would give three in kind 36, where the
+block count is 32 with all complete Q-sets bobbed. Its one forced
+course has joints of size greater than one.
+
+Keeping only the seven joint names can also give the wrong answer.
+Change four starts in kind 23 as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+Remove &1246537&1247356&2416375&2417563\\
+Insert &2416537&2417356&1246375&1247563\\
+\end{tabular}
+\end{center}
+The course through 1234567 has all seven names present, yet none
+of its starts is selected. Its paired score is one. With all complete
+Q-sets bobbed there are 52 blocks and no plain course.
+
+\newpage
+\heading{Two ways to force odd parity}\label{seeds}
+The following tests use only positive information. Require $Z_r=1$
+at the images of each seed row under the indicated relabellings.
+The generators act on the bell names. There is no requirement that
+the cover itself have any symmetry.
+
+\begin{center}
+\begin{tabular}{@{}cllr@{}}
+\toprule
+Test & Generators & Seed rows & Products\\
+\midrule
+A & $(1234765),\ (237)(456)$ & 1425637, 1452367 & 42\\
+B & $(123)(567),\ (26)(37)$ & 1273645, 1364752, 1365724, 1532746 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{A.} The 42 products force all 840 starts and three complete plain
+courses, headed by 1475236, 1526374 and 1634725. Bobbing all complete
+Q-sets gives 79 blocks. Every calling has odd parity. All 42 specified
+stars occur at \bits{11}.
+
+\key{B.} The 48 products force 12 complete plain courses. To force odd
+parity as well, require just two more products, at joint 1357,
+\[
+                     Z_{3714562}=Z_{3716524}=1.
+\]
+This leaves precisely 28,672 start sets, all odd. None of these 50 stars
+is in $Y$. The first 48 comprise 24 at \bits{00}, 12 at \bits{10} and 12
+at \bits{01}. The last two give another \bits{10} and \bits{01}.
+
+\subheading{Finite proof from the rules of Erin}
+List the three starts for each suffix and the 17 possible states of
+each joint, counting rotations of the first table. Remove states that
+lack any required star. A start bit occurs at its suffix and at two
+joints. Whenever one list forces the bit, delete all incompatible
+alternatives on the other lists. Repeat until stable.
+
+Now try a surviving joint state and propagate again. If a list becomes
+empty, discard the assumed state. Repeat to stability. Every genuine
+solution survives. Already all the joint counts are fixed, and the
+listed courses can be checked one arc at a time from the surviving states.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Suffixes} & \multicolumn{4}{c}{Joints by size}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+ & Fixed & Two choices & Empty & Single & Double & Complete\\
+\midrule
+A & 840 & 0 & 168 & 525 & 126 & 21\\
+B, first 48 & 696 & 144 & 108 & 636 & 84 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For B join undecided suffixes that affect a common joint. Twelve
+components have four suffixes each and two choices apiece. One has
+96 suffixes and 163 choices. The smaller components preserve both
+the sign and all stars. This can be checked one component at a time
+since the joints they affect are disjoint.
+
+Of the 163 choices, 87 have even sign exponent and 76 odd. The last
+two products select seven odd choices, giving $7\cdot2^{12}=28{,}672$.
+Taking all 12 images of the pair detects every one of the 76.
+
+\smallnote{The checker \texttt{product\_tests.py} enumerates the components,
+follows the cycles and verifies the forced courses. No example file is needed.}
+
+\newpage
+\heading{Just counting the products}\label{count}
+Write $N_i$ for the number of joints with $i$ selected starts and $M$
+for the number using one plain and one bob. The first table gives the
+number $z$ of stars. There is also a way to count it in a single pass
+through the selected starts, using $F(abcdefg)=caebfgd$.
+\[
+ z=\sum_r Z_r=N_2+3N_3+M=\sum_u X_u X_{Fu}.
+\]
+Indeed, put $u=D^{-1}r$. Then $Fu=Br$. The pair $u,Fu$ is the forbidden
+pair at a singleton joint.
+
+\subheading{A result with a precise scope}
+A count pattern specifies the number of selected starts at \emph{each}
+of the 840 joints, up to relabelling and reversal. There are 34 patterns
+in \datafile. For every choice of starts and calls in these patterns,
+\[
+ \boxed{\displaystyle k\text{ odd}\quad\Longleftrightarrow\quad
+                    z\in\{157,159,210\}.}
+\]
+\begin{center}
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$z$ & Reference kinds & Labelled odd start sets & Forced plain courses, at least\\
+\midrule
+157 & 33 and 49--59 & 61,931,520 & 12\\
+159 & 33 and 49--59 & 3,440,640 & 12\\
+210 & 14 & 240 & 3\\
+\midrule
+ & Total & \key{65,372,400} &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The actual value of $z$ matters. For example 210 gives odd parity,
+whereas kind 27 allows 265 with even parity. Including the $2^{N_3}$
+choices of calls per start set gives 268,267,683,840 labelled odd covers.
+
+\subheading{How to count every setting}
+Fix the counts. For each cyclic order of the front three bells,
+enumerate the choices of starts with the prescribed counts on both
+sides. The only further restriction is at singleton joints. Exclude
+forbidden pairs and split the remaining choices into independent
+components. Link components when some product $X_uX_{Fu}$ reads
+a variable from each. The resulting groups have at most 163 settings.
+
+Vary each group in turn. Compute the change in $z$ and the change in
+parity by following actual calls. Changes in $z$ add by construction.
+For the quadratic sign formula on page~\pageref{sign}, check that the
+cross term vanishes for every pair of changes from different groups.
+Thus parity changes add modulo two. Combining the distributions and
+including all distinct labellings counts 28,658,395,895,718 start sets.
+
+The two patterns giving odd parity are those forced by A and B. Their
+numbers of labellings are $5040/21$ and $5040/24$. In B the 76 odd
+choices split as 72 with $z=157$ and four with $z=159$.
+
+\subheading{How far away must a counterexample be?}
+An independent finite search shows that changing the parity of fewer
+than 48 joint counts from a known pattern leaves \emph{all} counts
+unchanged. Thus any odd cover without a plain course must change at
+least 48 of these bits from every known pattern.
+
+\smallnote{See \texttt{product\_counts.py} for the distribution and
+\texttt{joint-parity.md} for the separate count search. Completeness
+of the 34 patterns is an open question.}
+
+\newpage
+\heading{Two covers with the same set of breaks}
+\subheading{A permutation that separates the two effects}
+At every joint first take all plains whose two ends are present. Pair
+any remaining source with the sole remaining target. This auxiliary
+permutation has one cycle for every wholly selected plain course.
+Write $W$ for their number and $h$ for the number of other cycles.
+
+Only the two-bob row of the table uses a forbidden step in this
+construction. The auxiliary permutation sends \bits{10} directly to
+the target at \bits{01} and leaves a plain at \bits{11}. Swapping the
+destinations gives the legal pair of bobs, changing the sign once.
+
+If there are $d$ double-bob joints and $t$ complete Q-sets, then $|Y|=d+3t$
+and
+\[
+ \boxed{\displaystyle k\equiv W+h+d\equiv W+h+|Y|+t\pmod 2.}
+\]
+
+\subheading{A change of 24 starts}
+Start with kind 33 in \datafile. At each of the four suffixes on a line
+below interchange the two indicated prefixes. For instance, replace
+1264735 by 6124735 and 6124357 by 1264357. Choose bobs at all complete
+Q-sets in both covers.
+\begin{center}
+\begin{tabular}{@{}lc@{\qquad}lc@{}}
+\toprule
+Prefixes & Suffixes & Prefixes & Suffixes \\
+\midrule
+126, 612 & 4735 5374 4357 5743 & 267, 726 & 1354 5413 1435 5341\\
+156, 615 & 3274 7432 3427 7243 & 315, 531 & 4627 7264 4276 7642\\
+237, 723 & 4516 6154 4165 6541 & 375, 537 & 2164 6421 2416 6142\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Starts & $W$ & $h$ & $d$ & $t$ & $|Y|$ & Mixed & Forced & Blocks\\
+\midrule
+Original & 26 & 50 & 12 & 12 & 48 & 36 & 13 & \key{58}\\
+Changed & 20 & 43 & 12 & 12 & 48 & 39 & 13 & \key{49}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only nine values of $Z$ change. At each of the joints 6125, 7236 and
+5317, two plains give way to a plain and a bob. A \starred{00} disappears
+and a \starred{10} and a \starred{01} appear. No \starred{11} changes.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Joint & Old \starred{00} & New \starred{10} & New \starred{01}\\
+\midrule
+6125 & 1567243 & 1564237 & 1563274\\
+7236 & 2675341 & 2674315 & 2671354\\
+5317 & 3756142 & 3754126 & 3752164\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{The agreement is exact.} The same 48 rows belong to $Y$. The
+same 13 courses are forced, with identical selected sources and targets
+at all 91 joints they meet. The counts at all 840 joints also agree.
+These data together cannot determine the sign. In particular the example
+leaves the conjecture intact, since both covers contain plain courses.
+
+\smallnote{This is the empty arrow diagram and the three arrows into point 1
+in the four-point description of kind 33. The checker \texttt{boundary.py}
+compares the two constructions and follows the actual calls.}
+
+\newpage
+\heading{What the breaks still determine}\label{arrows}
+For A, requiring the 42 positions to lie in $Y$ is equivalent to the
+original test. This fixes all 105 breaks. For B, use the group of order
+12 on page~\pageref{seeds}. Take all images of 1254376, 1256347, 1257364 and 1325746
+to form $Y_0$ of size 48. Adjoin the images of 1524673 and 1527634 to
+form $Y_+$ of size 72. Then for \emph{any} cover
+\[
+ \boxed{\displaystyle Y_0\subseteq Y\subseteq Y_+
+  \quad\Longleftrightarrow\quad \text{the first 48 products of B are one}.}
+\]
+Those 48 positions are disjoint from $Y_+$. To verify the forward
+implication, start with the two restrictions on $Y$. Propagate as on
+page~\pageref{seeds}, testing states of both joints and suffixes. If some required
+product is still unresolved, branch on every state of one undecided
+list. The search closes in 129 nodes. For the converse, the 163 choices
+in B have intersection $Y_0$ and union $Y_+$ for their sets of breaks.
+
+\subheading{An explanation on four points}
+The 163 choices correspond to diagrams on four points with at most
+one arrow leaving each point, no loops and no opposite pairs. At
+each point, group the three possible incoming arrows into three
+unordered pairs. Each pair corresponds to one of the 12 images of
+joint 1357. For a pair with presence bits $x,y$, its three positions
+$o,a,b$ have the following indicators, with $Y_r=[r\in Y]$.
+\[
+ (Z_o,Z_a,Z_b)=\big((1-x)(1-y),x,y\big),\qquad
+ (Y_o,Y_a,Y_b)=\big(0,x(1-y),(1-x)y\big).
+\]
+The other 144 stars are fixed. Thus if $d_i$ arrows enter point $i$,
+\[
+ z=156+\sum_i\binom{d_i}{2},\qquad
+ |Y|=48+2\#\{i:d_i=1\text{ or }2\},\qquad k\equiv z\pmod2
+ \quad\text{in B}.
+\]
+An unequal pair reveals both its bits in $Y$. Only 000 and 111 are
+indistinguishable. Three arrows entering one point preclude any other
+arrow. Thus as soon as $Y\ne Y_0$, every unresolved triple is 000.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Number of different sets $Y$ & $|Y|=48$ & 50 & 52 & 54 & 56\\
+\midrule
+Allowing only even parity & 0 & 12 & 36 & 32 & 6\\
+Allowing only odd parity & 0 & 12 & 36 & 24 & 0\\
+Allowing both & 1 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subheading{Exactly four more questions in the worst case}
+When $Y=Y_0$, the empty diagram is even. The four diagrams with all
+three arrows into one point are odd. Ask for $Z$ at
+\[
+ \text{2631745}\qquad\text{1567243}\qquad\text{1523647}\qquad\text{3712546}.
+\]
+The empty diagram gives four ones. Each odd diagram loses exactly one.
+Each changes nine positions from the empty diagram, and the four sets
+of nine are disjoint. Any three individual queries on the empty diagram
+leave an odd diagram possible, even if chosen adaptively.
+
+\smallnote{The 12 triples of positions and the full checks are in
+\texttt{break\_sets.py}. They use no example file.}
+
+\newpage
+\heading{Adding or removing stars}
+Start with any cover in one of the 34 known count patterns. At a
+step, take any other cover whose star set contains the previous one
+or is contained in it. The direction may change from step to step.
+
+\key{Result.} Every cover reached still has known counts, and the
+parity of $k$ never changes. From an odd cover even the same three
+or twelve plain courses survive. All seven joints of each of these
+courses have just one source and one target.
+
+\subheading{Two one-sided tests}
+Write $\mathcal Z$ for the set of stars and $n_q$ for the count at
+joint $q$, named by the first four bells of its targets. At fixed
+labelled counts $n$ put
+\[
+ L_n=\bigcap\mathcal Z,\qquad U_n=\bigcup\mathcal Z,\qquad
+ H_n=\{q:n_q\ge2\}.
+\]
+The intersection and union run over \emph{all} starts with those
+counts. $H_n$ is exactly the set of joints carrying at least one star.
+
+Take any of the 8,301 labelled versions of the known patterns as $n$.
+If another cover has counts $m$ and stars $\mathcal Z'$, either of
+the following suffices to force $m$ to be a known vector.
+\[
+              L_n\subseteq\mathcal Z'
+              \qquad\text{or}\qquad H_m\subseteq H_n .
+\]
+In A and B either test forces $m=n$. Neither pattern occurs as an
+additional answer to any other test. Here are two ways to recognize
+these families using only \emph{zeros}. Take the indicated joint
+names and their images under the groups on page~\pageref{seeds}. Require every
+product at every joint outside this list to vanish.
+
+\begin{center}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Family & Joint names & $|H_n|$ & $|L_n|$ & $|U_n|$\\
+\midrule
+A & 1235 1247 1253 1264 1276 1432 1467 &147&210&210\\
+B & 1237 1256 1263 1275 1326 1357 1362 1536 &96&144&180\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subheading{Why parity survives}
+The first test gives closure when adding stars, the second when
+removing them. Only A and B admit odd parity. A has just one star set.
+In B, adding stars preserves every arrow. Adding an arrow into a point
+with zero or one incoming arrow would remove the star at an empty pair.
+Thus the only strict increase goes from two arrows into one point to
+three. No other arrows can then remain. These twelve strict inclusions
+all go from 157 to 159 stars. Both ends are odd.
+
+There are $240+210\cdot76=16{,}200$ labelled odd star sets in the
+known patterns. In B, 60 are isolated per labelling and the other
+16 fall into four groups of four. Counting A as well gives
+\key{13,680 connected components} under inclusion. No further cover
+can join two of these components.
+
+\newpage
+\heading{How far must the products move?}
+\key{A new count pattern must lose at least nine common stars from
+every known pattern, and at least thirteen from A or B.} It must also
+gain a star at a joint outside the old $H_n$. Thus the distances in
+the 2,520 product bits are at least 10 and 14 respectively.
+
+Allowing arbitrary changes of up to nine bits at each step still
+cannot take a known pattern to a new one. Up to two bit changes even
+preserve the sign. Three can change it. In B, add a second arrow
+into a point which already has one and no other arrows in the diagram.
+One star goes and two appear.
+
+\subheading{Verifying the one-sided tests}
+The lower test propagates the factors of $L_n$ as on page~\pageref{seeds}, branching
+on a joint with ambiguous count if necessary. In 59 nodes it reaches
+46 leaves. Each gives known labelled counts. Every additional answer
+$m$ has $L_n\subsetneq L_m$. It follows by testing in both directions
+that a precise star set from a known pattern determines all its counts.
+
+For the upper test group the joints by the unordered four-set in their
+names. Each gives two $4\times4$ count matrices with zero diagonal and
+row and column sums three. Try their $138^2$ possibilities, disallowing
+counts above one outside $H_n$. At each front cube try all $3^{12}$
+colourings. Match the six counts at a corner to the corresponding
+four-set. Across a singleton exclude the forbidden pairing. Propagate
+these restrictions both ways and branch on the remaining count tables,
+then on the cube choices until a witness or a contradiction is reached.
+
+Two lists $H_n$ coincide after relabelling. The 33 tests take
+5,819,220 count nodes, returning 55 labelled vectors with repetitions
+between tests. All are known. The tests for A and B alone need 53 and
+72 count nodes.
+
+\subheading{Checking every set of omissions}
+Give the common stars any labels in $\F^8$. Any eight or fewer labels
+lie in some affine hyperplane because their differences from the first
+span dimension at most seven. For each of $2(2^8-1)=510$ hyperplanes
+require every product outside it and try to force the rest back.
+
+For kind 15 use two independent equations in nine coordinates, giving
+173,740 smaller sets. For A and B use one equation in twelve coordinates.
+Where deductions stall, partition the unresolved products into one
+more group than the allowed omissions. Some group is intact. Try each
+in turn, proceeding until every deduction is proved. All cases close.
+
+\smallnote{See \texttt{product-inclusions.md} for the complete list
+of additional count vectors, the two helper programs and reproduction
+commands. The two families A and B can be checked without a census file.}
+
+\newpage
+\heading{Where can the sign change?}\label{comparison}
+Compare any two covers with the same joint counts $n$. There is a
+short rule using only two kinds of differences.
+
+\subheading{At a double joint}
+The matching has one of three types, two plains, two bobs or one
+of each. Count a joint in $J$ if \emph{the type changes and the two
+sets of stars are disjoint}. The 58 and 49 block examples give $J=3$.
+
+\subheading{In a front cube}
+Fix a cyclic order of the front three bells. For each pair $e\ne d$
+of outside bells there is one six with $e$ in fifths and $d$ in
+fourths. Its selected start gives one of three colours, the three
+rotations of the front bells. Draw this on the edge $L_e R_d$ of a
+cube, with the diagonal $L_iR_i$ absent. Each of the eight corners
+has three incident edges. For each colour the number of occurrences
+there is the count of a joint.
+
+Mark an edge if its colour changes. Count the cube in $T$ when the
+marked edges are three paths of lengths $2,2,4$ between two corners
+on the same side. The paths have no internal corners in common.
+This is a theta graph.
+
+\begin{center}
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,
+   leftv/.style={circle,draw=ink,fill=ink,inner sep=2.6pt},
+   rightv/.style={circle,draw=ink,fill=white,inner sep=2.5pt,line width=1pt}]
+ \coordinate (a) at (-2.6,0); \coordinate (b) at (2.6,0);
+ \coordinate (x) at (0,1.32); \coordinate (y) at (0,0);
+ \coordinate (u) at (-1.47,-1.32); \coordinate (v) at (0,-1.32);
+ \coordinate (w) at (1.47,-1.32);
+ \draw[quiet,densely dashed,line width=1pt] (y)--(v);
+ \draw[accent,line width=1.75pt] (a)--(x)--(b) (a)--(y)--(b)
+                               (a)--(u)--(v)--(w)--(b);
+ \node[leftv,label=left:$L_0$] at (a) {};
+ \node[leftv,label=right:$L_1$] at (b) {};
+ \node[leftv,label=below:$L_2$] at (v) {};
+ \node[rightv,label=above:$R_2$] at (x) {};
+ \node[rightv,label=above:$R_3$] at (y) {};
+ \node[rightv,label=below:$R_1$] at (u) {};
+ \node[rightv,label=below:$R_0$] at (w) {};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+\small The eight solid edges change. The dashed edge stays fixed.
+The eighth corner $L_3$ and its three unchanged edges are omitted.
+Each path exchanges one pair of colours, with a different pair on
+each path.
+\end{minipage}
+\end{center}
+
+\key{Comparison theorem.} If the two block counts are $k,k'$ then
+\[
+                 \boxed{k+k'\equiv J+T\pmod2.}
+\]
+In the known count patterns $T=0$. Even before testing singleton
+matchings, 842 pairs of local colourings give a theta graph across
+the 34 patterns. Requiring the factors of their common stars rules
+out every one of those pairs.
+
+\subheading{When all products agree}
+Then $J=0$. The dashed edge cannot have three distinct colours
+at both ends. It would have to be the third colour for two different
+pairs. Thus a double has moved at one end. With the stars fixed the
+only way to do this is to change a \starred{00} to a \starred{11}
+or conversely. So a change of sign with $n$ and all products fixed
+must also change a break.
+
+\newpage
+\heading{Proof of the comparison theorem}
+Use the local sign formula $k\equiv K+R+M$ from the sign note.
+The crossing term $K$ depends only on the counts. The term $M$
+counts mixed doubles. The term $R$ adds the permutation parities
+at the corners with three distinct colours, called rainbow corners.
+When comparing fillings of one cube with the same counts, any fixed
+orders of the colours and incident edges work. The order corrections
+are then identical for the two fillings.
+
+\subheading{The graph of changed colours}
+A corner has degree zero, two or three in the marked graph. Degree
+three requires a rainbow corner and a cyclic permutation of its
+colours. Degree two at a rainbow corner changes the sign by one
+transposition. Degree two at a repeated corner changes which position
+is omitted by the double. Write $d$ for the number of these changed
+double ends. Thus
+\[
+ R_{\rm cube}+R'_{\rm cube}\equiv
+           d+\#\{\text{degree-two corners}\}\pmod2 .
+\]
+Let $p,q$ be the numbers of degree-three corners on the left and
+right respectively, and $l,r$ the numbers of degree-two corners.
+Then $3p+2l=3q+2r$. If $l+r$ is odd we can interchange the two
+sides so that $p=q+2$ and $r=l+3$.
+
+If $q=1$, three left poles meet one right pole. At each pole the
+three colours rotate in a fixed direction. Adjacent poles rotate
+in the same direction. But two of the left poles are also linked
+through a degree-two corner, where $a\to b$ continues as $b\to a$.
+This forces opposite directions, a contradiction.
+
+Thus $q=0$ and $p=2$. Two left poles have exactly two common
+neighbours. We need $l=1,r=4$, giving precisely the paths of lengths
+$2,2,4$ on page~\pageref{comparison}. Conversely this graph has
+five degree-two corners.
+
+\subheading{Collecting both ends of each double}
+Label the targets by their forbidden sources. At a double let $a,b$
+be the omitted source and target, and $c,d$ the two omissions after
+the change. The stars label the positions other than $a,b$ in the
+first case, and other than $c,d$ in the second. The contribution
+from changed double ends and the two mixed indicators is
+\[
+             [a\ne c]+[b\ne d]+[a=b]+[c=d]\pmod2.
+\]
+This is the parity of the changes round $a,b,d,c,a$. It is one
+exactly when three labels occur and the repeated one is adjacent
+to itself. Three labels mean disjoint star sets. A repetition in
+opposite places would mean equal matching types, since these are
+given by $b-a$ and $d-c$ modulo three. This proves the rule.
+
+\newpage
+\heading{An affine rule for breaks}\label{affine}
+\key{Theorem.} Given $n$ and the star set $\mathcal Z$, one can
+calculate a bit $c$ and a set $L$ of stars at pure doubles such that
+for every cover realizing those data
+\[
+                       \boxed{k\equiv c+|L\cap Y|\pmod2.}
+\]
+Here is a proof which gives a little more. At fixed $n$ the term
+$R$ is a constant plus a sum of functions, one of the omitted
+position at each end of each double. Once the stars are given, each
+position is fixed or is determined by the break bit of its star.
+A function of a single bit is affine over $\F$.
+
+\subheading{Following the six faces of a cube}
+Use the three nonzero vectors in $\F^2$ as colours. The sum $p_v$ of
+the incident colours at corner $v$ is fixed. It vanishes at a rainbow
+corner and is the lone colour at a double. Two fillings $x,x'$ of
+the same counts differ by $x'_e+x_e=t_f+t_g$ on an edge between
+faces $f,g$, since the face boundaries generate the cycle space.
+Write $[a,b]=a_1 b_2+a_2 b_1$. Then
+\[
+       R_{\rm cube}(x)+R_{\rm cube}(x')
+         =\sum_v\left[p_v,\ \sum_{f\ni v}t_f\right]\quad\text{in }\F .
+\]
+
+To see this, order the incident edges around each corner starting
+at any cut, with colours $x_1,x_2,x_3$. Put $\beta(a,b)=a_1b_2$.
+Up to a constant $R_{\rm cube}$ is
+\[
+ \sum_v\left(\sum_{i<j}\beta(x_i,x_j)+[p_v,x_2]\right)
+                   +\sum_e\beta(x_e,x_e).
+\]
+Swapping distinct neighbours changes the inner sum by one. At a
+double the middle-slot correction cancels this change. The edge
+sum is constant at fixed counts. Add $t$ on a face. For successive
+edges $a,b$ the corner sum changes by $\beta(a,t)+\beta(t,b)+\beta(t,t)$.
+These changes cancel the edge sum changes. When the cut splits the
+pair there is an extra $[p_v,t]$. The middle-slot correction adds
+the same term on the two other faces at $v$, proving the identity.
+
+The faces at each non-rainbow corner form a triangle in the dual.
+Their union is connected unless just two opposite corners contribute.
+Set one potential to zero and follow a tree of this union. Only
+edges at non-rainbow corners are read, so the expression splits by
+double ends as claimed.
+
+Two opposite exceptions have identical colour multisets. On the
+remaining hexagon a colour absent there occupies alternate edges.
+At each of the other three edges the spoke colours agree. Reading
+preceding edge, following edge, spoke gives opposite orders at its
+ends, so the sum is constant.
+
+\newpage
+\heading{How many breaks need checking?}
+Fix $n$ and the stars. At each cube try all local colourings with
+these counts and the two factors of each star required on their
+respective sides. Ignore all singleton matchings. At a pure double
+each end has one bit, recording whether the central position of the
+star is present. For an actual cover both end bits agree with the
+break bit.
+
+Let $d$ be the binary rank of the differences of the local end
+vectors. Let $b$ be the fewest of these bits whose sum gives, up
+to a constant, the local $R$ plus the sum of all its end bits.
+By the comparison proof the change in this adjusted expression is
+the theta indicator.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Largest $b$ at one count table & 0 & 1 & 2\\
+\midrule
+Number of tables & 394,030 & 7,620 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Checking all 531,441 colourings, grouped by counts, gives
+$2d+b\le6$. For each double end try each possible single required
+occurrence of its colour. Requiring a second one can only fix a bit.
+
+Add the 70 local expressions. Every actual end bit occurs twice in
+the adjustment, so these terms cancel. This gives a first list of
+at most $\sum b$ break positions. Wherever a nonempty subset of
+the listed bits at one cube has constant sum, remove it and adjust
+the constant. If $m$ positions remain, each cube meets at most $d$
+of them. Each position has two ends, so
+\[
+                 5m\le2\sum d+\sum b\le420,\qquad
+                 \boxed{m\le84}.
+\]
+In the 34 known count patterns the 842 exclusions on
+page~\pageref{comparison} give $b=0$ everywhere.
+
+\subheading{A symmetry obstruction for a peal}
+Suppose a double transposition, or a single transposition with
+reversal, preserves $n,\mathcal Z$ and $Y$. Then \key{$k$ is even},
+even when the selected starts themselves move.
+
+Indeed the non-rainbow corners are prescribed. On paired cubes use
+one filling and its image. Every fixed cube admits a symmetric filling
+with the same prescribed corners. Match the doubles and full joints
+legally, allowing the forbidden step at a singleton. The resulting
+auxiliary permutation has the same parity by the cube rule. The
+two-part comparison counter still applies to the extra step. For
+reversal the permutation is a product of two fixed-point-free
+involutions, each with 420 transpositions.
+
+\smallnote{See \texttt{cube-parity.md} for the fixed-cube proofs and
+the case of symmetric counts alone. The checker \texttt{cube\_sign.py}
+constructs the list without reading the singleton choices.}
+
+\newpage
+\heading{Read the sign from changes of selection}\label{sign}
+Mark $r$ when $X_r\ne X_{Pr}$. Let $S$ be the set of selected starts, so the
+marked positions form $U=S\triangle P^{-1}S$. Every plain course has an
+even number of marks. Every joint has zero or two, by balance.
+
+List the positions in two orders. Concatenate the 360 plain courses
+in their $P$ direction. Separately, concatenate the 840 joints in their
+$D$ direction. The order of groups and the head of each are arbitrary.
+Let $i(r),j(r)$ be the positions of $r$ within its groups of seven and
+three, starting at zero. Let $I(U)$ count the inversions in changing
+between the two lists restricted to the marks.
+
+\key{Theorem.} For any cover the parity of the number of blocks is
+\[
+ \boxed{\displaystyle k\equiv q(U)=I(U)+\frac{|U|}{2}
+                 +\sum_{r\in U}\big(i(r)+j(r)\big)\pmod2.}
+\]
+The marks need no indication of which end was selected.
+
+\subheading{Proof by pairing the marks}
+Temporarily restore the labels \bits{01} and \bits{10}. Make two lists
+of ordered pairs.
+
+\textbf{On a plain course,} pair each \bits{01} with the next \bits{10}.
+The forward distance counts the selected starts in that run. Altogether
+the runs have length $|S|-7W$.
+
+\textbf{At a marked joint,} pair the unique \bits{10} with the unique
+\bits{01}. The forward distance is one, except at a double-bob joint
+where it is two. The total is $|U|/2+d$.
+
+Alternating these two sets of pairs traces the $h$ cycles of the
+auxiliary permutation outside the wholly selected courses. Changing
+between the two lists of pairs has sign exponent $h$. Indeed, we can
+reorder whole pairs freely, since swapping two pairs is even. Follow
+each cycle in turn. The two lists on a cycle differ by a one-place
+rotation of an even number of marks, of odd sign.
+
+Let $w_P,w_D$ count pairs whose first member lies later in its list
+than the second. The members are cyclically consecutive among the marks.
+Each wrap therefore contributes one odd rotation in returning to linear
+order, giving $h\equiv I(U)+w_P+w_D$.
+
+Sum the displacements of the pairs. Each wrap subtracts the group
+length. Modulo two a difference of positions equals their sum, so
+\[
+ \sum_{r\in U}i(r)\equiv |S|-7W-7w_P,\qquad
+ \sum_{r\in U}j(r)\equiv |U|/2+d-3w_D.
+\]
+Substitution in $k\equiv W+h+d$ cancels both $W$ and $d$, leaving
+$|S|+k\equiv q(U)$. A cover has $|S|=840$. The more general identity
+holds for any union of disjoint blocks.
+
+\subheading{The same test using unmarked rows}
+Let $\Omega$ be all 2,520 positions. Each row is involved in a number of
+inversions with the parity of the sum of its two positions in the full
+lists. Summing over marked rows counts just the inversions between marked
+and unmarked rows modulo two. Whole group offsets vanish by evenness, giving
+\[
+ q(U)\equiv I(\Omega\setminus U)+I(\Omega)+|U|/2\pmod2.
+\]
+
+\smallnote{Independent checks cover all 128 plain-course words, every matching
+at a joint, and each of the 2,584 individual blocks in \datafile.}
+
+\newpage
+\heading{A stronger two-part obstruction}
+\key{Theorem by finite linear algebra.} Swap two disjoint pairs of bells.
+Suppose the resulting change of the starting rows can be made, modulo
+two, by toggling whole plain and bob orbits. The number of blocks must
+be even. This includes an exact two-part as the case of no change at all.
+A single swap coupled with reading backwards also forces even parity.
+
+\subheading{Why whole orbits can be ignored}
+Work over $\F$. The function $q$ is quadratic on sets of marks with even
+size at each plain course and joint. Write
+$\omega(U,V)=q(U\triangle V)+q(U)+q(V)$.
+In the linear function $\omega(U,\cdot)$ the coefficient of $r$ is
+\[
+ [r\in U]+\#\{\text{earlier marks in its course}\}
+          +\#\{\text{earlier marks in its joint}\}\pmod2.
+\]
+The first term comes from half the number of marks. The others follow
+by counting reversed pairs, since whole earlier groups contribute zero.
+
+Toggling a full plain orbit leaves $U$ unchanged. A bob orbit gives ten
+marks with $q=0$, since it is a 5-cycle. For each of its five starts $r$
+the marks pair as $(P^{-1}r,r)$ on the plain courses and $(r,Dr)$ at the
+joints, since $PDr=Br$. These are five distinct courses and five distinct
+joints, as $B$ fixes the last two bells. Start each group at the first
+of its pair. Every mark is second exactly once, cancelling the first
+term above. Changing a head only adds a whole group, which pairs to zero
+with any allowed $V$. Thus toggling a bob orbit also preserves $q$.
+
+\subheading{How the calculation works}
+Let $\mathcal O$ be the binary span of the 360 plain and 504 bob orbits,
+of rank 863. The all-ones vector belongs to $\mathcal O$ and has no marks.
+Complementing $X$ therefore lets us use homogeneous suffix and joint
+equations modulo two. Their solution space has dimension 931.
+
+For a relabelling $g$ find the kernel of $x\mapsto (1+g)x\bmod\mathcal O$
+on this space. With reversal the action is $abcdefg\mapsto g(acbedgf)$.
+Test $q$ on a basis of the resulting classes and $\omega$ on all pairs.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Relabelling & Kernel & Modulo $\mathcal O$ & Rank of $\omega$ & $q$ vanishes\\
+\midrule
+$(12)(34)$ & 565 & 368 & 0 & yes\\
+$(12)$ with reversal & 567 & 370 & 0 & yes\\
+$(12)(34)(56)$ with reversal & 569 & 372 & 2 & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+Quadraticity proves the first two results on the entire kernel.
+Conjugating by even permutations covers every choice of the indicated
+swaps. The third row permits odd parity in the linear equations alone.
+
+\subheading{A sharp consequence}
+For an odd cover the group $H$ of even relabellings preserving the class
+has odd order, since every even involution on seven bells swaps two pairs.
+Its point stabilizer has order dividing 45. If divisible by five, its
+Sylow 5-subgroup is unique by counting, so the stabilizer lies in the
+normalizer of order 20. Thus its order is five or divides nine.
+
+If intransitive, $H$ fixes a bell since all orbit sizes are odd. Otherwise
+the number of Sylow 7-subgroups divides the point stabilizer order and
+is 1 modulo 7, hence is one. The normalizer has order 42. Thus $|H|\le21$,
+attained by kind 14.
+
+\newpage
+\heading{The cost of removing a plain course}
+Here is a separate, quantitative result using ordinary real arithmetic.
+Use a reference start indicator $S$ and let $X$ be any other cover.
+For every plain orbit $C$ and bob orbit $L$ choose arbitrary real
+numbers $a_C,b_L$. The part of the change left over at $r$ is
+\[
+             e_r=X_r-S_r-a_{C(r)}-b_{L(r)}.
+\]
+Each reference family below has a specified collection $\mathcal F$ of
+forced plain courses. Count how many of the $7|\mathcal F|$ plain arcs
+on those courses are missing from the new calling. Call this number $m$.
+
+\key{Certificate bound.} With the constants in the table,
+\[
+                  G\sum_r |e_r|\ \ge\ K m.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reference kinds & $|\mathcal F|$ & $K$ & $G$ & \shortstack[r]{Lower bound on $\sum|e_r|$\\if no plain course}\\
+\midrule
+13 & 24 & 4 & 3 & 32\\
+14 & 3 & 21,078 & 8,697 & 8\\
+33 and 49--59 & 12 & 11,299,043,520 & 11,998,520,640 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows cover both patterns of joint counts that admit odd
+parity among \datafile. The inequalities hold for every setting of the
+reference counts. There is no restriction on the new cover. In particular,
+if the whole change can be written as real sums of whole orbits, every
+listed course survives.
+
+\subheading{Why the bound holds}
+For each row of the table an integer certificate gives scores $g_r$ with
+$|g_r|\le G$ summing to zero on each plain and bob orbit, and potentials
+$v_r$. For each suffix take the least cost among its six possible arcs
+$r\to t$, using cost
+\[
+ g_r+v_r-v_t+K[\,C(r)\in\mathcal F\text{ and }t=Pr\,].
+\]
+The sum of these 840 minima equals $g\cdot S+7K|\mathcal F|$ by direct
+calculation. In any cover the potentials telescope, so the total cost
+is $g\cdot X+K(7|\mathcal F|-m)$. Comparing the two gives
+$Km\le g\cdot(X-S)=g\cdot e\le G\sum |e_r|$.
+
+Without a plain course, $m\ge|\mathcal F|$. The rounded bounds hold
+even for real coefficients. Add the same random $\theta$ uniform on
+$[0,1)$ to every $a_C$ and $-b_L$ and round each down. The difference
+of the two rounded values lies at a neighbour of $a_C+b_L$ and has
+that mean. Absolute deviation from the integer $X_r-S_r$ is linear
+between those neighbours. Thus rounding preserves the expected total
+error and every rounded choice satisfies the integer bound.
+
+\smallnote{The files \texttt{boundary-weights.txt} and \texttt{boundary\_weights.py}
+give the scores, the chosen courses and the integer verification. Adding
+orbits modulo two in the symmetry test can change these scores.}
+
+\newpage
+\heading{A correction with 204 products}\label{form}
+The following result applies to \emph{every} cover. The number of
+stars is $z=\sum_r X_rX_{Fr}$. There are 204 bits $d_i$ obtained
+from the parities of the joint counts and 204 linear forms $\ell_i$
+in the start indicators with
+\[
+       \boxed{\displaystyle k\equiv z+
+                  \underbrace{\sum_{i=1}^{204}d_i\ell_i(X)}_{Q(X)}
+                   \pmod2 .}
+\]
+Fixing the $d_i$ makes $k+z$ linear in the starts. This allows even
+the integer counts at the joints to change.
+
+\subheading{What the bits measure}
+In a front cube use the three nonzero vectors in $\F^2$ for the
+three colours. Let $p_v$ be the sum of the three edge colours at the
+corner $v$. It is read from the three joint-count parities there.
+For a square face $f$ put $d_f=\sum_{v\in f}p_v$. Opposite faces have
+equal sums since each edge is counted twice over all eight vertices.
+Three faces per cube give $70\cdot3\cdot2=420$ bits, of which 204
+are independent.
+
+\subheading{Construction by binary elimination}
+Take the vector space $V$ of starts satisfying homogeneous suffix
+equations and joint balance modulo two. Adding the all-ones vector
+puts a cover in $V$ and preserves the marks, the face sums and the
+parity of $z$. Define $Q(x)=q(U(x))+z(x)$ using page~\pageref{sign}.
+Let $b$ be its polar form and $W$ the kernel of the face sums on $V$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $\dim V$ & $\dim W$ & Face rank & Rank of $b$\\
+\midrule
+Binary elimination & 931 & 727 & 204 & 408\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{The essential check is $Q|_W=0$.} For every basis vector $w$ of
+$W$, calculate $Q(w)=0$ and verify that $b(w,\cdot)$ lies in the span
+of the suffix, joint and face equations. Thus all cross terms vanish
+on $W$ too.
+
+Choose 204 independent face bits $d_i$ and lifts $r_i\in V$ with
+$d_j(r_i)=[i=j]$. Put $u=\sum_i d_i(x)r_i$. Since $x+u\in W$ we
+have $Q(x)=Q(u)+b(u,x)$. Expansion gives
+\[
+   \ell_i(x)=b(r_i,x)+Q(r_i)d_i(x)+\sum_{j<i}b(r_i,r_j)d_j(x).
+\]
+Each product contributes rank at most two, so 204 is minimal on
+$V$. The checker tests the final form on every basis vector and every
+cross term. See \texttt{face\_form.py} and \texttt{face-parity.md}.
+
+\newpage
+\heading{Changing the reference cycle}
+There is a second link with the forbidden heptagons. Interchange places
+six and seven and interchange bell labels 1 and 2. Call this reflection
+$M$. It preserves bob arcs and interchanges $P$ with $F$. For
+$A=P,B,F$ write $z_A=\sum_r X_rX_{Ar}$. Thus $z_F=z$.
+
+Let $q_X$ denote the mark formula on page~\pageref{sign}, evaluated on
+$X$. It can be calculated on a balanced set even if a singleton lacks
+an allowed edge. For every cover
+\[
+                          \boxed{k\equiv q_{MX}+z_B\pmod2.}
+\]
+The marks on the right can be read along the forbidden cycles before
+reflection. In particular the correction $q_X+z_F$ has the same value
+after reflection, with the forbidden pairs then counted along $P$.
+
+\subheading{Proof}
+For a balanced selection $S$ temporarily accept the forbidden edge at
+any singleton that requires it. At a double take the unique legal
+matching and at a full joint take bobs. If this gives $a$ cycles and
+uses $u$ forbidden singletons, then
+\[
+                        q_X\equiv |S|+a+u .
+\]
+In the mark proof each forbidden singleton adds one to the distance
+in the joint. Its 10 and 01 are two steps apart where a singleton bob
+takes one step. Nothing else in the proof changes.
+
+Compare using $P,B$ with using $F,B$ on the same starts.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item At a singleton the selected edge is unchanged. The correction
+for a forbidden edge changes exactly when the edge is a $P$ or an $F$.
+\item At a double the two matchings coincide exactly when the omitted
+pair is a bob. Otherwise they differ by a transposition.
+\item At a complete joint take the same three bobs. An empty joint
+contributes nothing.
+\end{itemize}
+In each case the change of sign exponent equals the contribution to
+$z_P+z_F$. Over all joints the three pair counts sum to $\sum n_q^2$,
+of parity $|S|$. Consequently
+\[
+             q_X+q_{MX}\equiv z_P+z_F\equiv |S|+z_B.
+\]
+For a cover $|S|=840$ and $q_X\equiv k$. The identity follows.
+
+\smallnote{The next two pages show why the reflected starts cannot
+themselves support an Erin cover. This makes the extension to
+forbidden singletons essential for this proof.}
+
+\newpage
+\heading{A singleton plain is unavoidable}\label{single}
+Write $E$ for the set of four-letter joint names $caeb$ where one
+source and one target are selected and joined by a plain. No choice
+of rotation is recorded in the name.
+
+The reflection $M$ on the previous page preserves balance, and
+matchings always exist at double and full joints. It makes a singleton
+plain forbidden and preserves a singleton bob. Thus $MX$ supports
+a cover if and only if $E$ is empty.
+
+\key{Theorem.} Every cover has a singleton plain. Here is a finite
+proof with just 18 cases after the initial deductions.
+
+\subheading{At an oriented rear triple}
+Write $[dfg]$ for a triple up to cyclic shift. There are 70 such triples.
+The name $caeb$ determines one of them by evenness of $abcdefg$.
+Conversely a triple and two distinct outside letters $e,b$ determine
+the name.
+
+The twelve source slots $(d,e)$ have to match the twelve output slots
+$(x,b)$ with $b\ne e$. A bob gives $x=d$ and a plain gives the
+predecessor of $d$ in the triple. For each $d$, record the four values
+$A(e)=b$ in the selected sources with suffix $defg$ and the four values
+$C(b)=e$ in the selected targets with suffix $bdfg$. Each digit skips
+its own argument, giving $3^8$ words on this slice. Three such words
+form a profile.
+
+Assign the slots in order, trying each unused allowed output. The
+190,992 permutations give 178,473 profiles of which 4,353 have no
+singleton plain. Only 285 slice words occur in these. Indeed, the
+symmetric difference of the sets $(e,A(e))$ and $(C(b),b)$ can use
+only double joints. No two can share a row or column since the sums
+are three. Exactly 285 words meet this restriction.
+
+\subheading{At an ordered last pair}
+Each $fg$ has five possible $d$. The words at $d$ and $e$ both
+specify the two starts for $defg$ and $edfg$, in reverse order.
+Requiring agreement gives just 1,290 arrangements of five words.
+
+Use 42 lists of pair arrangements and 70 lists of triple profiles.
+At each of their 210 incidences require agreement on a whole word.
+Delete an entry if a neighbour has no supporting entry, repeating to
+stability. This leaves 804 arrangements per pair, 1,716 profiles per
+triple and 180 words per incidence.
+
+The even permutations fixing the ordered pair 12 split its 804 choices
+into 18 orbits. Fix each representative in turn. The same deletion
+rule empties a list in every case. This proves the theorem.
+
+\newpage
+\heading{How widely the singleton plains occur}
+\key{At each bell, at least six different oriented rear triples containing
+that bell have a singleton plain.} Each triple counts three times, so
+at least $7\cdot6/3=14$ triples occur altogether. This stronger finite
+calculation is independent of the supplied examples.
+
+\subheading{A search around one bell}
+Focus on bell 1. Each of its 30 triples $[1fg]$ connects two of the
+twelve ordered pairs involving 1, namely $1f$ and $g1$. The graph is
+$K_{6,6}$ with a perfect matching removed.
+
+Suppose exactly $j$ of the 30 triples have a singleton plain. Call them
+exceptional. Leave all 40 triples away from 1 unrestricted. Combine
+odd relabellings with reading the blocks backwards. Under this action
+take representatives of the exceptional sets.
+
+At each pair choose compatible 285-word slices for the unexceptional
+triples. On exceptional slices keep just the digits specified by
+those choices. For each edge require that the information at its two
+ends occur in one allowed profile, leaving the third slice free.
+Use the 4,353 profiles without a singleton plain for unexceptional
+edges and the remaining 174,120 profiles for exceptional ones.
+
+Start at a vertex meeting no exceptional edge, taking orbits under the
+even stabilizer fixing the vertex and the exceptional set. Thereafter
+try every choice at a vertex with fewest compatible arrangements.
+Feed the resulting starts to the 840 suffix lists and 840 joint lists.
+Forbid the three singleton-plain states on unexceptional triples
+through 1. Propagate all forced bits. If needed, try the starts at
+an undecided suffix separately, rejecting if all give a contradiction.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$j$ & Exceptional sets up to symmetry & Leaves & Needing extra trials\\
+\midrule
+0 & 1 & 3,851 & 0\\
+1 & 1 & 15,818 & 0\\
+2 & 4 & 284,588 & 0\\
+3 & 13 & 4,656,103 & 5\\
+4 & 58 & 89,267,445 & 52\\
+5 & 235 & 65,324,518 & 677\\
+\bottomrule
+\end{tabular}
+\end{center}
+All cases end in contradiction. At $j=5$ the checker also propagates
+before branching at either of the last two vertices. Early
+contradictions reduce the number of leaves in that line.
+
+Among the 34 known count patterns the minimum is 12 triples at a
+bell and 36 in total. Both minima occur in kind 28.
+
+\smallnote{Run \texttt{singleton\_plains.py} for the 18 cases.
+For this page use \texttt{singleton\_search.cpp} as well.
+See \texttt{singleton-plains.md} for the instructions.}
+
+\newpage
+\heading{What 84 names can force}
+Use the two groups of even relabellings on page~\pageref{seeds}.
+Take all images of each of the following lists, giving 84 names in
+each case. Require these names to occur in $E$. Leave all other
+names free.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Family & Seed names & Courses forced\\
+\midrule
+A & 1456, 1465, 1475, 1476 & 3\\
+B & 1234, 1247, 1253, 1276, 1437, 1532, 4126 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each test forces all the joint counts of the indicated family. For B
+the 84 names are precisely those on its twelve courses. Taken together
+they force all twelve courses despite the ambiguity for one course
+on page~\pageref{gap}. Requiring 1354 and 1347 as well specifies arrows
+$0\to3$ and $1\to3$, giving 28,672 start sets, all odd.
+
+Keep the full state lists at all joints and suffixes. At a required
+joint keep just the three singleton-plain states. Try a state
+temporarily and propagate every forced bit. Delete states proved
+impossible in this way. When deductions stop, branch on all remaining
+states of one joint, stopping only on contradiction or when all counts
+agree with the reference. For A this takes 1,203 nodes and for B
+3,245. Each search leaves just one branch with the required counts.
+
+\subheading{Eight questions in B}
+Ask whether each of these eight names belongs to $E$. If both names
+in a row occur, its point sends no arrow. Otherwise read the head of
+the outgoing arrow from the table.
+\begin{center}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+Tail & First & Second & First absent & Second absent & Both absent\\
+\midrule
+0 &1265&3517&1&2&3\\
+1 &5261&6372&2&3&0\\
+2 &2736&3157&3&1&0\\
+3 &1625&2376&0&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These eight fixed questions are optimal even for the sign alone.
+Hold the independent choices fixed. Each question changes with at
+most two arrows. The twelve columns of changes must be nonzero
+and distinct, since each single arrow or pair of arrows can distinguish
+opposite signs in a suitable context. With $r$ questions, at most $r$
+columns have weight one. Hence $24-r\le2r$.
+
+When later questions can depend on earlier answers, the exact minimum
+is six, by recursion on subsets of the 163 diagrams. The full
+calculation is in \texttt{singleton-sets.md}.
+
+\newpage
+\heading{Recovering a cover from its list}
+For each known integer count pattern $n$, let $L_n$ and $U_n$ be the
+intersection and union of $E$ over all settings. If a cover satisfies
+\[
+                         L_n\subseteq E\subseteq U_n ,
+\]
+then its counts equal $n$, with one qualification. For kinds 2 and 3
+the lists coincide and either complete count vector is possible.
+The hypothesis makes no assumption of symmetry.
+
+To check this, restrict the triple profiles on page~\pageref{single}
+by both bounds on the names. Join the slice words at ordered pairs,
+requiring agreement on the shared starts. Delete unsupported entries.
+If the counts are still undecided, try all surviving words at an
+incidence with fewest choices greater than one. Across all 34 tests
+there are 74 nodes and 189 word trials. A successful branch must
+agree throughout with a single allowed count vector.
+
+At fixed counts the variable names split among independent
+components. A singleton cannot have independent changes at both ends
+since the six-cycle of allowed pairs contains no four-cycle.
+Enumeration on each component checks that different choices give
+different lists. Thus $E$ recovers the starts uniquely except for
+45,097,156,608 lists shared by kinds 2 and 3, both even. There are
+28,613,298,739,110 distinct labelled lists.
+
+\subheading{An exact separation from the other sign}
+For A or B the defective names are those in
+$(L_n\setminus E)\cup(E\setminus U_n)$. Mark the triple of each
+defect. If at most twelve triples are marked, some bell meets at most
+five. In B one bell is distinguished. If all six others meet at
+least six, that distinguished bell meets none.
+
+Allow any five omissions among the thirty triples at an ordinary bell,
+leaving the forty triples away from it unrestricted. The pair tables
+and joint propagation force the reference counts in all 47,502 cases
+for A and 35,672 for B, up to symmetry. The remaining case in B with
+no omission at the distinguished bell gives the same conclusion.
+Thus leaving either family costs at least 13 defective triples.
+
+Within B compare the 76 odd diagrams with the 87 even ones. For 72 odd
+diagrams the least change is 13 names on seven triples. For the four
+with three arrows meeting it is 26 names on thirteen triples. Independent
+components change disjoint names. A is entirely odd. Therefore
+\key{any even cover differs in at least 13 names from any known odd
+cover}, with equality attained in B.
+
+\smallnote{See \texttt{singleton-sets.md} for reproducible tests and
+\texttt{singleton-sign.md} for a uniform rule using 15 orbits of pairs
+of names. The conjecture on page~\pageref{pairing} is still open.}
+
+\newpage
+\heading{Five pairs of starting rows}\label{fivepairs}
+We can now state the obstruction on page~\pageref{gap} entirely in terms
+of pairs of starts. Take each selected start $r=abcdefg$. Count one for
+each indicated second start that is also selected. For $\ell$ alone keep
+the pair only if the first row is lexicographically smaller.
+
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Count & Second row & Places & What is compared\\
+\midrule
+$z$ & $caebfgd$ & 3152674 & Forbidden succession\\
+$u$ & $bcafegd$ & 2316574 & Outgoing slots\\
+$v$ & $bcadgef$ & 2314756 & Incoming slots\\
+$\ell$ & $ecbdafg$ & 5324167 & Complementary choices at the same slot\\
+$m$ & $ecbfagd$ & 5326174 & Complementary choices at successive slots\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{Theorem.} For every cover, without any hypothesis on symmetry,
+\[
+               \boxed{k\equiv z+u+v+\ell+m\pmod 2.}
+\]
+The first term counts the stars. The other four together give $Q$.
+
+\subheading{A finite proof from the mark formula}
+Complement all the start indicators, writing $x_r=1+X_r$ over $\F$.
+This leaves every mark unchanged. It preserves the parity of each pair
+count as well. In fact each pair graph has even size, is regular, and
+the selection has even size. Now $x$ has sum zero on each six and has
+equal sums on the two sides of each joint. These 1,680 binary equations
+have rank 1,589, leaving dimension 931.
+
+Both the expression on the right and $q(U)$ on page~\pageref{sign}
+have degree at most two with zero constant term. In particular
+$|U|/2\equiv\binom{|U|}{2}$ for an even set. Take the sum $f$ of
+the two expressions. For each of the 931 basis vectors $e$ the
+calculation gives $f(e)=0$. The linear form
+$x\mapsto f(x+e)+f(x)+f(e)$ reduces to zero by the same equations.
+Hence $f$ vanishes on the whole space. The check is in
+\texttt{pair\_sign.py}. A proof by hand in \texttt{pair-sign.md}
+identifies $\ell+m$ with the parity of the number of asymmetric
+joint matrices modulo two.
+
+\subheading{The exact gap}
+One start per six and equal joint counts do not suffice. There is a
+balanced selection with no complete plain course and counts
+$(299,320,320,196,364)$. Just one joint is illegal. Its sole source
+5647123 has only the forbidden target 4516237 selected. The sum is odd.
+For non-existence it would suffice to show that \key{when every joint
+is legal and no plain course is forced, the sum is even}.
+
+\smallnote{In the failed example the seven starts of a plain course
+never all occur. Relabelling takes the offending source to any even
+row. Thus omitting even one of the 2,520 individual tests on forbidden
+singleton pairs can invalidate this implication. See selection 2 in
+\texttt{pair-probes.txt}.}
+
+\newpage
+\heading{Where two halves fail to join}\label{twohalves}
+Take the second example in \texttt{two-covers.txt}. The same word $W$
+of 420 calls gives two blocks of 2,520 changes. Ring it from rounds
+and then, separately, from 1564237. Each returns to its own start.
+Interchanging 2 with 5 and 3 with 6 carries the first block to the
+second. Between them they contain each row once.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={rounded corners=2pt,fill=accent!7,inner sep=5pt,align=center},
+  line/.style={->,very thick,accent,>=stealth},
+  lab/.style={midway,fill=white,font=\small\sffamily}]
+\node[box] (a) at (0,2.3) {\texttt{2143576}\\\small A, six 420};
+\node[box] (b) at (0,0) {\texttt{2143657}\\\small B, six 307};
+\node[box] (r) at (8,2.3) {\texttt{1234567}\\\small rounds};
+\node[box] (s) at (8,0) {\texttt{1234675}\\\small restart B};
+\draw[line] (a.east)--node[lab]{bob}(r.west);
+\draw[line] (b.east)--node[lab]{bob}(s.west);
+\draw[line] (b.north east)--node[lab,pos=.26]{plain}(r.south west);
+\draw[line,copper,dashed] (a.south east)--node[lab,pos=.76,text=copper]{forbidden}(s.north west);
+\end{tikzpicture}
+\end{center}
+
+The two horizontal links keep the blocks separate. To join them we
+would exchange destinations. The lower left to upper right link is
+a plain. The other would require a swap between fifths and sevenths
+in a single change. The sign argument on page~1 excludes \emph{every}
+choice of plain and bob on these same starts.
+
+\subheading{An extent in 5,039 changes}
+Begin B at the lower right. Use calls 308 through 420, then 1 through
+306. Make the plain at 307 and continue from rounds in A. Stop at
+the upper left, after calls 1 through 419 and five more changes.
+This uses all 5,040 rows. Relabel the initial row to rounds, sending
+the final row to 2143765. The 839 calls include 424 bobs.
+
+More generally, for a true 5,039 beginning at rounds at a six boundary
+the number of bobs already rung determines the last row.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Bobs modulo 3 & Last row & What would return to rounds\\
+\midrule
+0 & 2143657 & Plain\\
+1 & 2143765 & The forbidden link\\
+2 & 2143576 & Bob\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the middle line is known to occur. Either other line would
+immediately solve the peal problem.
+
+\subheading{What two exceptional calls can do}
+At six 39 the two blocks reach 2571436 and 5271463 just before their
+bobs. Replacing each bob by \texttt{12567}, swapping just the two
+bells in places three and four, interchanges their destinations. This
+joins the two blocks. The result has 424 bobs, 414 plains and two
+calls outside the rules.
+
+\smallnote{See \texttt{two-blocks.md} and \texttt{open-extent.md} for
+the two callings, the endpoint proof and references to Andrew Johnson
+and Philip Saddleton. The checkers trace all 5,040 rows.}
+
+\newpage
+\heading{What is ruled out?}\label{status}
+\key{The unrestricted round 5,040 is open.} The sign obstruction
+rules out changing the calls alone on the two halves. We can say more even when the starts can change.
+
+\subheading{Repeating the same plan}
+An exact repeat would give a relabelling of prime order 2, 3, 5 or 7
+by grouping consecutive parts. Counters tracking pairs of bells or
+averages of their labels exclude 2, 5 and 7. For 3, a single three-cycle
+would fix a six and move its chosen start. The remaining case moves two
+triples of bells together and is excluded by computation.
+See \texttt{exact-parts.md}.
+
+\subheading{Any of the known patterns}
+The 60 examples give 34 patterns of joint counts up to relabelling
+and reversal. When we allow every choice of starts and calls at those
+counts, every odd cover contains a forced plain course. No choice
+gives one block. Among all the two-block possibilities there are
+1,809 inequivalent pairs of 2,520s. In 96 of these the blocks have
+the same calling up to rotation.
+
+A family allows the starts in one example and their alternatives in
+exchanges of four sixes. Any putative peal must have at least
+\key{48 starts outside each family}, in every labelling. The proof
+in \texttt{peal-bounds.md} gives prices to individual steps. Potential
+differences telescope, and a single circuit must leave every proper
+component it visits. The check excludes all possible exits under the
+assumption of 47 or fewer outside starts.
+
+\subheading{Runs of plains and bobs}
+A single block must have between \key{201 and 582 bobs}, in multiples
+of three. To obtain the lower bound, cut after every bob. Three plains
+on both sides of a bob would repeat a six. This leaves only 33 types
+of ordered pair of consecutive runs. Assign a vector to each pair.
+The squared length of their sum is nonnegative. A table checked on all
+compatible pairs of groups makes it negative with 198 bobs or fewer.
+See \texttt{adjacent-runs.md}.
+The upper bound uses runs between plains on each of the 42 ordered
+pairs of last bells. See \texttt{bob-runs.md}.
+
+\subheading{A shorter round block}
+A true round 5,002 can be rung with \key{393 bobs}. This saves 75 on
+\href{https://complib.org/composition/124721}{Richard Weeks's 468}
+while omitting exactly the same 38 rows. With those omissions and
+joint counts there are 40 callings at the minimum. Even allowing new
+omissions, an improvement requires at least 25 ordinary starts outside
+every known family. The unrestricted minimum lies between 195 and
+393. See \texttt{path-bound.md}.
+
+Counting the missing sixes leaves only 5,004 and 5,010 strictly
+between 5,002 and 5,040. They would need at least 198 and 196 bobs
+respectively. At 5,010 any nontrivial even relabelling of the starts
+forces at least 25 blocks. No round example is known here at either length.
+
+\smallnote{The far calls are in \texttt{5002-393.pdf}. See \texttt{weeks-5002.md}
+and \texttt{near-families.md} for the reduction. The last two tests
+are in \texttt{near-extent.md} and \texttt{near-parts.md}.}
+
+\end{document}

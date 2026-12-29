@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Joining two blocks to make 5,002}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Joining two round blocks}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pos}[1]{\textsf{\small\textcolor{quiet}{#1}}}
+\newcommand{\bob}[1]{\texttt{\textcolor{copper}{\bfseries #1}}}
+\newcommand{\chain}[4]{\row{#1}&\row{#2}&\row{#3}&\row{#4}\\}
+\newcommand{\calls}[1]{\texttt{\normalsize #1}}
+\newcommand{\rubric}{\texttt{P} means sevenths, \texttt{B} means fifths. Begin with the first letter at change 1, ring \texttt{3.1.3.1.3} between letters, then \texttt{3.1.3} after the last.}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{TWO IDENTICAL CALLINGS}
+\heading{Joining two 2,520s to make 5,002}
+
+\large
+Take the same 420 calls twice. They give two disjoint halves of
+the extent. Cut out 26 rows from one and 12 from the other. A plain
+and a bob join the rest into one true round block. It rings
+\key{36 of the 38 rows} missing from
+\href{https://complib.org/composition/124721}{Richard Weeks's 5,002}.
+
+\sub{The calling with 423 bobs}
+Read $W$ from left to right, numbering the letters from 1.
+Each line has 60 letters. Both ends of a range are included.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}r@{\qquad}l@{}}
+\pos{1--60}&\calls{PBBBBPPPBB BBPBPBPBBB BPBPBPBPBP PBPBPBBBBP BPBPBBBBPP PBBBBPBPBP}\\
+\pos{61--120}&\calls{BBBBPBPBPB BPPBPBPPBP PPPBBPPPBP BBBBPPPPBP BBPPBPPPPP BBPPPPBPPB}\\
+\pos{121--180}&\calls{PBPPBBPBPB PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPPBPBP BPBPBBBBPB}\\
+\pos{181--240}&\calls{PBPBBBBPBP BPPBBPBPPP PBBBBPBPPP BBPPPPBPPB PBPPBBPBPP PBPPBPPPPB}\\
+\pos{241--300}&\calls{BPPPPPBPPB BPBPPPPBBB BPPPBPBPBP PBPBPBBBBP BPBPBBBBPB PBPBBPPPPB}\\
+\pos{301--360}&\calls{PPBPBPBPBP BBBBPBPBPB BBBPPPBBBB PBPBPBBBBP BPBPPBBPBP PPPBBBBPPP}\\
+\pos{361--420}&\calls{BPBPBPPBPP PPBBPBPPPB PPBPPPPBBP PPBPBBBBPP PPBPBBPPBP BPBBBBPBPB}\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\large\bfseries
+\bob{P}\quad $W_{259\text{--}420}$\quad $W_{1\text{--}255}$\quad
+\bob{B}\quad $W_{73\text{--}420}$\quad $W_{1\text{--}67}$
+\end{center}
+\rubric{} Both stretches follow $W$ forwards. In the first copy we
+skip calls 256--258, \texttt{PPB}. In the second we skip calls
+68--72, \texttt{BPBBP}. Four bobs are lost and one is put back.
+
+\sub{Where the joins come from}
+For the original halves only, ring \texttt{3.1.3.1.3} \emph{before}
+each letter of $W$. Begin A at \row{1234567} and B at \row{1564237}.
+Each comes back to its own start in 2,520 changes with 213 bobs.
+The two sets of rows are disjoint. Number the start of each half 0.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llcll@{}}
+\lab{Leave}&\lab{Row}&\lab{Change}&\lab{Enter}&\lab{Row}\\
+\midrule
+A 405 &\row{3514276}&\key{Plain}&B 1,548&\row{5341726}\\
+B 1,535&\row{7123654}&\key{Bob}&A 432&\row{1732645}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Start at A 405. After each join, follow the new half through its
+original start until the next cut. The rows left out are exactly
+A 406--431 and B 1,536--1,547. Rename \row{3514276} to rounds
+throughout. This gives the calling above. Only \row{1325476} and
+\row{3124567} are absent from both this and Weeks's 5,002.
+
+\newpage
+\kicker{THE TWO CROSSINGS}{WHY 26 AND 12?}
+\heading{The split is forced}
+
+\normalsize
+Start with \emph{any} two disjoint round blocks of complete sixes
+covering the extent. Keep one continuous stretch of each, reading
+both in their original direction. Join them by two legal changes.
+Suppose this gives a true round 5,002.
+
+\sub{Both joins must be calls}
+Thirds and lead keep us in one set of six rows. An original block
+owns that entire set. The only way to leave it is to make fifths
+or sevenths. Between calls the 5,002 has 833 complete groups of six
+rows and one short group of four. To see this, take the two fragments
+at rounds together. They are in the same set of six. They cannot
+overlap, and $5,002$ leaves remainder four on division by six.
+
+The short group has internal changes \texttt{3.1.3}. Since neither new link is internal, these four
+rows must be consecutive in an old six. They can be the first
+four or the last four. The middle four would give \texttt{1.3.1}. Read both blocks and
+the join backwards if necessary to make it the last four. Call its
+block A and name the fourth row rounds. The short group is then
+\[
+\texttt{3215476}\quad\texttt{2314567}\quad
+\texttt{2135476}\quad\texttt{1234567}.
+\]
+One join has to enter A at \row{3215476}. A lost two rows of that
+six and $i$ whole sixes. B lost the other $6-i$ whole sixes.
+
+\sub{A short test of the two gaps}
+Let $a$ and $b$ be the last rows before leaving A and B. The old
+path in A from $a$ to \row{3215476} had $i+1$ calls followed by
+\texttt{3.1}. The old path from $b$ to the new entry into B had
+$7-i$ calls. Put \texttt{3.1.3.1.3} between letters of each path.
+For every choice of these eight old letters and the two new ones,
+work back to $a$ by the first old path and to $b$ by the new call.
+Now test whether the other two paths reach the same row.
+
+There are just $7\cdot 2^{10}=7,168$ comparisons. Only the following
+four match. The last two columns give the new calls.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llllcc@{}}
+\lab{$a$}&\lab{$b$}&\lab{Old A}&\lab{Old B}&\lab{A to B}&\lab{B to A}\\
+\midrule
+\row{1637452}&\row{2351467}&\row{PBBPP}&\row{PPP}&\row{B}&\row{B}\\
+\row{1637524}&\row{2351467}&\row{BBBPP}&\row{PPB}&\row{P}&\row{B}\\
+\row{1734526}&\row{2351746}&\row{BBBPB}&\row{BPB}&\row{P}&\row{P}\\
+\bob{1734652}&\bob{2351746}&\bob{PBBPB}&\bob{BPP}&\bob{B}&\bob{P}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every line has $i=4$. Thus \key{A loses 26 rows and B loses 12}.
+These are local tests. Only the highlighted line has been realised
+in the pairs studied here. Page 1 uses it in the opposite direction.
+
+\sub{How often can we do it?}
+Of 787 known divisions into equal halves, 781 allow 5,002 in this
+way. All six remaining divisions stop at 4,994. Trying every ringing
+of each half gives 10,471 distinct 5,002s after orienting as above.
+All leave out Weeks's 38 rows in this direction. The fewest bobs
+is 405, with seven callings. The 787 divisions need not be exhaustive.
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{TWO DIFFERENT HALVES}
+\heading{A 5,002 with 405 bobs}
+
+\large
+Here are two more halves. For these two blocks begin with the
+first letter itself, with \texttt{3.1.3.1.3} \emph{after} every
+letter, including the last. Begin A at rounds, B at \row{2351746}.
+Each column has 420 letters. The highlighted letters will be replaced.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}r@{\quad}l@{\qquad}l@{}}
+\lab{Course}&\lab{A\enspace / \enspace 225 bobs}&\lab{B\enspace / \enspace 183 bobs}\\
+\midrule
+\pos{1}&\row{PPPBBBBPPPPBPB}&\bob{BPP}\row{PPBPBBPPBPP}\\
+\pos{2}&\row{BPPBPBPBBBBPBP}&\row{PPPBBPPPPBPPBP}\\
+\pos{3}&\row{BPBBBBPPPBBBBP}&\row{BPPPBBPPPPBPPB}\\
+\pos{4}&\row{BPBPBBBBPBPBPB}&\row{PPPBPBPBPPBPPP}\\
+\pos{5}&\row{PBPPBPBPBBBBPB}&\row{PPBBPPPPBPPBPB}\\
+\addlinespace[3pt]
+\pos{6}&\row{PBPBBBBPPPBBBB}&\row{PPPBBPPPPBPPBP}\\
+\pos{7}&\row{PBPBPBBBBPBPBP}&\row{PPBPBPBPPBPPPP}\\
+\pos{8}&\row{BBPPPPBPPBPBPB}&\row{PBBPPPPBPPBPPP}\\
+\pos{9}&\row{PBPBBBBPBPBPBB}&\row{BPBPBPPBPBPBBB}\\
+\pos{10}&\row{BBPPPBBBBPBPBP}&\row{BPBPBPBBBBPPPB}\\
+\addlinespace[3pt]
+\pos{11}&\row{BBBBPBPBPPBPBP}&\row{BBBPBPBPBBBBPB}\\
+\pos{12}&\row{BPBPBBBBPBPBPB}&\row{PBPBPBPPBPBPBB}\\
+\pos{13}&\row{BBBPPPBBBBPBPB}&\row{BBPBPBPBBBBPPP}\\
+\pos{14}&\row{PBBBBPBPBPPBPB}&\row{BBBBPBPBPBBBBP}\\
+\pos{15}&\row{PBPBPBBBBPBPBP}&\row{BPBPBBPPPPBPPB}\\
+\addlinespace[3pt]
+\pos{16}&\row{BBBBPPPBBBBPBP}&\row{BPBPPPPBBBBPBP}\\
+\pos{17}&\row{BPBBBBPBPBPPBP}&\row{PPBBPPPPBPPBPB}\\
+\pos{18}&\row{BPBPPPBPPBPPPP}&\row{PPBBPBPPPBPPBP}\\
+\pos{19}&\row{BBPPPPPBPPBPBP}&\row{PPPBBPPPPPBPPB}\\
+\pos{20}&\row{BPPPBPPBPPPPBB}&\row{BPBPPPPBBBBPPP}\\
+\addlinespace[3pt]
+\pos{21}&\row{PPPBPBPPBPPPPB}&\row{BPBBPPBPBPPBPP}\\
+\pos{22}&\row{BPPPPPBPPBPBPB}&\row{PPBBPPPBPBBBBP}\\
+\pos{23}&\row{PBPBBBBPBPBPBB}&\row{PPPBPBBPPBPPPP}\\
+\pos{24}&\row{BBPPPBBBBPBPBP}&\row{PBBPPPPBPPBPBP}\\
+\pos{25}&\row{BBBBPBPBPPBPBP}&\row{PPBBPPPPBPPBPP}\\
+\addlinespace[3pt]
+\pos{26}&\row{BPBPBBBBPBPBPB}&\row{PBPBPBPPBPBPBB}\\
+\pos{27}&\row{BBBPPPBBBBPBPB}&\row{BBPBPBPBBBBPPP}\\
+\pos{28}&\row{PBBBBPBPBPPBPB}&\row{BBBBPBPBPBBBBP}\\
+\pos{29}&\row{PBPPPBBBBPPPPB}&\row{BPBPBBPPBPBPPB}\\
+\pos{30}&\row{PBBPPBPPP}\bob{PBBPB}&\row{PPPPBBPPPBPBBB}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the joined calling read down A, replacing its final five
+letters \bob{PBBPB} by \bob{B}. Continue down B, skipping its first
+three letters \bob{BPP}. End with one extra \bob{P}. \rubric
+
+\begin{center}
+\row{1734652}\enspace $\xrightarrow{\rm bob}$\enspace\row{7143625}
+\qquad
+\row{2351746}\enspace $\xrightarrow{\rm plain}$\enspace\row{3215476}
+\end{center}
+
+The bob leaves A at row 2,490 for B at row 13. The plain leaves B
+at its own start \row{2351746} for A at row 2,517. Thus A loses
+rows 2,491--2,516 and B loses rows 1--12.
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{TWO FIVE-PART BLOCKS}
+\heading{Just thirteen course callings}
+
+\large
+This 5,002 uses \key{462 bobs}. Its two ingredients have exact
+five-part callings. The join changes the two ends shown in copper.
+Read each capital as the corresponding line of calls below.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}clr@{\qquad}l@{}}
+\lab{Key}&\lab{Calling}&\lab{Bobs}&\lab{Bob positions}\\
+\midrule
+\row{A}&\row{PBPBBBBPBPBPBB}&9&\row{2.4-7.9.11.13.14}\\
+\row{B}&\row{BBPBPBPPBBPBPP}&7&\row{1.2.4.6.9.10.12}\\
+\row{C}&\row{PPBBBBPBPPBBPB}&8&\row{3-6.8.11.12.14}\\
+\bob{D}&\row{PPBBBBPBPBPPBP}&7&\row{3-6.8.10.13}\\
+\row{E}&\row{BBPPBPPPPBBPBP}&6&\row{1.2.5.10.11.13}\\
+\row{F}&\row{BPBBBBPBPBPBBB}&10&\row{1.3-6.8.10.12-14}\\
+\row{G}&\row{BPBPBPPBBPBPPP}&6&\row{1.3.5.8.9.11}\\
+\row{H}&\row{PBBBBPPPBPBBPP}&7&\row{2-5.9.11.12}\\
+\row{I}&\row{BPBBBBPPPPBPBB}&8&\row{1.3-6.11.13.14}\\
+\row{J}&\row{PPBPBPBBBBPBPB}&8&\row{3.5.7-10.12.14}\\
+\row{K}&\row{PBBBBPPPBBBBPB}&9&\row{2-5.9-12.14}\\
+\row{L}&\row{PPBPBBBBPPPPBP}&6&\row{3.5-8.13}\\
+\bob{M}&\row{PPBPBBBP}&4&\row{3.5-7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\large
+$(\texttt{ABC})^{4}$\quad\texttt{AB}\bob{D}
+\qquad
+$(\texttt{EFGHIJKAL})^{4}$\quad\texttt{EFGHIJKA}\bob{M}
+\end{center}
+\rubric{} The last line has only eight letters.
+
+\sub{The two intact blocks}
+Before the join, ring the first line of the following table
+from rounds and the second from \row{2753614}. Put
+\texttt{3.1.3.1.3} after every letter, including each final one.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\lab{Repeat five times}&\lab{Changes}&\lab{Bobs}&\lab{Rows dropped}\\
+\midrule
+\texttt{ABC}&1,260&120&1,231--1,256\\
+\texttt{EFGHIJKAL}&3,780&345&3,739--3,750\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first new call takes \row{1734652} to \row{7143625}. It leaves the first
+block at 1,230 and enters the second at 3,751. The second takes
+\row{2351746} at 3,738 to \row{3215476} at 1,257. These are exactly the
+two joins on page 3. Reading all 834 letters in reverse order,
+with the same start and finish, gives the other set of omissions
+as on page 1.
+\end{document}

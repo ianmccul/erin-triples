@@ -1,0 +1,242 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. From twenty blocks to 391 bobs}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace From twenty blocks to 391 bobs}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 3}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\markpage{THE QUESTION}{1}
+\heading{From twenty blocks to 391 bobs}
+
+Can a true 5,039 of Erin Triples have fewer than \key{nine Q-sets bobbed in full}?
+Start from rounds at a six boundary. Use plains and bobs only, ringing all
+5,040 rows once including rounds and stopping at \head{2143765}. Nine is
+the minimum in the known design. The general question is open.
+
+\sub{Counting a Q-set}
+Just before each bob, write down the first four bells in order. Count the
+entries made three times. For instance, in the 394 on page 3 with the
+specified start, the bobs at sixes 741, 773 and 825 are from
+\begin{center}
+\head{\textcolor{accent}{1243}576}\qquad
+\head{\textcolor{accent}{1243}657}\qquad
+\head{\textcolor{accent}{1243}765}.
+\end{center}
+Three plains here would give the same three destinations in another order.
+There are nine fully bobbed sets in this calling and twelve in the 424.
+
+\sub{Start with Wren's pentagon}
+\begin{minipage}[c]{0.69\linewidth}
+Ring \head{3.1.3.1.3} before each letter. P makes sevenths, B makes
+fifths. The last line reads the middle one backwards.
+\smallskip
+
+\begin{tabular}{@{}ll@{}}
+\key{U} & \head{PBBBBPBPBPBBBBP}\\
+\key{V} & \head{PPPBPPBPPPPBBPPPPPBPPBPBPB}\\
+\key{R} & \head{BPBPBPPBPPPPPBBPPPPBPPBPPP}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.29\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm]
+\foreach \i/\b in {0/1,1/2,2/6,3/3,4/4}
+\node[draw=accent,fill=accent!6,circle,inner sep=3pt,minimum size=7mm,font=\sffamily\bfseries] (r\i) at ({90-72*\i}:1){\b};
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}
+\draw[-{Stealth[length=1.9mm]},accent,line width=.8pt] (r\i) -- (r\j);
+\node[quiet,font=\sffamily\footnotesize] at (0,0.06) {Fix 5 and 7};
+\end{tikzpicture}
+\end{minipage}
+\begin{center}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}clllrr@{}}
+\toprule
+\lab{HALF}&\lab{START}&\lab{CALLING}&\lab{HALFWAY}&\lab{CHANGES}&\lab{BOBS}\\
+\midrule
+A&\head{6314527}&U P U P&\head{1463527}&192&20\\
+A&\head{1623547}&R R&\head{2413567}&312&16\\
+\addlinespace
+B&\head{6142357}&U P U P&\head{4261357}&192&20\\
+B&\head{1325476}&V V&\head{3165472}&312&16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Take each line five times, turning the pentagon one step each time.
+These twenty round blocks give \key{all 5,040 rows once}, with 360 bobs.
+Half A and half B have 2,520 rows each, in five 192s and five 312s.
+
+Tally the first four bells in order at the start of each six. The result
+is the same as for the 394 from \head{6314527} or the 424 from \head{1325476}.
+This table of counts, allowing for renaming, defines the design here.
+
+\sub{The same group before and after a call}
+A row beginning \head{1243} just before a decision reaches one
+beginning \head{2134} either way. This is why we can count at the
+bobs to compare callings, then work at the six starts to prove the bound.
+
+\newpage
+\markpage{THE LOWER BOUND}{2}
+\heading{Why nine Q-sets are needed}
+
+Ring U followed by a plain from \head{abcdefg} and you get \head{cdabefg}.
+Do it twice and you are home. That explains the 192s. Each has two
+exits from U, so there are twenty exits to consider.
+
+\sub{Two facts about this table}
+A six from \head{abcdefg} reaches a row starting \head{caeb} by either
+call. Match the sixes arriving at each ordered front with those starting
+there. A front used three times gives a full Q-set. In round blocks
+the matching must be three plains or three bobs.
+
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item The counts allow 1,024 sets of six starts. There are ten independent
+exchanges, each affecting four starts and adding six bobs to the original
+360 with every full Q-set plain. All ten 192s are still present at every
+setting. The twenty exits from U are in twenty different full Q-sets.
+\item Every open extent on these counts can be repaired to two round
+blocks. Where the gap is, change one call and fill the gap. Restore two
+equal calls at a group visited twice. At a full Q-set a plain, a bob
+and the gap can always be restored to three plains.
+\end{enumerate}
+
+\notice{These facts depend on a finite check. The accompanying proof gives the eight small tables of choices and the two cases where an alternative would require three gaps.}
+
+\sub{At least nine of the twenty exits must be bobbed}
+In the two blocks before joining, if both exits of a pair are plain,
+the 192 is a block by itself. We can afford only one of those. Two would
+leave the rest of the rows uncovered. So at least nine different full
+Q-sets are bobbed. All nine survive the join because we chose three
+plains for the repair if it was at a full Q-set.
+
+\sub{Why the first exchange costs another six bobs}
+In the original 360, each full Q-set lies wholly within A or wholly
+within B. Turning a Q-set cycles three destinations. That preserves the
+parity of the number of circuits in its half. Each half starts with ten
+circuits and must retain at least two. To reach two in all, at least one
+exchange of four starts is needed.
+
+The join saves at most two bobs by replacing a pair of bobs with a
+plain and the gap. Thus for this design the least possible is
+\[
+       360 + 6 + 9 \times 3 - 2 = \boxed{391}.
+\]
+In the round 5,002 with \pub{124721}{Richard Weeks's} omissions and counts,
+all ten 192s must be opened. The corresponding minimum is
+$363 + 10 \times 3 = \text{\key{393}}$.
+
+\newpage
+\markpage{THE LETTERS}{3}
+\heading{Get the 391 from the 394}
+
+Begin the 394 at \head{6314527} for the comparisons on page 1.
+Ring \head{3.1.3.1.3} before each letter. At the dash ring just those
+five changes. From rounds both callings end at \head{2143765}.
+\par\medskip
+{\centering\fontsize{11.65}{14.2}\selectfont\ttfamily
+\textcolor{quiet}{001}\quad PBBBBPBPBP\, BBBBPPPBBB\, BPBPBPBBBB\, PBPBPBPBPP\, BPBPBBBBPB\, PBPBBBBPPP\\
+\textcolor{quiet}{061}\quad BBBBPBPBPB\, BBBPBPBPBB\, PPPPBPPBPB\, PBPPPBPPBP\, PPPBBPPPPP\, BPPBPBPBPB\\
+\textcolor{quiet}{121}\quad PBBBBPBPBP\, BBBBPPPBBB\, BPBPBPBBBB\, PBPBPPBPBP\, BPPPBPPBPP\, PPBBPPPBPB\\
+\textcolor{quiet}{181}\quad PPBPPPPBBP\, PPPPBPPBPB\, PBPBPBBBBP\, BPBPBBBBPP\, PBBBBPBPBP\, BBBBPBPBPP\\
+\textcolor{quiet}{241}\quad BPBPBPBPBB\, BBPBPBPBBB\, BPPPBBBBPB\, PBPBBBBPBP\, BPPBPBPBPP\, PBPPBPPPPB\\
+\textcolor{quiet}{301}\quad BPPPPPBPPB\, PBPBPBPBBB\, BPBPBPBBBB\, PPPBBBBPBP\, BPBBBBPBPB\, PPBPBPBPPP\\
+\textcolor{quiet}{361}\quad BPPBPPPPBB\, PPPBPBPPBP\, PPPBBPPPPP\, BPPBPBPBPB\, PBBBBPBPBP\, BBBBPPPBBB\\
+\textcolor{quiet}{421}\quad BPBPBPBBBB\, PBPBPPBPBP\, BPPPBPPBPP\, PPBBPPPBPB\, BBBPPPPBPB\, BPPBPPPPPB\\
+\textcolor{quiet}{481}\quad BPPPPBPPBP\, BPPPBBPPPP\, BPPBPPPBPB\, PBPPBPBPBB\, BBPBPBPBBB\, BPPPBBBBPB\\
+\textcolor{quiet}{541}\quad PBPBBBBPBP\, BPBPBPPBPP\, PPPBBPPPPB\, PPBPPPBPBP\, BPPBPPPPPB\, BPPPPBPPBP\\
+\textcolor{quiet}{601}\quad BPPPBBPPPP\, BPPBPPPBPB\, PBPPBPBPBB\, BBPBPBPBBB\, BPPPBBBBPB\, PBPBBBBPBP\\
+\textcolor{quiet}{661}\quad BPBBPPBPBP\, PBPPPPBBPP\, PBPBBBBPPP\, PBPBBPPBPP\, PPPBBPPPPB\, PPBPBPPPBB\\
+\textcolor{quiet}{721}\quad PPPPBPPBPP\, PBPBPBPPBP\, BPBBBBPBPB\, PBBBBPPPBB\, BBPBPBPBBB\, BPBPBPBPBP\\
+\textcolor{quiet}{781}\quad PBPPPPPBBP\, PPPBPPBPPP\, BPBPBPPBPP\, PPPBBPPPPB\, PPBPBPPPBB\, PPPPBPPBP-\\
+\par}
+
+Count the letters from one. Take out bobs \key{7, 32 and 85}. Name the
+four strips W, X, Y, Z in order. The 391 from \head{5126374} uses the same
+four strips, the same way round. Use a plain at each of its three joins.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+394 bobs\quad & W \quad \joinB \quad X \quad \joinB \quad Y \quad \joinB \quad Z \\
+391 bobs\quad & X \quad \joinP \quad W \quad \joinP \quad Z \quad \joinP \quad Y
+\end{tabular}
+\end{center}
+
+\sub{How often is each number of Q-sets attained?}
+\begin{minipage}[t]{0.49\linewidth}
+\vspace*{0pt}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\lab{BOBBED} & \lab{OPEN 5,039} & \lab{ROUND 5,002}\\
+\midrule
+9&1,227,224&0\\
+10&7,295,840&88,536\\
+11&18,179,312&357,842\\
+12&25,669,088&657,296\\
+13&23,062,800&712,488\\
+14&13,976,320&506,006\\
+15&5,870,808&245,546\\
+16&1,713,556&82,106\\
+17&335,804&18,354\\
+18&41,200&2,526\\
+19&2,596&182\\
+\midrule
+\key{All}&\key{97,374,548}&\key{2,670,882}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}
+\setlength\parskip{5pt}
+\small
+\vspace*{0pt}
+For the open extent count words from rounds on this one table,
+with reversals separate. Across all these words, \key{8.61\%} of the
+bobs belong to a fully bobbed Q-set.
+
+For the round 5,002 keep Weeks's start, finish, omissions and counts.
+The figure here is \key{8.91\%}. The 393 has ten such sets,
+Weeks's 468 has seventeen and the 462 has nineteen.
+
+The accompanying checks reproduce the first column of callings
+from the printed letters alone, and the second from the 5,002s.
+\end{minipage}
+
+\end{document}

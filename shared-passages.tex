@@ -1,0 +1,234 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Shared passages in the 5,002}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Shared passages in the 5,002}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 3}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\W}{\pub{124721}{Richard Weeks}}
+\newcommand{\headrow}[1]{\texttt{\bfseries #1}}
+\markpage{THE ROWS}{1}
+\heading{How much of a 5,002 is fixed?}
+\medskip
+{\large In the 2,670,882 round blocks with \W's omissions and
+counts for each ordered front four at six starts, \key{4,816 of the 5,002 rows always lead to
+the same next row}. Only 186 give any choice.\par}
+
+Start at rounds with a plain at change 1. Put \rung{3.1.3.1.3}
+between decisions and finish with \rung{3.1.3} after decision 834.
+P makes sevenths and B makes fifths. Use Weeks's direction throughout.
+A different design is still possible.
+
+\sub{Follow one row}
+Find \cf{1236547}. From there ring
+\begin{center}
+{\large\cf{PBBBBPBPBPBBBBP}}
+\end{center}
+with \rung{3.1.3.1.3} before each letter and once again at the end.
+Those 95 changes always give the same rows. We arrive at
+\cf{6321457}. The next decision can go either way.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Calling & First row at & Last row at & Next & Gives\\
+\midrule
+Weeks, 468 & 1,375 & 1,470 & \joinB & \rung{3612475}\\
+Printed 393 & 3,643 & 3,738 & \joinP & \rung{3612547}\\
+Paired 393 & 1,891 & 1,986 & \joinB & \rung{3612475}\\
+Paired 447 & 619 & 714 & \joinP & \rung{3612547}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Count rounds as row 0. This is one of the twenty passages discussed
+by Wren. They start at exactly these twenty rows.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\rung{1236547}&\rung{1364257}&\rung{1463527}&\rung{1632457}&\rung{2134567}\\
+\rung{2346157}&\rung{2431657}&\rung{2643517}&\rung{3124657}&\rung{3216457}\\
+\rung{3421567}&\rung{3612547}&\rung{4162537}&\rung{4261357}&\rung{4326517}\\
+\rung{4623157}&\rung{6142357}&\rung{6241537}&\rung{6314527}&\rung{6413257}\\
+\end{tabular}
+\end{center}
+Between Weeks and the printed 393, nineteen of the twenty move.
+Only \rung{4261357} stays at change 7.
+
+\sub{What else travels together?}
+Cut out the 186 links that can vary. All 5,002 rows fall into
+186 passages. Their lengths count both the first and the last row.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Rows &2&4&16&18&30&36&42&48&\key{96}&108\\
+Passages &36&36&1&36&18&19&17&1&\key{20}&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the longest two, take \rung{1364572} or \rung{3124576} and
+use \rung{PBPPBBPBPPPPBBBBP} in place of the fifteen letters above.
+
+\newpage
+\markpage{THE COUNT}{2}
+\heading{How different can two be?}
+\medskip
+The paired 393 and 447 differ at \key{452 of the 834 letter positions}.
+Compare what comes next from each actual row and there are just
+\key{186 differences}. This is the most possible at Weeks's counts.
+Weeks and the printed 393 differ at 147 rows by this measure.
+
+\sub{Where the 186 come from}
+Count each ordered front four immediately after a decision. With
+Weeks's counts and omissions, 798 starts are forced. The other
+36 go in nine groups of four. In each group we must choose all
+four starts one way or all four the other way.
+
+At twenty further places, three calls link three sources to three
+destinations. These Q-sets can each be three plains or three bobs.
+All other choices follow from the starts.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice & Number & Successors changed & Total\\
+\midrule
+Exchange of four starts & 9 & 14 & 126\\
+Turn a Q-set & 20 & 3 & 60\\
+\midrule
+& 29 && \key{186}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 29 sets of affected rows are disjoint. The check rings all
+512 settings of the exchanges with all twenty Q-sets plain and
+again with all twenty bobbed. The same list of 186 rows suffices.
+
+\sub{The twenty passages go in pairs}
+In the cheapest setting, with 363 bobs in several blocks, the
+twenty passages form ten blocks of 192 changes. At each exit a
+plain leads to the partner and a bob takes us elsewhere. Each
+exit belongs to its own Q-set. Two plains leave the 192 separate.
+That leaves BP, PB or BB for each pair. Following the links on the
+186 passages in all $512\times3^{10}$ settings gives 2,670,882
+single circuits. Each keeps at least one pair together. Weeks keeps
+three, all forty 393s keep ten.
+
+\sub{Opposite at every choice}
+To differ at all 186 links we have to reverse all 29 choices.
+BB would become PP. Only the 88,536 callings with all ten pairs
+intact remain eligible. Just 11,100 have a partner that also comes
+round in one block. That gives \key{5,550 unordered pairs}.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fewer bobs &393&399&405&411&417\\
+More bobs &447&441&435&429&423\\
+Pairs &21&143&645&1,778&2,963\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both have ten bobbed Q-sets. Each exchange adds six bobs.
+Together they have $2(363+30)+9\times6=840$ bobs.
+
+\newpage
+\markpage{A CONVERSE}{3}
+\heading{Seven rows from each passage}
+\medskip
+{\large Take any true round 5,002 of Erin Triples with plains and
+bobs, in the usual convention. Allow the omitted rows and all
+the calls to vary. \key{Can we recognise Weeks's design?}\par}
+
+Generate the twenty passages on page 1. From each first row,
+count the changes and mark the rows at these seven offsets.
+\begin{center}
+{\large\key{5\qquad 29\qquad 35\qquad 47\qquad 53\qquad 71\qquad 95}}
+\end{center}
+From \rung{1236547}, for instance, the seven rows are
+\begin{center}
+\rung{1325674\quad 2173546\quad 1325746\quad 5432167}\\[3pt]
+\rung{4256371\quad 3764215\quad 6321457}
+\end{center}
+If all 140 marked rows occur immediately before decisions in
+ordinary sixes, after one consistent renaming, the design
+\key{must be Weeks's in one direction or the other}. They can
+occur in any order. Each may be followed by a plain or a bob.
+The opening decision at rounds after the short group does not count.
+
+\sub{A check using just the choices at each row}
+The rows before decisions are even. The 2,520 even renamings
+give 252 distinct sets of marks. Try each against all 184 possible
+lists of six omitted classes. Discard any case in which a mark
+belongs to a missing class or the class of rounds.
+This leaves \key{13,542 cases}.
+
+Each ordered back four labels a class. Choose one of its three
+even rows unless the class is missing. Choose rounds in its class.
+After each decision ring \rung{3.1.3.1.3}. For the last group,
+an arrival at \rung{3124567} means rounds two changes earlier.
+Redirect this arrival to rounds and suppress the ordinary arrival
+there. This accounts for the short group.
+
+The ordinary transitions fall into sets of three sources and
+three possible destinations. Each source can reach two of the
+three. Of the twenty ways to pick equally many from each side,
+seventeen admit a matching. Remove choices incompatible with rows
+already included or excluded. Whenever all remaining choices agree
+about a row, impose that decision everywhere it occurs.
+
+\sub{What survives}
+Only two cases survive. One has the original marks and Weeks's
+omissions. The other renames the marks by \rung{1273456} and has
+the reverse omissions. In each, 798 rows are forced and 870 possible.
+Reading the second case backwards gives exactly the same choices.
+
+For each of the nine disjoint groups of four on page 2, try all
+sixteen combinations. Only two balance arrivals and departures at
+every joint, and both preserve Weeks's counts. Hence a different
+design must fail the test.
+
+\smallskip
+\notice{Checks in the accompanying files \rung{twenty\_5002.py},
+\rung{shared\_passages.py} and \rung{passage\_pairs.cpp}.}
+\end{document}

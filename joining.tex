@@ -1,0 +1,382 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,microtype,xcolor,booktabs,fancyhdr}
+\usepackage[scaled=.95]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183040}
+\definecolor{teal}{HTML}{006763}
+\definecolor{clay}{HTML}{A8431F}
+\definecolor{muted}{HTML}{435D68}
+\definecolor{wash}{HTML}{EAF4F2}
+\definecolor{rule}{HTML}{B9CBCB}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Why the last join can fail},pdfsubject={Bobs-only Erin Triples}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ERIN TRIPLES\quad\textcolor{muted}{/}\quad ROUND BLOCKS}
+\fancyhead[R]{\sffamily\small\color{muted}29 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Why the last join can fail}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries\thepage\ \textcolor{muted}{/}\ 5}
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt plus 1pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.055}
+\newcommand{\titleline}[1]{{\fontsize{25}{29}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\aside}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\other}[1]{\textcolor{clay}{\textbf{#1}}}
+\newcommand{\rr}[1]{\texttt{#1}}
+\begin{document}
+\color{ink}
+
+\titleline{Why the last join can fail}
+
+Here are all 5,040 rows of Erin Triples in two true round blocks.
+Start the 1,260 from rounds and the 3,780 from \rr{5326417}. Can we
+change a few bobs to plains, join the two blocks and ring a peal?
+
+\subhead{Three bobs to plains}
+
+Look for the three bobs that bring up \rr{1426} in front.
+Number the sixes from one, separately in each block.
+The rows in the last two columns are the starts of the next six.
+
+\begin{center}
+\begin{tabular}{rrccc}
+\toprule
+Block & Six & Six start & \key{With the bob} & \other{With a plain}\\
+\midrule
+1,260 &107& \rr{4615273} & \rr{1426573} & \rr{1426357}\\
+3,780 &615& \rr{4613257} & \rr{1426357} & \rr{1426735}\\
+3,780 &583& \rr{4617235} & \rr{1426735} & \rr{1426573}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+After six 107 of the short block, the new plain runs straight into
+six 616 of the long one. Follow the long block round to six 583 and
+another plain brings us back into the short block. \textbf{We have
+made a 4,848.} What happened to sixes 584 to 615?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick,
+ seg/.style={rounded corners=3pt,fill=wash,text=ink,
+ minimum width=1.95cm,minimum height=.95cm, font=\bfseries},
+ loop/.style={->,line width=1.1pt}]
+ \foreach \x/\c/\t in {0/teal/Three bobs,8.2/clay/Three plains}{
+  \begin{scope}[xshift=\x cm]
+   \node[font=\sffamily\bfseries,text=\c] at (3.5,1.55) {\t};
+   \node[seg] (A) at (1,0) {1,260};
+   \node[seg] (B) at (3.5,0) {3,588};
+   \node[seg] (C) at (6,0) {192};
+   \ifdim \x pt=0pt
+     \draw[loop,\c] (A.145) to[out=138,in=42,looseness=2] (A.35);
+     \draw[loop,\c] (B.48) to[out=38,in=142] (C.132);
+     \draw[loop,\c] (C.228) to[out=218,in=322] (B.312);
+   \else
+     \draw[loop,\c] (C.145) to[out=138,in=42,looseness=2] (C.35);
+     \draw[loop,\c] (A.48) to[out=38,in=142] (B.132);
+     \draw[loop,\c] (B.228) to[out=218,in=322] (A.312);
+   \fi
+  \end{scope}}
+ \draw[rule] (7.6,-.85) -- (7.6,1.75);
+\end{tikzpicture}
+\end{center}
+
+The third plain at six 615 leads back to six 584. Those 32 sixes
+now make a separate 192. \key{Every row is still there.}
+
+\subhead{Try three more switches}
+
+Keep the first switch and make the others in order. Each time
+change all three calls bringing up the given first four bells.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Switch & Lengths of the blocks & Bobs in the blocks\\
+\midrule
+\rr{1426} to plains & 192 \quad 4,848 & 20 \quad 442\\
+\rr{2614} to bobs   & 696 \quad 4,344 & 68 \quad 397\\
+\rr{7146} to plains & 1,260 \quad 3,780 & 117 \quad 345\\
+\rr{1247} to bobs   & \key{2,520 \quad 2,520} & 231 \quad 234\\
+\bottomrule
+\end{tabular}
+\end{center}
+\aside{The two half-peals can start at \rr{1236745} and \rr{1234567}, respectively.
+The original pair is B in \rr{five-part-pairs.txt}. Run \rr{joint\_walk.py} to follow the joins.}
+
+\newpage
+\titleline{Why there are still two}
+
+Write down the starting row of every six. Put an arrow from each
+start to the next. A round block gives a circuit of arrows. We
+would like one circuit with all 840 starts.
+
+Throughout, take all the starts to be even rows. Each change is odd,
+so starts six changes apart have the same parity. We can read any
+block with odd starts backwards, beginning at the other end of a six.
+
+\subhead{What choice have we got?}
+
+A six is \rr{3.1.3.1.3} followed by \rr{7} for a plain or \rr{5} for a bob.
+From \(abcdefg\) the next start is \(caebgdf\) with a plain and
+\(caebdfg\) with a bob. Either way the first four bells are \(caeb\).
+
+Call the place where arrows arrive at the same first four a
+\emph{joint}. At the joint \rr{1426}, draw every possible arrow.
+We must use every selected row on the left once and supply every
+selected row on the right once.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick]
+ \foreach \y/\s/\t in {2.3/4615273/1426573,1.15/4613257/1426357,0/4617235/1426735}{
+   \node[font=\ttfamily\large] at (1.4,\y) {\s};
+   \node[font=\ttfamily\large] at (8.6,\y) {\t};
+   \draw[->,teal,line width=1.2pt] (2.55,\y) -- (7.45,\y);}
+ \foreach \y/\z in {2.3/1.15,1.15/0,0/2.3}{
+   \draw[->,clay,dashed,line width=1.2pt] (2.55,\y) -- (7.45,\z);}
+ \draw[->,teal,line width=1.2pt] (10.8,1.65) -- (12.05,1.65);
+ \draw[->,clay,dashed,line width=1.2pt] (10.8,.65) -- (12.05,.65);
+ \node[anchor=west,text=teal,font=\sffamily\bfseries] at (12.15,1.65) {Bob};
+ \node[anchor=west,text=clay,font=\sffamily\bfseries] at (12.15,.65) {Plain};
+\end{tikzpicture}
+\end{center}
+
+There are only three rows on either side because all the starts
+have the same parity. If one row is missing, its neighbours each
+have at most one arrow left. Following these forced choices round
+the diagram leaves at most one way to match up the rows.
+
+If all six rows are present, we have a \key{complete Q-set}.
+There are just two ways to do it, all bobs or all plains. This is
+the only freedom we have once we keep the set of starts.
+
+\subhead{Count the swaps}
+
+Swapping the destinations of \emph{two} arrows joins two circuits
+or splits one into two. In either case an even number of circuits
+becomes odd, or an odd number becomes even.
+
+Switching a complete Q-set cycles \emph{three} destinations. That is
+two swaps. We need only imagine the intermediate step. It need
+not be possible in the method. Together the swaps change the
+number of circuits by two, minus two or nothing.
+
+\key{Starting with two blocks, we can never reach one by changing
+the calls alone.} We must alter the starting rows of some sixes.
+
+\subhead{How much freedom did we have?}
+
+Our example has 20 complete Q-sets. Of the \(2^{20}=1,048,576\)
+callings, 83,308 make two blocks, in 36 different pairs of lengths.
+There are 260 ways to make the two lengths equal. Four switches
+are necessary and ten different choices of four work.
+
+\aside{These figures concern the one set of starts on page 1. Elsewhere
+even a single Q-set switch can turn three blocks into one.}
+
+\newpage
+\titleline{Suppose just the starts repeat}
+
+Take any collection of true round blocks using all 5,040 rows.
+Suppose that interchanging some pairs of bells together takes the
+set of starts to itself. Call this renaming \(g\). Could we manage
+an odd number of blocks by letting corresponding calls differ?
+
+\subhead{Claude's comparison of two bells}
+
+Choose a pair \(X,Y\) interchanged by \(g\). Look at their places
+at a six start. Whoever is further right in this list wins, with
+one exception. Fifths beats sevenths.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=.9cm,>=Stealth]
+\foreach \x/\n in {0/3,1/1,2/2,3/4,4/5,5/6,6/7}{
+ \ifnum\x<4 \def\bg{wash}\def\fg{teal}\else\def\bg{clay!10}\def\fg{clay}\fi
+ \node[circle,minimum size=8mm,fill=\bg,text=\fg,font=\bfseries\large] at (\x,0) {\n};
+ \ifnum\x>0 \draw[->,thick,muted] (\x-.67,0)--(\x-.34,0);\fi}
+ \draw[->,clay,thick] (6,.54)to[out=125,in=55](4,.54);
+ \node[font=\sffamily\small,text=muted,anchor=east] at (3.3,.94){Winner in each pair};
+\end{tikzpicture}
+\end{center}
+
+The back three form a cycle, and each beats every place in front.
+Changing a plain to a bob rotates the back three at the next
+start, so \key{it makes no difference to who wins there}.
+
+\subhead{First make the calls agree}
+
+Keep every arrow for which \(X\) wins at its \emph{destination}.
+Take a copy of these arrows with the bells renamed by \(g\). Use
+the kept arrows and the copies together.
+
+Every destination occurs once. The kept arrows reach all the
+\(X\)-winners and their copies reach all the \(Y\)-winners.
+What about the sources? Of two starts \(r,gr\), one leads to an
+\(X\)-winner and the other to a \(Y\)-winner, \emph{whatever the two
+calls}. So just one of the two arrows was kept. Its copy supplies
+the other source. The new calling is legal and respects \(g\).
+
+\subhead{Count the reversals inside the pairs}
+
+Put the 840 starts into 420 pairs \(r,gr\), writing the \(X\)-winner
+first. The new arrows permute whole pairs and may turn some of
+them over. Swapping two whole pairs takes two swaps of individual
+rows. Only the pairs turned over affect the sign.
+
+A pair turns over if the winner changes. Apply the bob rule on
+page 2 to list all the ways this happens.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Places of \(X,Y\) at the start & Number of sixes\\
+\midrule
+One in the front three and one in fifths & \(2\cdot5\cdot4\cdot3=120\)\\
+In \(4,5\) or \(4,7\) or \(5,7\), in either order & \(3\cdot2\cdot5\cdot4=120\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Count using the ordered last four bells. Each last four occurs once,
+since the three possible starts there use the same six rows.
+Thus \(240/2=120\) pairs turn over. This is even.
+
+The sign of a permutation of 840 starts with \(k\) circuits is
+\((-1)^{840-k}\). We have proved \(k\) even for the new calling.
+By page 2, \key{the original calls also give an even number of blocks}.
+
+\newpage
+\titleline{Which symmetries remain?}
+
+With even starts, a symmetry acting forwards must be an even permutation of the bells.
+If its order is even, a power of it interchanges pairs and page 3
+rules out a single block.
+
+\subhead{Odd order}
+
+Take a power of prime order. This leaves 3, 5 or 7.
+A single 3-cycle fails at any six with those three bells in front.
+It would require all three rotations of the front, where only one
+can be used. That leaves the three cases in the table.
+
+For each set of starts draw all arrows which can occur in a legal
+matching, including both choices at every complete Q-set.
+To ring a peal we need this graph to be connected. We also need an
+odd number of blocks, which we can test using any one legal matching.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Renaming & Sets of starts & Odd & Connected & Both\\
+\midrule
+\((123)(456)\) & 90,816 & 108 & 1,632 & \key{0}\\
+\((34567)\)    & 793    & 0   & 102   & \key{0}\\
+\((1234567)\)  & 36     & 2   & 0     & \key{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are computer counts with the bells labelled as shown.
+Choose one of three starts at each ordered last four. A choice
+includes all its images under the renaming. At each joint check that
+the selected sources and destinations can be paired by the arrows
+on page 2. A second test finds a forced short block in every odd case,
+a 30 in the first line and a 42 in the last.
+
+\subhead{What about reading backwards?}
+
+Reversal takes an even six start \(abcdefg\) to the odd row \(acbedgf\)
+after the five internal changes. Accompany it with an odd renaming
+\(g\) to get back to even starts. Write \(R(abcdefg)=g(acbedgf)\).
+An arrow \(a\to b\) becomes \(Rb\to Ra\), with the same call.
+
+Again take a power of order two. If it acts forwards page 3 applies.
+Otherwise \(g\) exchanges one or three pairs. With just one pair, no
+start is fixed and no joint is fixed, since a joint \(abcd\) goes to
+\(g(badc)\).
+
+Take one joint from each pair of joints. Copy its matching backwards
+to its partner. Write \(f\) for the resulting successor. Both \(R\)
+and \(Rf\) are involutions. Neither fixes a start, since a fixed point
+of \(Rf\) would give a fixed arrow and hence a fixed joint. So each
+is a product of 420 transpositions. Their product \(f\) has even sign.
+The original calling therefore has an even number of blocks too.
+
+\key{Three interchanges} allow fixed starts and fixed arrows.
+This last case leads to a particularly simple example.
+
+\newpage
+\titleline{Twelve 60s and eight 540s}
+
+Here is an extent in 20 round blocks. The treble leads at the beginning
+of each. Ring \rr{3.1.3.1.3.7} for \rr{P} and \rr{3.1.3.1.3.5} for
+\rr{B}. Every row occurs in just one of the blocks.
+
+\subhead{Ring \rr{PBBBP} twice from each of these rows}
+
+\begin{center}\large\ttfamily
+\begin{tabular}{cccc}
+1234567 & 1235476 & 1324576 & 1325467\\
+1452367 & 1453276 & 1542376 & 1543267\\
+1672345 & 1673254 & 1762354 & 1763245
+\end{tabular}
+\end{center}
+
+From rounds, the first five sixes take us to \rr{1237654}.
+The same five bring us back. Both rows stay put when we read
+backwards with \(g=(23)(45)(67)\), using the rule on page 4.
+
+\subhead{Use this word for the eight longer blocks}
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{wash}{\large\ttfamily\begin{tabular}{@{}ccc@{}}
+BBPBBPBBPB & BBBPPPBBPP & PPPBBBBPPB\\
+PBPBBPBPPB & BBBPPPBBBB & PPPBBBPPBB\\
+PPPPPPBPPB & BBPPPPPBBP & BBPPPBBBPP
+\end{tabular}}
+\end{center}
+
+From each head on the left, ring all 90 letters in the order given.
+From each head on the right, read the letters backwards, beginning
+at the bottom right. Always ring ordinary Erin sixes.
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\key{Forwards} & \other{Backwards}\\
+\midrule
+\rr{1245367} & \rr{1532467}\\
+\rr{1354267} & \rr{1423567}\\
+\rr{1432576} & \rr{1254376}\\
+\rr{1523476} & \rr{1345276}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are \(12\times60+8\times540=5,040\) changes and
+\(12\times6+8\times45=432\) bobs.
+
+\subhead{Can we make fewer than twenty?}
+
+With \emph{this sort of reflection on the starts}, the answer is no.
+The direct count gives 1,048,710 sets of starts. Each forces twelve
+separate 60s, or at least 24 separate 30s, or both. Allow the calls
+to vary freely at every complete Q-set. Exactly 3,072 settings reach
+20 blocks. All of them use 432 bobs and keep the reflection.
+
+Thus a bobs-only 5,040 in one block would have to lose \key{every
+symmetry of its starts}, including reversal. Whether such a peal
+exists remains open.
+
+\vfill
+\aside{The accompanying files \rr{joining.md} and \rr{mirror-blocks.md} give
+the details of the counts. Run \rr{mirror\_example.py} to check these 20 blocks
+directly from the place notation.}
+\end{document}

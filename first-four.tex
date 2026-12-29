@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples, Reading the omissions from the first four places}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with bobs only}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\linespread{1.08}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{5,002 CHANGES}
+\heading{Four ticks identify the missing rows}
+
+\large
+Look at the first four bells just before each plain or bob.
+Put a tick whenever you see one of the six orders below.
+\begin{center}
+\large \texttt{\key{1237}\quad 2317\quad 3127\qquad\key{3451}\quad 4531\quad 5341}
+\end{center}
+\key{Exactly four ticks} means the 38 missing rows are precisely
+those of \href{https://complib.org/composition/124721}{Richard Weeks}.
+This works for any true round 5,002 with the usual start and finish.
+\normalsize
+
+\sub{Where to look}
+Count all 834 decisions, with a plain or a bob at change one.
+Start at rounds. Ring \head{7} for a plain and \head{5} for a bob,
+with \head{3.1.3.1.3} between decisions. Finish with \head{3.1.3}
+after the last one. Take your first reading, \head{1234}, before doing
+anything else. The next reading comes after six changes.
+
+In the printed 393-bob arrangement the four ticks fall at
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\lab{Decision number}&261&354&454&583\\
+\lab{First four places}&\head{5341}&\head{3127}&\head{3451}&\head{2317}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first seven readings here are
+\head{1234 2416 4623 6347 3762 7234 2476}.
+None earns a tick. The numbers and their order can vary. It is the total over the whole
+5,002 that settles the question.
+
+\sub{A second test for the other 393}
+Reverse the order of the 834 letters and ring them with the same
+start and finish. This time put a tick for
+\begin{center}
+\large \texttt{\key{1234}\quad 2314\quad 3124\qquad\key{3561}\quad 5631\quad 6351}
+\end{center}
+Again \key{exactly four ticks} identifies this particular list of
+omissions. They occur at decisions 1, 29, 91 and 353 in the reversed
+393. Here the opening rounds contributes a tick.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\lab{Which orders we count}&\lab{Printed 393}&\lab{Reversed 393}\\
+\midrule
+First six orders above&\key{4}&6\\
+Second six orders above&6&\key{4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{What changes?}
+The second calling rings 36 of the 38 rows missing from the first.
+The remaining two, \head{1325476} and \head{3124567}, are forced by
+the finish. Both arrangements use 393 bobs. The test identifies a
+list of missing rows. Many different callings give the same list.
+
+\newpage
+\kicker{THE COUNT AT THE FRONT}{TWO OR THREE}
+\heading{Why four ticks are enough}
+
+The rows before decisions are all even permutations. Their last four
+bells label the sixes. For example \head{7546} labels the six with
+even rows beginning \head{123}, \head{231} or \head{312} and ending
+\head{7546}. The odd rows of the same six end \head{5764}. Each label
+occurs once in a complete extent.
+
+In a 5,002 we use 834 different labels out of 840. The group at
+rounds uses only four rows. It accounts for the two inevitable
+omissions. The six absent labels account for the other 36.
+
+\sub{Three ways to see 7 in fourths}
+Group \head{1237}, \head{2317} and \head{3127} together. We write
+this as \head{[123]7}. Rotating the first three preserves the sign
+of a row. With this front order there are three possible labels beginning
+with 7. They are
+\begin{center}
+\large\texttt{7465\qquad 7546\qquad 7654}.
+\end{center}
+These are just the orders that make the full row even with \head{123}
+in front. Each contributes one tick if it is used. The balance rules
+for the six missing labels allow at most one beginning with any given
+bell. So this tally can be \key{two or three}. Two means that one of
+the three labels is absent.
+
+Exactly the same reasoning applies to every such group. Thus a total
+of four for two groups means \key{two in each}. Here are all the
+possibilities before comparing labels between groups.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\lab{Test}&\lab{Group watched}&\lab{One absent label from each line}\\
+\midrule
+Weeks&\head{[123]7}&\head{7465\quad \key{7546}\quad 7654}\\
+     &\head{[345]1}&\head{1267\quad 1672\quad \key{1726}}\\
+\midrule
+Other&\head{[123]4}&\head{4567\quad \key{4675}\quad 4756}\\
+     &\head{[356]1}&\head{1247\quad \key{1472}\quad 1724}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Checking the two lines together}
+Among the 184 lists permitted by the balance rules just one matches
+both groups of each test. Its two matching labels are in green. The two complete lists are
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}ll@{}}
+\lab{Weeks}&\head{1726\quad 2467\quad 3126\quad 4265\quad 5326\quad 7546}\\
+\lab{Other}&\head{1472\quad 2547\quad 3172\quad 4675\quad 5267\quad 6372}\\
+\end{tabular}
+\end{center}
+
+For \head{[345]1}, for instance, the label must have 2 at the back,
+ruling out \head{1267}. Every missing label has the same special bell
+in the last two places. It cannot be 7 since one label starts with 7.
+That rules out \head{1672}. Of the two lists containing \head{1726},
+one has \head{7456}, which is odd with \head{123} in front. The
+other has \head{7546}. This leaves exactly Weeks's list.
+
+\newpage
+\kicker{RECOVERING AN UNKNOWN LIST}{A COPYING ERROR}
+\heading{If one reading went astray}
+
+\large
+Copy just the first four places at the 834 decisions, in any order.
+Even if \key{one entry is wrong}, the list still determines all 38
+missing rows. Losing two entries also leaves enough information.
+\normalsize
+
+\sub{Two ways to tally each entry}
+For a reading \(abcd\), mark \([abc]d\) on the first sheet
+and \([abd]c\) on a second sheet. Always identify the three rotations
+inside the brackets. For example \head{2416} gives \head{[124]6}
+and \head{[246]1}.
+
+The second sheet tells us about fifths. To see why, go backwards
+from the row \(abcdefg\) before a decision. One ordinary step back
+gives a row beginning \(caeb\), for either kind of call.
+This reading marks \([cab]e=[abc]e\) on the second sheet.
+At the short step back from rounds the previous order is \head{2351}.
+It too marks \head{[123]5}.
+
+Consequently an absent label \(defg\) with cyclic front \([abc]\)
+leaves \([abc]d\) short by one on the first sheet and \([abc]e\)
+short by one on the second. Each sheet has 274 totals of three and
+six totals of two. Match the six short tallies by cyclic front.
+Each front occurs just once among them, as the list check verifies.
+This recovers \(d,e\). Of the two orders of the remaining bells,
+take the one making the row even. This recovers \(f,g\).
+
+\sub{An example}
+For the printed 393 the first sheet has two ticks at \head{[123]7},
+the second has two at \head{[123]5}. Thus the absent label with front
+\head{[123]} begins \head{75}. Of \head{7546} and \head{7564},
+only the first is even with \head{123} in front.
+
+\sub{Why one error cannot hide the answer}
+Give each of the 840 possible orders of four bells a box. Mark its
+box if its count is odd. A wrong reading changes at most two boxes.
+How many boxes must differ between two correct sets of observations?
+
+The following figures come from comparing the two sheets for
+\emph{every} pair of lists. A changed box affects only one tally on
+each sheet. Thus if ten tallies differ on either sheet, at least ten
+boxes must change.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\lab{Missing rows in common}&2&8&14&20&26\\
+\midrule
+\lab{Pairs of lists}&13,816&2,172&572&138&138\\
+\lab{Lower bound from the sheets}&10&8&6&6&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column four tallies differ on each sheet. No box affects
+a differing tally on \emph{both} sheets, so at least eight must change.
+
+Two possible corrections to the same record could leave the
+corrected sets at most four boxes apart. The least bound here is
+\key{six}. So both corrections must lead to the same omissions.
+This assumes an underlying true 5,002. It is not a test of truth.
+
+\newpage
+\kicker{THE EXTRA EQUATIONS}{CHECKS AND LIMITS}
+\heading{When only a few rows change}
+
+A closer look gives a curious result. To replace just 12 or 18 of the
+38 omissions, at least \key{24} of the 840 boxes must change. To
+replace 36, the same test only requires ten. These are necessary
+conditions. It remains open which minima real callings can attain.
+
+\sub{Keep the first three in order}
+For this calculation count \(abc\), \(bca\) and \(cab\) separately.
+The first three bells \(abc\) before one decision are in places
+2, 4, 1 before the previous one. This follows again from \(caeb\).
+The only exception is the short step at rounds, the same for every
+calling. Subtract two callings and this correction disappears.
+
+So whenever a box \(abcd\) changes, mark both \(abc\) and \(bda\)
+in a list of ordered triples. Every triple must be marked an even
+number of times. Together with the two sheets, this gives a small
+calculation for any proposed pair of omitted lists.
+
+\sub{What the calculation includes}
+Put the 840 boxes into 35 sets of 24 according to the four bells
+in them. Each set has just 1,024 ways to meet its two sheets of
+parity requirements. Try the sets that can fit in the budget of
+24 changed boxes. As soon as a triple has no more opportunities to
+change, check that its total is even. The supplied programs give the
+details and recheck each answer against all the equations.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\lab{Least allowed}&6&8&10&12&16&18&20&24&\(\ge26\)\\
+\midrule
+\lab{Pairs of lists}&176&111&132&308&44&176&44&224&15,621\\
+\bottomrule
+\end{tabular}
+\end{center}
+Actual callings can be much further apart. For example, each of
+the two 393s on page one has 364 marked boxes. \key{392} boxes
+change between them.
+
+\sub{Check a reading}
+The accompanying \texttt{first-four.tsv} gives one test for each
+of the 184 candidate lists. The total on the line must be attained
+over all the orders on that line together. At most nine orders
+suffice for any list.
+
+\texttt{first\_four.py} accepts the readings in a text file, one
+four-digit order or one seven-bell row per line. It reports the
+38 missing rows and possible parity corrections. The wrong reading's
+position in the sequence need not be identifiable. If you replace
+\head{2416} by \head{2461} at the second reading in the printed 393,
+the checker gives the same 38 omissions and flags these two orders.
+\begin{center}
+\small\texttt{python3 -B first\_four.py --read readings.txt --rows}
+\end{center}
+\total{Callings generated by Erin5002, after Richard Weeks. The two
+tests apply without any restriction on the number of bobs.}
+\end{document}

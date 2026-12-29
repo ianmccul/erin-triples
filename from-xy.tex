@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. From Saddleton to Weeks}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace From Saddleton to Weeks}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\xyhead}[1]{\texttt{\bfseries #1}}
+\newcommand{\XY}{\pub{44142}{Philip Saddleton's 10,080}}
+\newcommand{\RW}{\pub{124721}{Richard Weeks's 5,002}}
+\markpage{THE TWO CHANGES}{1}
+\heading{From Saddleton to Weeks}
+\medskip
+
+{\large How many individual changes of \XY{} can we keep in a
+true round 5,002 of Erin Triples?\par}
+
+\stand{5,000. Two new moves are essential.}
+
+In the 10,080 rename \rung{1234567} to \rung{1642357}. Take any row
+of \RW{} and look at the next row. That step occurs in the
+10,080, with just two exceptions. Both are shown below.
+
+\sub{Where the 38 rows went}
+Choose one way out of each row in the 10,080, following Weeks wherever
+possible. Keep the two stretches shown by the horizontal arrows. We
+get two round blocks covering all 5,040 rows, one of 1,200 and the
+other of 3,840 changes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick]
+\node (a) at (0,0) {\large\xyhead{1734652}};
+\node (b) at (10,0) {\large\xyhead{3215476}};
+\node (c) at (0,-3.7) {\large\xyhead{2351746}};
+\node (d) at (10,-3.7) {\large\xyhead{7143625}};
+\draw[->,quiet] (a) -- node[above]{\total{26 intervening rows}} (b);
+\draw[->,quiet] (c) -- node[below]{\total{12 intervening rows}} (d);
+\draw[->,accent,line width=1.3pt] (c) -- node[above,sloped,pos=.28]{\code{Plain}} (b);
+\draw[->,copper,line width=1.3pt,preaction={draw=white,line width=5pt}] (a) -- node[below,sloped,pos=.28]{\textsf{\bfseries\color{copper}Bob}} (d);
+\end{tikzpicture}
+\end{center}
+
+\key{Cross the two arrows.} Ring the bob and plain shown. One
+round block results, with all 38 intervening rows left out. The cuts
+miss all twenty passages of 96 rows with the fifteen letters
+\cf{PBBBBPBPBPBBBBP}.
+
+\sub{How much choice is left?}
+There are \key{160 callings} keeping 5,000 moves, counting from
+rounds with a decision at change 1. They remain distinct on pairing
+each with its reverse. Read the second 80 backwards. All 160 then
+use exactly the same 834 six starts as Weeks.
+
+Any different design can keep at most 4,999 moves, even allowing
+any one renaming of the bells. The common moves can occur anywhere
+in the peal.
+
+\sub{Locate both cuts}
+Page 2 gives the units in the original peal. Count from zero
+within a unit, before making any changes to it. In line A,
+\rung{1734652} is row 11 in V at position 6, and \rung{2351746}
+is row 77 in C at H, after renaming the bells.
+
+\notice{Sources\enspace /\enspace
+\pub{44142}{Saddleton, 10,080, 2005}\enspace and\enspace
+\pub{124721}{Weeks, 5,002, 2024}\enspace on Composition Library.}
+\newpage
+\markpage{THE RECIPE}{2}
+\heading{How to make all 160}
+\medskip
+Use the original names on the bells to begin with. The 10,080 is
+$(XY)^5(YX)^5$ with $X=CUU$ and $Y=CVV$. There are ten positions,
+each named by an order of five bells. At each position begin one
+unit of each type. These thirty units contain every row once
+between them. The peal uses each unit twice.
+
+\sub{Make the thirty units}
+At position $abcde$ use the following starts. The last column gives
+the position we reach at the end of the unit.
+\begin{center}
+\begin{tabular}{@{}ccrc@{}}
+\toprule
+Unit & First row & Rows & Position reached\\
+\midrule
+C & $acbed76$ & 156 & $edcba$\\
+U & $acbe6d7$ & 96 & $baedc$\\
+V & $acbe76d$ & 252 & $eabcd$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ring \rung{3.1.3.1.3} before each letter and once more at the end.
+\joinP{} makes sevenths, \joinB{} fifths.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+C & \cf{PBPBBPPBPBBBBPPPPBPBBPPBP}\\
+U & \cf{PBBBBPBPBPBBBBP}\\
+V & \cf{PPBBPBPBPBBBBPBPBPBBBBPBPBPPBBPBPPPPBBBBP}\\
+\end{tabular}
+\end{center}
+The twenty passages on page 1 are the ten Us and the ten passages
+beginning 48 changes into~V.
+\sub{Choose A or B and read along one line}
+\begin{center}
+\small
+\setlength\tabcolsep{3.6pt}
+\begin{tabular}{@{}c*{10}{c}@{}}
+\toprule
+& H & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+A & 12345 & 54321 & 45123 & 32154 & 23451 & 15432 & 51234 & 43215 & 34512 & 21543\\
+B & 43215 & 51234 & 15432 & 23451 & 32154 & 45123 & 54321 & 12345 & 21543 & 34512\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each position choose one setting for all three units
+\emph{arriving} there. A plain sends C to V, U to U and V to C.
+A bob sends C to U, U to C and V to V. The peal uses each setting
+once at each position. For a single visit, either setting pairs off
+the three arrivals with the three departures. Mixing the two settings
+would use one departure twice.
+
+\key{Put a bob at H.} Choose the first odd position to have a plain.
+Set every later even position to bob. Choose freely at earlier even
+positions and later odd ones. There are always four free settings.
+That gives $5\times 2^4=80$ choices on each line.
+
+In A rename \rung{1234567} to \rung{1642357} and cross the arrows on
+page 1. Weeks uses \cf{BBPBPBBPBB}, starting at H.
+\newpage
+\markpage{THE CIRCUITS}{3}
+\heading{Why the rule works}
+\medskip
+In B rename \rung{1234567} to \rung{3517246}. Replace these two
+stretches by the direct moves in the last column.
+\begin{center}
+\begin{tabular}{@{}llcrl@{}}
+\toprule
+Unit & From & Old destination & Rows lost & New destination\\
+\midrule
+C at 1 & \rung{1234567} & \rung{3615742} & 26 & \joinP\enspace\rung{2143657}\\
+V at H & \rung{6351724} & \rung{2143657} & 12 & \joinB\enspace\rung{3615742}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In either case begin at rounds with a decision at change 1.
+Ring \rung{3.1.3.1.3} between decisions and \rung{3.1.3} after
+number 834. The fixed moves include 447 bobs. Each B setting
+adds three.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Bobs & 462 & 465 & 468 & 471 & 474\\
+\midrule
+Callings, A and B together & 10 & 40 & 60 & 40 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Follow the units before the cuts}
+C and U go either way along this line. V runs in two circuits,
+one on the even positions including H and one on the odd ones.
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=1cm,>=Stealth]
+\foreach \i in {0,...,9}{
+  \pgfmathtruncatemacro{\nxt}{\i+1}
+  \draw[<->,quiet,thick] (\i+.15,0) -- (\nxt-.15,0);
+  \ifodd\i
+  \node[above,accent] at (\i+.5,0) {\sffamily\small U};
+  \else
+  \node[above,copper] at (\i+.5,0) {\sffamily\small C};
+  \fi}
+\foreach \i in {1,...,9}{\node at (\i,0) {\bfseries\i};}
+\foreach \i in {0,10}{\node at (\i,0) {\code{H}};}
+\end{tikzpicture}
+\end{center}
+
+A bob goes straight on. A plain turns U back and links C with V.
+An odd plain followed by an even plain with no plain in between traps
+a circuit along the line. With no odd plain the odd V circuit stays
+separate. Neither trapped circuit meets a cut.
+
+In the remaining cases the even plains come first. Between successive
+even plains the line is a detour from V returning to the same position.
+Likewise for successive odd plains, travelling the other way. The gap
+from the last even plain to the first odd plain has C at both ends and
+connects the two V circuits. With no even plain, the gap starts at H
+and brings the odd circuit into the C route from H.
+
+Thus C, U and V leaving H each come back to H by the same type,
+using all thirty units between them. The cuts lie on C and V. A plain
+at H would leave U alone. \key{A bob at H joins C and U, and crossing
+the arrows joins that block to V.}
+
+\sub{Try the two rearranged extents}
+In A, use \cf{BPBPBPBPBB} or \cf{BBPBPBPBPP}. These are the
+two halves of the rearranged 10,080 with all three returns at H
+bobbed. The blocks have lengths 3,780 and 1,260 in the first case,
+696 and 4,344 in the second. Crossing the arrows gives a 5,002 with
+465 or 462 bobs respectively.
+
+\notice{Independent check\enspace /\enspace Both lines were tested at all
+1,024 settings, following every row of each successful calling.}
+\newpage
+\markpage{THE UPPER BOUND}{4}
+\heading{Why two new moves are necessary}
+\smallskip
+A move is an ordered pair of successive rows. Suppose a round 5,002
+has at most two moves absent from the peal, after one renaming.
+\sub{Where can the new moves be?}
+The six rows between decisions belong to one class. Label the even
+rows by their back four. For an odd row first swap places 4 and 5,
+and 6 and 7. This gives the same label throughout \rung{3.1.3.1.3}.
+
+At the two ends the fragments share the class of rounds. Together they contain at most six rows and their size is
+4 modulo 6. The changes alternate through rounds since
+the length is even. We get 833 sixes and one four-row group with
+\rung{3.1.3} inside. Rotate and rename to end this group at rounds.
+
+Number the six positions in the peal 0 to 5, with 0 just after a
+decision. Every row occurs twice at one position. If parities
+disagree, all five internal moves of any whole six change. Otherwise
+a whole six starting at 2 or 4 loses both its bounding decisions
+and the move across 5 to 0. So does a short group starting at 4.
+
+Hence whole sixes start at 0. The short group begins at 2 in A or
+0 in B. All internal changes agree. The step into the short group
+in A or out of it in B must be new.
+\sub{Account for the 38 omitted rows}
+Retain every old move used. At each position in the table on page 2
+pair off any remaining exits and entrances arbitrarily, allowing even
+the third, illegal connection. Keep all unit interiors. This gives a
+permutation of the 5,040 rows. Its circuits have at least 96 rows each,
+so none hides entirely among the omissions.
+
+The 38 rows therefore lie in at most two gaps after the replaced
+moves, allowing a zero gap. Bridge them directly or exchange their
+destinations. At the exceptional decision the gap has $m=2,8,\ldots,38$
+rows. In A trace $m+1$ old steps backwards from position 2 to 5.
+In B go forwards from 3 to 0. Try all 840 starting rows, branching
+three ways at any unit boundary. No direct bridge works.
+
+For an exchange take a plain or bob from that starting row to position
+5 in A or 0 in B. Follow $39-m$ old moves the other way. Test for a
+plain or bob between the two far ends.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& First gaps & Direct & Second gaps & Exchanges & Up to renaming\\
+\midrule
+A & 7,560 & 0 & 2,730 & 10 & 1\\
+B & 7,560 & 0 & 2,290 & 10 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both gaps are always internal, of lengths 26 and 12. The only
+solutions are the two pairs of cuts above. Both moves are new.
+
+\notice{Checks\enspace /\enspace \rung{saddleton\_limit.py} and \rung{saddleton\_5002.py} in the accompanying package.}
+\end{document}

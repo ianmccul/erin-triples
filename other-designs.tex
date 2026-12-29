@@ -1,0 +1,304 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Two other ways to cover 5,002 rows}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Two covers of 5,002}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{TWO EXAMPLES \enspace / \enspace 1 OF 4}
+\heading{Two other ways to cover 5,002 rows}
+
+{\large Both examples use 5,002 distinct rows. Can the blocks be
+joined by changing the calls, or even by starting the sixes
+elsewhere? Once the first-four counts are fixed, \key{A needs at
+least 32 blocks} and \key{B needs at least 30}.\par}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrr@{}}
+\toprule
+& \lab{From rounds}&\lab{Other blocks}&\lab{Rows}&\lab{Bobs}\\
+\midrule
+\key{A}&1,816&$4\times396\;+\;26\times60\;+\;42$&5,002&438\\
+\key{B}&1,918&$4\times396\;+\;25\times60$&5,002&438\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Richard Weeks's 5,002 can be rung as a single round block. No
+choice of starting point or bell names, even with reversal, can take
+one of these three designs into either of the others. The question
+of a different design for a \emph{single} round 5,002 remains open.
+
+\sub{What makes a design?}
+
+Read the first four bells immediately before every plain and bob.
+Count rounds as the first reading. There are 834 readings and 840
+possible orders. Keep these 840 tallies and the six entirely missing
+groups of rows fixed. Each missing group is named by its last four
+bells on the even rows. The short group ends at rounds and leaves
+out two further rows, \rung{1325476} and \rung{3124567}.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+&\lab{Missing groups}&\lab{Rename 1234567 as}\\
+\midrule
+\key{A}&\rung{1724\; 2547\; 3124\; 5246\; 6324\; 7654}&\rung{1236457}\\
+\key{B}&\rung{1426\; 2564\; 3126\; 4756\; 5267\; 7326}&\rung{1237465}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+With the changes of name in the last column the two lists agree.
+So do all 840 tallies. The difference lies in the position of
+the short group. Now add one tally to each of these six orders.
+
+\stand{\rung{3152\quad3127\quad5341\quad1734\quad7415\quad4573}}
+
+For example, the counts at \rung{3152}, \rung{1532} and
+\rung{5312} are $0,2,0$. The first addition brings their sum to
+three, as a full cover requires. Each addition repairs a different
+group of three. The individual counts at the six displayed orders
+were $0,0,1,2,0,1$ from left to right.
+
+\begin{center}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\lab{Orders occurring this often}&0&1&2&3&\lab{Odd}\\
+\midrule
+Weeks's 5,002 &261&344&215&20&364\\
+A or B&243&383&191&23&406\\
+After the six additions&240&384&192&24&408\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In the earlier sample of 156 designs, the corresponding six
+additions always gave the counts of a full cover of 5,040 rows.
+Here they give a table \given{impossible at 5,040}, however many
+blocks we allow. Page 4 gives a short check.
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE CALLINGS \enspace / \enspace 2 OF 4}
+\heading{Two covers of 5,002}
+
+Start afresh at every listed row. Make \rung{P} in sevenths or
+\rung{B} in fifths on the first change. Follow each letter with
+\rung{3.1.3.1.3}. Only on the block from rounds, finish with
+\rung{3.1.3} after the last letter. Spaces in the long callings
+separate groups of fourteen.
+
+\newcommand{\starts}[1]{{\ttfamily\small #1\par}}
+\sub{A\enspace/\enspace 1,816 from rounds and 31 further blocks}
+{\setlength{\parskip}{1.0pt}
+\noindent\makebox[20mm][l]{\lab{1--56}}\texttt{\normalsize PBBPPPPPBBPPPB\ PBPPPBBPPPPPBB\ BPPBBPPPPPBBBP\ PBPBPBPPPPPBBP}\par
+\noindent\makebox[20mm][l]{\lab{57--112}}\texttt{\normalsize BPPBBPPBBBPPPB\ BPPBPPPPPBPBPP\ PBBPPPPPBBBPPB\ BPPPPPBBBPPBPB}\par
+\noindent\makebox[20mm][l]{\lab{113--168}}\texttt{\normalsize PBPPPPBBBPPBPP\ PPPBBPBPPPBPBB\ PBBBBPBPPBBPBP\ BBPPBPBBPPBPPP}\par
+\noindent\makebox[20mm][l]{\lab{169--224}}\texttt{\normalsize PBBPPBBPBPBBPP\ BPBPPBBPBPBBPP\ BPBPPBBPBPBBPP\ BBPPBBPPPPPBBP}\par
+\noindent\makebox[20mm][l]{\lab{225--280}}\texttt{\normalsize PBBBPBPPPBPBBP\ BBBBPBBBBPPPBB\ PPPPPBBBPPBBPP\ PPPBBBPPBPBPBB}\par
+\noindent\makebox[20mm][l]{\lab{281--303}}\texttt{\normalsize BPPPBBPBPPPBPB\ BPBBBBPBB}\par
+}
+\smallskip
+\key{396}\quad\rung{BBBBPBBBBPBBPPPPPBBPPP}\enspace three times from each of
+\starts{1357246\quad 2145376}
+\par
+\key{396}\quad\rung{BBBBPBBBBPPPBBPPPPPBBP}\enspace three times from each of
+\starts{1753426\quad 4125736}
+\par
+\key{60}\quad\rung{BBPBP}\enspace twice from each of\par
+\starts{1623574\quad 1625347\quad 1632754\quad 1637245\quad 1645723\quad 1647532\quad 1652437}
+\starts{1654273\quad 1673425\quad 1674352\quad 2613547\quad 2631457\quad 2634175\quad 2647351}
+\starts{2651734\quad 2657143\quad 2674531\quad 3612745\quad 3617254\quad 3621475\quad 3624157}
+\starts{3645271\quad 3675142\quad 4623751\quad 4632571\quad 5612473}
+\par
+\key{42}\quad\rung{PPPPPPP}\enspace once from \rung{1576423}
+\par
+\smallskip
+\ruleline
+\sub{B\enspace/\enspace 1,918 from rounds and 29 further blocks}
+{\setlength{\parskip}{1.0pt}
+\noindent\makebox[20mm][l]{\lab{1--56}}\texttt{\normalsize PBPPPBBPPPPPBB\ BPPBBPPPPPBBBP\ PBPBPBPPPPBBBP\ PBPPPPPBBPBPPP}\par
+\noindent\makebox[20mm][l]{\lab{57--112}}\texttt{\normalsize BPBBPBBBBPBBBB\ PPPBBPPPPPBBBP\ PBBPPPPPBBBPPB\ PBPBPPPPPBBPPB}\par
+\noindent\makebox[20mm][l]{\lab{113--168}}\texttt{\normalsize BBPPPPPBBPPPBP\ BPPPBBPPPPPBBB\ PPBBPPPPPBBBPP\ BPBPBPPPPBBBPP}\par
+\noindent\makebox[20mm][l]{\lab{169--224}}\texttt{\normalsize BPPPPBBPPBBPBP\ BBPPBPBPPBBPBP\ BBPPBPBPPBBPBP\ BBPPBBPPBBPPPP}\par
+\noindent\makebox[20mm][l]{\lab{225--280}}\texttt{\normalsize PBBPPBBBPBPPPB\ PBBPBBBBPBPPBB\ PBPBBPPBBPPBBP\ PPPPBBPPBBBPBP}\par
+\noindent\makebox[20mm][l]{\lab{281--320}}\texttt{\normalsize PBBPPBPPPPPBBP\ BPPPBPBBPBBBBP\ BPPBBPBPBBPP}\par
+}
+\smallskip
+\key{396}\quad\rung{BBBBPBBBBPBBPPPPPBBPPP}\enspace three times from \rung{4236517}
+\par
+\key{396}\quad\rung{BBBBPBBBBPPPBBPPPPPBBP}\enspace three times from each of
+\starts{1354267\quad 1453627\quad 2165347}
+\par
+\key{60}\quad\rung{BBPBP}\enspace twice from each of\par
+\starts{1723546\quad 1725364\quad 1732456\quad 1743625\quad 1746352\quad 1752634\quad 1756243}
+\starts{1764532\quad 1765423\quad 2713564\quad 2731654\quad 2736145\quad 2746531\quad 2751436}
+\starts{2754163\quad 2764351\quad 3712465\quad 3714256\quad 3721645\quad 3726154\quad 3745162}
+\starts{3765241\quad 4713652\quad 4731562\quad 5721463}
+\par
+\smallskip
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE MINIMUM \enspace / \enspace 3 OF 4}
+\heading{Why the 60s cannot be joined}
+
+{\large Every one of the printed 60s is compulsory. To see this,
+start again from the counts alone, with no calls fixed.\par}
+
+\sub{Choose the starts}
+Read backwards from a row $abcdefg$ just before a decision. The
+five internal changes followed by a plain or bob lead to
+\[
+             caebgdf\qquad\hbox{or}\qquad caebdfg .
+\]
+At rounds use three internal changes. These lead to \rung{2351746}
+or \rung{2351467}. In each pair the first four places agree. Call
+the present four the entry and the next four the exit. The counts
+we have prescribed must be met on both sides.
+
+Group the starts by the cyclic order of the first three bells.
+For instance $[123]$ covers $123$, $231$ and $312$. There are 70
+groups. Ordinarily each has twelve labels $defg$. Omit the six
+missing labels in the table on page 1 and require rounds at the short
+group. For each fourth bell distribute the front rotations among
+the available labels to give the right entry totals. Keep only those
+fillings that also give the right exit totals.
+
+\sub{Match exits to entries}
+At a given order of four bells there are at most three possible
+sources and three targets. Each source has two legal successors,
+with a different one forbidden for each source. With two selected
+on each side there is exactly one matching. With three there are
+two. With one there can be a conflict.
+
+For both A and B, 34 groups have one filling, 29 have two and seven
+have five. Remove any filling lacking a partner at a neighbour.
+Temporarily fix one filling and repeat. An empty list disproves that
+choice. This leaves 52 fixed groups and \key{18 free choices of two}.
+Every remaining pair is compatible.
+
+\sub{Count circuits}
+Each of the 18 choices changes four starts, redirecting eight arrows
+between labels. There are also 23 choices of matching at groups of
+three. The program checks disjoint sets of sources and targets for
+all 41 choices. This gives $2^{41}$ routings for each example.
+
+Trace the unchanged arrows first. They close \key{26 separate 60s
+in A, 25 in B}. Follow every other fixed path to the next choice.
+Link two choices if one can lead to the other. Five regions result.
+Test every setting in each region separately.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\lab{Region}&\lab{Settings}&\lab{Least blocks}&\lab{Ways to attain it}\\
+\midrule
+Each of four 396s&64&1&2\\
+Remaining 1,858 in A&131,072&2&73\\
+Remaining 1,918 in B&131,072&1&2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+A needs $26+4+2=32$ blocks and B needs $25+4+1=30$.
+The minima occur in 1,168 and 32 routings respectively.
+Among those routings the least number of bobs in each case is 438.
+
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE SIX ADDITIONS \enspace / \enspace 4 OF 4}
+\heading{What goes wrong at 5,040?}
+
+\sub{A recipe for all 408 odd counts}
+Take the two full covers X and Y in \rung{mark-seeds.txt}. Each
+uses all 5,040 rows in 50 blocks. For a third cover Z, \key{read Y
+backwards and exchange 2 and 6}. Reading from the other side of
+a decision changes the first four bells from $abcd$ to $badc$ before
+the exchange of names.
+
+In each cover, mark the orders with an odd count. X has 360 marks,
+Y and Z have 480 each. Keep an order just when it is marked in
+\key{one or all three} of the covers. This gives exactly the 408
+odd counts after the six additions on page 1. The rule determines
+the parities. The full integer counts provide a further test.
+
+\sub{Eight corners and twelve edges}
+Apply the matching test of page 3 to the restored counts, with all
+sixes whole. Repeatedly delete fillings with no partner at some
+neighbour. This leaves 32 fixed groups, 30 with two choices and
+eight with four. Eighteen of the two-way choices are independent.
+
+Think of the eight four-way choices as corners of a cube. On each
+edge check that the two fillings agree directly and allow at least
+one common setting of the two-way choice between them.
+In the table, \rung{127 (125)} beside 123 means a white corner
+127 with 125 making the additional two-way choice.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\lab{Black}&\multicolumn{3}{l}{\lab{White neighbours (with the two-way choice)}}\\
+\midrule
+\rung{123}&\rung{127 (125)}&\rung{163 (153)}&\rung{234 (235)}\\
+\rung{167}&\rung{127 (157)}&\rung{163 (165)}&\rung{467 (567)}\\
+\rung{274}&\rung{127 (275)}&\rung{234 (254)}&\rung{467 (457)}\\
+\rung{346}&\rung{163 (356)}&\rung{234 (345)}&\rung{467 (465)}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each edge permits eight of its sixteen pairs of choices. Fix the
+four black corners in $4^4=256$ ways. Choose the best filling at
+each white corner against its three black neighbours. These white
+choices are independent. Add their four scores.
+
+\begin{center}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\lab{Best number of edges out of 12}&8&9&10&11&12\\
+\midrule
+Black settings&28&152&76&\given{0}&\given{0}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\key{At least two edges always fail.} No arrangement of starts or
+calls can ring this table of 840 counts. The general question of
+a bobs-only 5,040 remains open.
+
+\smallskip\ruleline
+\notice{Check the callings with \mbox{\rung{python3 -B other\_designs.py --ring-only}}.
+Omit \mbox{\rung{--ring-only}} for all tests. Use Python 3.10 or later with the two text files.
+X and Y are derived from kinds 2 and 27 of
+\href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt}{Claude's collection}.}
+\end{document}

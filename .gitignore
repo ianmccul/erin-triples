@@ -1,0 +1,39 @@
+# Personal correspondence and mail layouts
+/reply-to-*.txt
+/two-periods-gmail.*
+/fifths-note.txt
+# Original mailing included a covering reply. Use hand-proofs.zip here.
+/which-way-round.zip
+
+# Local services, previews and downloaded references
+/complib-mcp/
+/.visuals/
+/1702.02623v2.pdf
+/kinds60.txt
+.env
+.env.*
+*.eml
+*.mbox
+*.local
+.DS_Store
+
+# Interpreter, compiler and typesetting files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.lake/
+*.olean*
+*.ilean
+*.o
+*.so
+*.dylib
+*.out
+*.exe
+*.aux
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+*.log
+!/design-pairs.log

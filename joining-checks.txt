@@ -1,0 +1,83 @@
+Erin Triples with bobs only
+Checks completed 29 December 2026, Hobart time
+
+Results for a true round 5,040
+  Ringing.Join.no_stable_starts
+    Every renaming preserving the set of six starts fixes every bell.
+  Ringing.Mirror.no_reflected_starts
+    No renaming sends the starts of the sixes read backwards onto
+    that same set of starts.
+
+  The first row can be any valid row at a six boundary. The calls
+  at corresponding starts need not agree. It remains open whether
+  there is an asymmetric peal.
+
+Versions and scope
+  Lean 4.37.1, x86_64-unknown-linux-gnu, release build
+  Commit 6be762c4573d467cf3159beda61a8e74cc269a36
+  Three Linux machines with identical Lean versions participated.
+  Both named results passed Lean and leanchecker. The last machine
+  also replayed both modules and their dependencies using --fresh.
+  For each build the generated Lean sources and module replay logs
+  were checked against the plan. The shared compiled templates were
+  built from identical Lean source text on the different machines.
+  The proof builds are separate from the counts below.
+
+Forward calculation
+  For order three there were 729 initial settings covered by 76
+  roots and 6,120 leaf proofs. Two machines handled 3,706 and 2,414
+  respectively. This used the hints for the exact repeat proof
+  but tested every complete assignment for a different conclusion.
+  There were 5,785,999,224 failed choices, 191,055,463 branches and
+  15,228 complete assignments. For orders five and seven together
+  there were 28,093,817 failures, 887,022 branches and 829 terminals.
+  For order two the comparison proof used no native decisions.
+
+  The check of all 6,247 Lean source modules and their replay logs
+  passed, including the 76 combined cases and all the leaves.
+  The axiom names were exactly propext, Classical.choice, Quot.sound
+  and 6,147 native_decide axioms. The latter comprise 6,120 leaf
+  checks, one check of the roots, five checks of the three-part
+  tables, 15 checks of the five- and seven-part data, four search
+  checks for those orders and two checks for the renamings.
+  SHA-256 of NoNames.log
+  3185984ba9a6d4b5e3117fcb008c71e2bb395d9dcae8b137b21e93c2c03e3b49
+
+Reflection calculation
+  For a triple interchange there were 531,441 initial settings,
+  22,329 representatives and 698 batches. Two machines checked 420
+  and 278 batches respectively. There were 2,680,273,128 failed
+  choices, 77,212,246 branches and 1,048,705 complete assignments.
+  The axiom names were exactly propext, Classical.choice, Quot.sound
+  and 715 native_decide axioms. These comprise 698 batch checks, one
+  for the list of roots, two for the renamings, two for coverage,
+  ten for the data and two for a single interchange.
+  SHA-256 of NoMirrors.log
+  3fa6c89e2282c885c94f92e372f137e1d476155843cb46e6e2ced6638ecbec34
+
+What is trusted
+  There are no sorryAx entries. The native checks add trust in
+  compiled Lean code and its execution. Proof replay does not
+  rerun these computations. C++ programs supply hints. No answer
+  from a C++ search or independent count is an axiom of the proofs.
+
+Separate checks of the counts
+  For forward actions, the independent counts were
+
+  Order   Start sets   Odd number of blocks   Connected   Both
+    3        90,816              108             1,632       0
+    5           793                0               102       0
+    7            36                2                 0       0
+
+  The figures refer to one specified renaming of each type listed
+  in joining.md. A single three-cycle has already been excluded.
+  For pair B the 1,048,576 possible settings of the complete Q-sets
+  include 83,308 with two blocks. Four switches suffice for equal
+  lengths and ten choices of four work.
+
+  For the reversing action with three interchanges, a second search
+  followed the splits independently, checking all 22,329 cases.
+  Restoring the multiplicities gives 1,048,704 sets with no fixed
+  arrow and six with 24, for 1,048,710 sets in all. Two calculations
+  of the minimum settings agreed. All 3,072 have twenty blocks and
+  432 bobs. In 216 the lengths are twelve 60s and eight 540s.

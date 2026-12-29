@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Ten groups of twelve}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Ten groups of twelve}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 2}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\markpage{A TEST ON THE BOBS}{1}
+\heading{Ten of Saddleton's groups}
+Take Wren's pentagon with \head{1 2 6 3 4} round the outside. Count the bobs
+with \key{5 and 7 both in the back three} immediately before the call.
+Divide by three and ignore any remainder. That gives the number of
+fully bobbed Q-sets in the known design.
+
+\begin{center}
+\renewcommand\arraystretch{1.1}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\lab{First row}&\lab{Changes}&\lab{Bobs}&\lab{With 5 and 7}&\lab{Fully bobbed Q-sets}\\
+\midrule
+\head{6314527}&5,039&394&\given{28}&9\\
+\head{1325476}&5,039&424&36&12\\
+\head{1234567}&5,002&468&51&17\\
+\head{1234567}&5,002&393&\key{30}&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The odd bob in the 394}
+Of the thirty possible orders of the back three containing 5 and 7,
+twenty-eight occur once each at a bob. The missing orders are
+\head{572} and \head{725}. Look at the three rows with \head{3641} in front.
+
+\begin{center}
+\begin{tabular}{@{}rlrlrl@{}}
+\lab{Six 32}&\given{\head{3641257}}&\lab{Six 810}&\head{3641572}&\lab{Six 840}&\head{3641725}\\
+&\given{Bob}&&Plain&&End of the touch\\
+\end{tabular}
+\end{center}
+Make all three plain and you get a 192 and a 4,848. Make all three
+bobs and you get a 180 and a 4,860. The bob at 32 is the odd one out
+when we undo the join to three plains.
+
+\sub{The thirty tallies}
+Each line gives the bob counts for three rotations in the order shown.
+\key{The least of the three} tells how many of that line's two Q-sets
+are bobbed in full. Each Q-set is named by its first four bells just
+before the call.
+
+\begin{center}
+\small\setlength\tabcolsep{9pt}\renewcommand\arraystretch{1.07}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\lab{Back three}&\lab{Front fours}&\lab{394}&\lab{424}&\lab{468}&\lab{393}\\
+\midrule
+\head{517 175 751} & \head{3264 6432} & \head{1 1 1} & \head{2 2 2} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{527 275 752} & \head{3146 4631} & \head{1 1 1} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{537 375 753} & \head{1624 2416} & \head{1 1 1} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{547 475 754} & \head{2361 6123} & \head{1 1 1} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{567 675 756} & \head{1342 4213} & \head{1 1 1} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{571 715 157} & \head{3462 6234} & \head{1 1 1} & \head{2 2 2} & \head{1 1 1} & \key{\head{1 1 1}} \\
+\head{572 725 257} & \head{3641 4136} & \given{\head{0 0 1}} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{573 735 357} & \head{1426 2614} & \head{1 1 1} & \head{1 1 1} & \head{1 1 1} & \key{\head{1 1 1}} \\
+\head{574 745 457} & \head{2163 6321} & \head{1 1 1} & \head{1 1 1} & \head{2 2 2} & \key{\head{1 1 1}} \\
+\head{576 765 657} & \head{1243 4312} & \head{1 1 1} & \head{1 1 1} & \head{1 1 1} & \key{\head{1 1 1}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\notice{For the 5,039s start at a six boundary. For the 5,002s make
+the first plain from rounds. If changing the starting row, rename the
+bells in the tally too. For instance, starting the 424 from rounds
+means watching 4 and 6.}
+\newpage
+\markpage{THE ARGUMENT}{2}
+\heading{One 192 in each group}
+At the start of a six take the bells in fourths, sixths and sevenths.
+They are in fifths, sevenths and sixths just before the call. We are
+using Philip Saddleton's groups of twelve sixes, naming each group
+by the last three bells before the call in cyclic order.
+
+Of the seventy groups, ten contain 5 and 7. Here are two facts checked
+by computer for every choice of starts with the first-four counts of
+the 394, and for Weeks's counts and omissions at 5,002.
+
+\begin{enumerate}\setlength\itemsep{2pt}
+\item The same 120 pre-call rows occur in both families. In each group two
+front fours occur three times each, two occur twice and two once.
+The ten groups contain all twenty full Q-sets in the design.
+\item Taking a plain at every one of the 120 rows uses exactly the
+required destinations, each once.
+\end{enumerate}
+
+At a front four occurring once or twice the all-plain choice is
+therefore forced in round blocks. With two, exchanging the destinations
+would give a bob and a forbidden link. With three we have a choice
+of three plains or three bobs. Three bobs add one to each of the
+three tallies in that group.
+
+\sub{Why nine is the least at 5,039}
+Let U be \head{PBBBBPBPBPBBBBP} with \head{3.1.3.1.3} before each
+letter. U and a plain take \head{abcdefg} to \head{cdabefg}. With both
+exits plain each pair of Us makes a 192. The two rows just before
+these plains have the same last three bells. The two fronts on each
+line of the table are the exits of one 192.
+
+In the known 5,039s we have two round blocks before the join. All
+twenty Us are intact. Only one 192 can be a block on its own, so
+at least nine exits must be bobbed and each costs three bobs.
+
+The join affects only one group of twelve. If it is among our ten,
+it replaces two plains by a bob and a gap. At a full Q-set we choose
+the repair to three plains as on page 1. Thus the least of the three
+tallies stays the same.
+
+In Weeks's round 5,002 all ten 192s must be opened. With exactly ten fully
+bobbed Q-sets we have one per group. This explains why \key{each of the
+thirty orders occurs exactly once} at a bob in the 393.
+
+\vspace{5mm}
+\ruleline
+\notice{The full check starts from the letters of the 394. There are
+1,024 sets of six starts for those counts and 512 in the corresponding
+5,002 family. The accompanying notes give the programs, a converse
+using forty front fours and a test with successive bobs. An open
+5,039 of a different design remains possible as far as these results go.}
+\end{document}

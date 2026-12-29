@@ -1,0 +1,123 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Six bobs give back the pentagon}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Six bobs give back the pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{THE KNOWN 5,039s}
+\heading{Six bobs give back Wren's pentagon}
+
+Try the 394-call 5,039 from \head{6314527}. These are the rows just
+before six of the bobs. Each line is a fully bobbed Q-set.
+\begin{center}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\lab{SIXES}&\multicolumn{3}{l}{\lab{ROWS BEFORE THE BOBS}}&\lab{FRONT FOUR}\\
+\midrule
+247, 279, 667&\head{3146275}&\head{3146527}&\head{3146752}&\head{3\textcolor{accent}{1}4\textcolor{accent}{6}}\\
+741, 773, 825&\head{1243576}&\head{1243657}&\head{1243765}&\head{1\textcolor{copper}{2}4\textcolor{copper}{3}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The two front fours use five bells between them. Those are the corners.
+In each front four, the bells in \key{seconds and fourths} are the two
+neighbours of the missing corner.
+\par\medskip
+\newcommand{\pent}[2]{
+\begin{tikzpicture}[x=1.52cm,y=1.52cm]
+\foreach \i/\b in {0/2,1/6,2/3,3/4,4/1}
+\coordinate (r\b) at ({90-72*\i}:1);
+#1
+\foreach \b in {1,2,6,3,4}
+\node[draw=ink,fill=white,circle,inner sep=2pt,minimum size=6.6mm,font=\sffamily\bfseries] at (r\b){\b};
+\node[font=\sffamily\small,align=center,text=ink] at (0,-1.39) {#2};
+\end{tikzpicture}}
+\begin{center}
+\pent{\draw[accent,line width=1.7pt] (r1)--(r2)--(r6);}{\textbf{3146}\enspace misses 2}
+\hspace{10mm}
+\pent{\draw[copper,line width=1.7pt] (r2)--(r6)--(r3);}{\textbf{1243}\enspace misses 6}
+\hspace{10mm}
+\pent{\draw[ink!70,line width=1pt,dashed] (r3)--(r4)--(r1);
+\draw[accent,line width=1.7pt](r1)--(r2)--(r6);
+\draw[copper,line width=1.7pt](r6)--(r3);}{Put 4 between 3 and 1}
+\end{center}
+With any two different sets of four bells the answer is unique.
+If the missing corners are adjacent, the fifth bell completes the
+path as above. Otherwise we have four edges already. Join the ends.
+
+\sub{Why the same rule works throughout this design}
+Write U for \head{PBBBBPBPBPBBBBP}. Ring \head{3.1.3.1.3} before each
+letter. U and a plain take \head{abcdefg} to \head{cdabefg}.
+Do it twice for a round 192. The rows before those two plains begin
+\head{dcba} and \head{badc}. Either way $a$ and $c$ occupy seconds
+and fourths. Check the starts \head{6314527} and \head{6142357},
+then turn the pentagon to get the other eight 192s.
+
+There are two 192s per corner. At least nine of the ten need a fully
+bobbed Q-set to open them, so all five corners are represented.
+The 394 gives \key{32 different pairs} of Q-sets to try.
+
+\par\medskip
+\begin{minipage}[c]{.732\linewidth}
+\sub{What happens on reading backwards?}
+Keep the same bell names. A bob exchanges firsts with seconds and
+thirds with fourths. Taking the other two neighbours at each corner
+therefore traces the diagonals, \key{1--6--4--2--3--1}.
+
+\end{minipage}\hfill
+\begin{minipage}[c]{.245\linewidth}
+\centering
+\begin{tikzpicture}[x=1.32cm,y=1.32cm]
+\foreach \i/\b in {0/2,1/6,2/3,3/4,4/1}
+\coordinate (r\b) at ({90-72*\i}:1);
+\draw[quiet!42,dashed] (r1)--(r2)--(r6)--(r3)--(r4)--cycle;
+\draw[accent,line width=1.25pt] (r1)--(r6)--(r4)--(r2)--(r3)--cycle;
+\foreach \b in {1,2,6,3,4}
+\node[draw=ink,fill=white,circle,inner sep=2pt,minimum size=5.5mm,font=\sffamily\small\bfseries] at (r\b){\b};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\notice{For the calling and the argument for nine see \emph{From twenty blocks to 391 bobs}.
+Whether another design is possible remains open.}
+\end{document}

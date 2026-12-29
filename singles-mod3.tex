@@ -1,0 +1,185 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Two singles and the number of bobs}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Two singles and the number of bobs}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN AND STEDMAN TRIPLES}{#1\enspace /\enspace #2 OF 2}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\markpage{THE PROOF}{1}
+\heading{Two singles and the number of bobs}
+\medskip
+In a 5,040 of Erin or Stedman Triples with exactly two ordinary
+singles, watch the last three bells at each single. \key{The same
+three bells must be there. Two exchange places and one stays put.}
+Its place gives the number of bobs modulo three.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Same place & Bobs & Two singles & Example\\
+\midrule
+Sevenths & $3n$   & \cf{746}\enspace\cf{476}
+ & \pub{66636}{A.\ Johnson, 393 in Erin}\\
+Fifths   & $3n+1$ & \cf{467}\enspace\cf{476}
+ & \pub{66793}{A.\ Johnson, 508 in Stedman}\\
+Sixths   & $3n+2$ & \cf{764}\enspace\cf{467}
+ & 425 in Erin, overleaf\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Use plains (\rung{7}), bobs (\rung{5}) and singles
+(\rung{567}). The argument also works for a collection of round
+blocks together giving all the rows once.
+
+\sub{Why the same three bells?}
+Count both ends of every six, the start and the row before the
+decision. Read each six from its even end. The three even rows
+have the same back four, say \rung{defg}. They exhaust the even rows
+with that back four. Thus the 840 sixes use every \rung{defg} once.
+
+In either \rung{3.1.3.1.3} or \rung{1.3.1.3.1} we exchange fourths
+with fifths, and sixths with sevenths, five times. The back threes
+at the two ends are therefore \rung{efg} and \rung{dgf}.
+Any ordered triple occurs four times in each list, \key{eight in all}.
+For any three bells, split the six orders into two columns.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{\hspace{14mm}}ccc@{}}
+\multicolumn{3}{c}{\lab{ONE CYCLIC ORDER}} & \multicolumn{3}{c}{\lab{THE OTHER ORDER}}\\[3pt]
+\cf{467} & \cf{674} & \cf{746} & \cf{476} & \cf{647} & \cf{764}\\
+\end{tabular}
+\end{center}
+
+A plain or bob swaps two of the three bells, using an end on each
+side. A single uses two ends in the same order. Both sides have
+24 ends, so they must have equally many singles. Two singles must
+therefore use the same three bells in opposite cyclic orders. Exactly
+one bell is in the same place in both.
+
+\sub{Why the remainder?}
+For this set let $B_x$ count bobs with $x$ in fifths, $P_z$ plains
+with $z$ in sevenths and $S_{xyz}$ singles with \rung{xyz} at the
+back. Each of those bobs uses one end showing \rung{xyz}. So does
+each of those plains. A single at \rung{xyz} uses two such ends.
+Count the eight ends, then subtract the count for \rung{yxz}.
+\[
+ B_x+P_z+2S_{xyz}=8,\qquad
+ {\color{accent}B_x-B_y=2(S_{yxz}-S_{xyz}).}
+\]
+With no singles the three bob counts agree. With both singles
+agreeing in sevenths they still agree. If the same bell is in fifths
+its count is two less than either of the others. In sixths its count
+is two more. The three totals are thus $3a$, $3a-2$ and $3a+2$,
+which gives the table.
+
+\newpage
+\markpage{THE EXAMPLES}{2}
+\heading{Watch 4, 6 and 7}
+\medskip
+All three examples use the same three bells at the singles. Count
+the bobs on those three bells by which bell makes fifths.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccrr@{}}
+\toprule
+Example & $B_4$ & $B_6$ & $B_7$ & On these three & Other 34 sets\\
+\midrule
+\pub{66636}{Erin 393} & 2 & 2 & 2 & 6 & 387\\
+\pub{66793}{Stedman 508} & \key{0} & 2 & 2 & 4 & 504\\
+Erin 425 & 3 & \key{5} & 3 & 11 & 414\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In Andrew Johnson's two compositions on Complib, look at
+changes 4,843 and 5,035 of \pub{66636}{no.\ 66636}, then at 2,517
+and 5,037 of \pub{66793}{no.\ 66793}.
+
+\sub{5,040 Erin Triples with 425 bobs and two singles}
+Start at rounds. Each letter is \rung{3.1.3.1.3} followed by
+\rung{7} for P, \rung{5} for B or \rung{567} for S. There are 840
+letters. The row at halfway is \rung{1236547}.
+\newcommand{\nword}[2]{\lab{#1}&\texttt{#2}\\}
+\begin{center}
+\fontsize{12.6}{14.8}\selectfont
+\begin{tabular}{@{}r@{\hspace{4mm}}l@{}}
+\nword{1}{PPPBBPBPPP PBBBBPBPPP BBPPPPBPPB PBPPBBPBPP PBPPBPPPPB BPPPPPBSPB}
+\nword{61}{PBBBBPBPBP BBBBPBPBPB PBPPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP}
+\nword{121}{BPBBPPBPBP PBPPPPBBPP PPPBPPBBPB PPPPBBBBPB PPPBBPPPPB PPBPBPPBBP}
+\nword{181}{BPBPBBBBPB PBPBBBBPPP BBBBPBPBPB BBBPBPBPPB PBPBPBPBBB BPBPBPBBBB}
+\nword{241}{PPPBBBBPBP BPBBBBPBPB PPBBPBPPPP BBBBPBPPPB BPPPPBPPBP PPBPBBPPPP}
+\nword{301}{BPPBPBPBPP PBBBBPPPPB PBBPPBPBPB BBBPBPBPBB BBPPPBBBBP BPBPBBBBPB}
+\nword{361}{PBPBPBPPBP PPPBBPBPBP BBBBPBPBPB BBBPBPBPPB PBPBPPPBBB BPPPPBPBBP}
+\nword{421}{BBBPPBPBPP BPPPPBBPPP PPBPPBBPBP PPPBBBBPBP PPBBPPPPBP PBPBPPBBPB}
+\nword{481}{PBPBBBBPBP BPBBBBPPPB BBBPBPBPBB BBPBPBPPBP BPBPBPBBBB PBPBPBBBBP}
+\nword{541}{PPBBBBPBPB PBBBBPBPBP PBBPBPPPPB BBBPBPPPBB PPPPBPPBPP PBPBBPPPPB}
+\nword{601}{PPBPBPBPPP BBBBPPPPBP BBPPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP}
+\nword{661}{BPBPBPPBPP PPBBPBPBPB BBBPBPSBPB PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB}
+\nword{721}{PBPBPPBPBP BPBPBBBBPB PBPBBBBPBP BPPBBPBPPP PBBBBPBPPP BBPPPPBPPB}
+\nword{781}{PBPPBBPBPP PBPPBPPPPB BPPPPPBPPB BPBPPPPBBB BPPPBPBPBP PBPBPBBBBP}
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lrcl@{}}
+\lab{SINGLE AT 58}  & \rung{3152}\cf{764} & $\longrightarrow$ & \rung{1325}\cf{764}\\
+\lab{SINGLE AT 687}\quad & \rung{3152}\cf{467} & $\longrightarrow$ & \rung{1325}\cf{467}\\
+\end{tabular}
+\end{center}
+Both times 6 is in sixths. Comparing \rung{674} and \rung{764}
+gives $B_6-B_7=2$. Comparing \rung{647} and \rung{467} gives
+$B_6-B_4=2$.
+
+\sub{Any number of ordinary singles}
+Within each set of three bells pair the singles in opposite cyclic
+orders however you like. Add the remainders on page 1 for all the
+pairs. The difference equation adds, so the total modulo three is
+independent of the pairing.
+
+\smallskip
+\notice{Prompted by Wren's question about bobs only.
+See \href{https://lists.ringingworld.co.uk/pipermail/ringing-theory/2012-June/023774.html}{Philip Saddleton's proof},
+ringing-theory, 28 June 2012.}
+\end{document}

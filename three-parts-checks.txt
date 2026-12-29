@@ -1,0 +1,69 @@
+Erin Triples with bobs only
+Checks completed 29 December 2026, Hobart time
+
+Result
+  Ringing.noErinParts was accepted by Lean and by leanchecker.
+  No true round 5,040 can be an exact repeat of a shorter list
+  of plain and bob sixes. The number of parts can be any n > 1.
+  There is no restriction on the first row at the six boundary.
+  The existence of a peal with no exact repeat is still open.
+
+Versions and scope
+  Lean 4.37.1, x86_64-unknown-linux-gnu, release build
+  Commit 6be762c4573d467cf3159beda61a8e74cc269a36
+  The complete run used the same Lean version on three Linux machines.
+  The two search machines checked disjoint sublists of the 76 roots.
+  The final machine built the theory and imported the proved leaves.
+  It matched the generated text of all 6,120 leaf proofs to the plan.
+  The 28 source modules used in the complete proof matched the sources
+  in this package after the module declarations described in the guide.
+
+Full calculation
+  729 initial settings covered by 76 roots
+  6,120 leaf theorems, 3,706 on one machine and 2,414 on the other
+  5,785,999,224 failed trials, 191,055,463 branches, 15,228 terminals
+  About 17.46 CPU hours to generate 11,400 MiB of untrusted hints
+  About 32.86 hours summed elapsed time for the individual Lean leaves
+  All leaf checks included a named leanchecker run.
+  All 76 root proofs, AllSeeds and ThreeComplete were then compiled
+  and checked. The last three stages and the final axiom audit passed.
+
+Axiom audit
+  Ringing.Three.reduction uses only propext, Classical.choice, Quot.sound.
+  Ringing.noErinParts uses those three and 6,130 native_decide axioms.
+  The native results consist of nine initial checks, one check of the
+  exact list of roots and one proof check at each of the 6,120 leaves.
+  Every name in the final axiom list was checked against these names.
+  No sorryAx occurred. The ZIP includes the full output in ThreeComplete.log.
+  Its SHA-256 is
+  53050256abe4a968fbc25bb0216c214a21b900ae99cd8aeca479892433994018
+
+  native_decide adds trust in compiled Lean code and its execution.
+  Replaying the proof terms does not remove that trust or repeat the
+  native calculations. No result from the C++ search is an assumption
+  of the theorem.
+
+Separate catalogue check
+  A second implementation checked all 280 matching tables and the
+  coverage of the initial choices. It replayed the branching hints
+  from all 6,120 leaves, with 10,286 and 4,942 complete assignments
+  on the two machines. All 15,228 sorted entries matched settings.xz
+  byte for byte after decompression.
+
+  The short check expanded these to 90,816 distinct labelled settings.
+  It found 34,140 with zero gain, 55,140 more with a forced 30 and
+  1,536 more with a forced 216. No setting survived.
+
+For commands, definitions and the trust boundary see lean/three/README.md.
+The large intermediate files can be regenerated and are omitted here.
+
+Additional checks
+  A separate leanchecker -v --fresh ThreeComplete run replayed the
+  imported declarations starting with an empty kernel environment.
+  It exited successfully. The native_decide trust statement still applies.
+
+  A trial from an unpacked copy of the distributed sources used an empty
+  build directory. Both quick checks passed, followed by jobs.py run
+  --roots 0 --recheck and catalogue.py replay --roots 0. This rebuilt and
+  checked all 81 leaves of root 0, recovering its three complete settings.
+  The full 6,120-leaf result above was obtained in the distributed run.

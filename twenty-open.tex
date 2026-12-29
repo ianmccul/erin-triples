@@ -1,0 +1,330 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{array,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. The twenty passages}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The twenty passages}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\chosen}{twelve}
+\newcommand{\subsets}{125,970}
+\newcommand{\representatives}{6,356}
+\markpage{THE PENTAGON}{1}
+\heading{The twenty passages}
+
+{\large There are \key{97,374,548 known ways} of ringing every
+row of Erin Triples once, counting rounds as the first row and
+stopping after 5,039 changes. All have the same twenty passages up to renaming.
+In just over half the callings, the join splits one of them.\par}
+
+\sub{Two sets of ten}
+From a six start, ring \rung{3.1.3.1.3} before each letter below
+and once more after the last letter. P makes sevenths and B
+makes fifths. Call this passage $T$.
+\begin{center}
+\texttt{\large\bfseries PBBBBPBPBPBBBBP}\hspace{1.8em}
+\total{15 calls \enspace/\enspace 95 changes \enspace/\enspace 96 rows}
+\end{center}
+In two round 5,002s with 393 and 462 bobs, Wren noticed that the
+twenty starts of $T$ have the symmetries of a pentagon. Put the
+bells round it as shown. Write $abcde$ for a reading from any corner
+in either direction. Each reading gives two starts.
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=.98]
+\foreach \i/\b in {0/1,1/2,2/6,3/3,4/4}{
+  \coordinate (p\i) at ({90-72*\i}:2.35);
+}
+\draw[line width=1.5pt,color=accent!80] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[thin,quiet!35] (p0)--(p2)--(p4)--(p1)--(p3)--cycle;
+\foreach \i/\b in {0/1,1/2,2/6,3/3,4/4}{
+\node[circle,fill=accent,text=white,minimum size=8.5mm,font=\sffamily\large\bfseries] at (p\i) {\b};
+}
+\node[circle,fill=white,text=ink,minimum size=18mm,align=center,font=\sffamily\small] at (0,0){5 and 7\\stay fixed};
+\draw[-{Stealth[length=2.6mm]},copper,very thick] (77:2.77) arc(77:30:2.77);
+\draw[-{Stealth[length=2.6mm]},copper,very thick] (103:2.77) arc(103:150:2.77);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}\centering
+\begin{tabular}{@{}>{\ttfamily}c>{\ttfamily}c>{\ttfamily}c@{}}
+\toprule
+\textcolor{quiet}{abcde}&\textcolor{accent}{abdc5e7}&\textcolor{copper}{adceb57}\\
+\midrule
+12634 & 1236547 & 1364257\\
+26341 & 2643517 & 2431657\\
+63412 & 6314527 & 6142357\\
+34126 & 3421567 & 3216457\\
+41263 & 4162537 & 4623157\\
+\addlinespace[4pt]
+43621 & 4326517 & 4261357\\
+36214 & 3612547 & 3124657\\
+62143 & 6241537 & 6413257\\
+21436 & 2134567 & 2346157\\
+14362 & 1463527 & 1632457\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+The ten turns and reflections preserve each column. Only those ten
+renamings preserve the set of twenty. From \rung{abcdefg}, $T$
+and a plain give \rung{cdabefg}. This pairs the rows within each column.
+
+\sub{Where they occur in 2005}
+In \pub{44142}{Philip A B Saddleton's 10,080}, rename
+\rung{1234567} to \rung{1642357}. Count from the start of each X
+and Y in the published calling $(XY)^5(YX)^5$.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcll@{}}
+\toprule
+\lab{Unit}&\lab{After these changes}&\lab{First two examples}&\lab{Which set}\\
+\midrule
+X\quad 348 changes &151 and 247&\rung{3421567\enspace 2134567}&5 in fifths\\
+Y\quad 660 changes &199 and 451&\rung{2346157\enspace 4261357}&5 in sixths\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each passage occurs twice. With these names, 5,000 of the moves of
+\pub{124721}{Richard Weeks's 5,002} occur in the 10,080 with the
+same rows on either side. His plain at \rung{2351746} and bob at
+\rung{1734652} skip stretches of 12 and 26 rows and cross the ends.
+All twenty passages survive.
+
+\newpage
+\markpage{THE CALLING}{2}
+\heading{A 5,039 with 394 bobs}
+
+{\large This example has \key{all twenty intact}. Ring it from rounds,
+or from \rung{6314527} to reproduce the twenty starts on page 1.
+In those names the first $T$ ends at \rung{4136257}. A plain gives
+\rung{1463527} for the next. There are ten such pairs.\par}
+
+\sub{The full calling}
+For every P ring \rung{3.1.3.1.3.7}, for B ring \rung{3.1.3.1.3.5}.
+For the dash ring just \rung{3.1.3.1.3}. The right-hand column gives
+the end row of each line when you start at rounds.
+\begin{center}
+\begingroup\fontsize{10.8}{14.7}\selectfont\ttfamily
+\setlength\tabcolsep{3pt}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+\lab{Six}&\lab{Calls in groups of ten}&\lab{End row}\\
+\midrule
+1& PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPBPBPP BPBPBBBBPB PBPBBBBPPP &3251764\\
+61& BBBBPBPBPB BBBPBPBPBB PPPPBPPBPB PBPPPBPPBP PPPBBPPPPP BPPBPBPBPB &2631457\\
+121& PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPPBPBP BPPPBPPBPP PPBBPPPBPB &7456213\\
+181& PPBPPPPBBP PPPPBPPBPB PBPBPBBBBP BPBPBBBBPP PBBBBPBPBP BBBBPBPBPP &4175326\\
+241& BPBPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP BPPBPBPBPP PBPPBPPPPB &5614723\\
+301& BPPPPPBPPB PBPBPBPBBB BPBPBPBBBB PPPBBBBPBP BPBBBBPBPB PPBPBPBPPP &2371564\\
+361& BPPBPPPPBB PPPBPBPPBP PPPBBPPPPP BPPBPBPBPB PBBBBPBPBP BBBBPPPBBB &1743625\\
+421& BPBPBPBBBB PBPBPPBPBP BPPPBPPBPP PPBBPPPBPB BBBPPPPBPB BPPBPPPPPB &5137624\\
+481& BPPPPBPPBP BPPPBBPPPP BPPBPPPBPB PBPPBPBPBB BBPBPBPBBB BPPPBBBBPB &5634271\\
+541& PBPBBBBPBP BPBPBPPBPP PPPBBPPPPB PPBPPPBPBP BPPBPPPPPB BPPPPBPPBP &1267453\\
+601& BPPPBBPPPP BPPBPPPBPB PBPPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP &4126537\\
+661& BPBBPPBPBP PBPPPPBBPP PBPBBBBPPP PBPBBPPBPP PPPBBPPPPB PPBPBPPPBB &1524736\\
+721& PPPPBPPBPP PBPBPBPPBP BPBBBBPBPB PBBBBPPPBB BBPBPBPBBB BPBPBPBPBP &4257631\\
+781& PBPPPPPBBP PPPBPPBPPP BPBPBPPBPP PPPBBPPPPB PPBPBPPPBB PPPPBPPBP- &2143765\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\notice{The first line begins with $T$, a plain and $T$ again. Number the rows from 0.}
+
+\sub{How to find a split passage}
+In the original 424-bob calling the join splits one $T$. Ring from
+rounds. A bob after the last row would give \rung{1234756}, which
+has already come up at change 2,520. Follow on from there to find
+the rest of the passage.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[accent!11,rounded corners=2pt] (0,0) rectangle (6.3,1.05);
+\fill[copper!10,rounded corners=2pt] (8.2,0) rectangle (13.1,1.05);
+\node at (3.15,.68) {\textbf{4,986 to 5,039}};
+\node at (3.15,.28) {\lab{54 rows}};
+\node at (10.65,.68) {\textbf{2,520 to 2,561}};
+\node at (10.65,.28) {\lab{42 rows}};
+\draw[-{Stealth[length=2.7mm]},very thick,ink] (6.38,.38) -- (8.12,.38);
+\node[above] at (7.25,.43) {\given{Bob}};
+\end{tikzpicture}
+\end{center}
+Rename \rung{1234567} to \rung{1325476} throughout. This is precisely
+the passage from \rung{4162537} on page 1. In the 391-bob calling
+the two pieces are rows 150 to 191 and 0 to 53. A bob again joins
+the two pieces.
+
+\sub{Three more bobs recover the whole passage}
+Take the 391 and read rows 150--191, 0--149, 4,722--5,039 and
+192--4,721, in that order. Make a bob at each join. Renaming the
+first row \rung{4527136} to rounds gives the 394 above. The 391 and
+394 are different ways of joining the same 192 and 4,848.
+
+\newpage
+\begingroup
+\setlength\parskip{3.8pt}
+\markpage{THE FINISH AND THE COUNT}{3}
+\heading{Why the finish is always the same}
+
+Start at rounds at a six boundary and ring 5,039 changes with all
+5,040 rows distinct. Add a trial plain at the end. With either call a
+six from \rung{abcdefg} gives a row beginning \rung{caeb}. Give
+the seven places weights
+\[
+                     3\quad 2\quad 4\quad 1\quad 0\quad 0\quad 0.
+\]
+Each of $a,b,c,d$ loses one point and $e$ gains four. Among the
+2,520 even rows each bell occupies each place 360 times. The three
+even rows of a six agree in places 4 to 7. So at the 840 starts
+each bell occurs 120 times in each of those places and 480 times
+in the front four.
+
+The net gain for each bell is $4\times120-480=0$. The four distinct
+non-zero weights put \rung{1234} back in place. Every change is
+odd, so the trial row is even. Undo the trial plain.
+\begin{center}
+\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+\lab{After trial plain}&\lab{After 5,039}&\lab{To come round}\\
+\midrule
+\rung{1234567}&\rung{2143657}&Plain\\
+\rung{1234675}&\key{\rung{2143765}}&\key{Neither}\\
+\rung{1234756}&\rung{2143576}&Bob\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\key{Every failed finish is the same, whatever the design.}
+Finding either of the other two finishes would solve the 5,040 problem.
+
+\sub{A check on the number of bobs}
+Complete the last link on paper, calling the third possibility F.
+At a six from \rung{abcdefg} follow the cyclic order $[dfg]$.
+The next row after the six ends in \rung{gdf}, \rung{dfg} or
+\rung{fgd} for P, B or F. From $d$ to the first bell of this triple
+the step is $-1,0$ or $+1$ modulo three.
+
+Each six uses all three even rows with its back four. Thus each
+back four occurs once at a start. In each cyclic triple every bell
+occurs four times as $d$ and four as the resulting bell. The steps
+sum to zero modulo three. So P, F and hence B have equal remainders
+since the total is twelve. With one F the 839 calls have
+\key{one more bob than a multiple of three}.
+
+\sub{How often is a passage split?}
+Tally the first four bells, in order, at the 840 six starts.
+\href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt}{Claude's sixty kinds}
+give 34 tables, allowing for renaming and reversal. Only kind 6 gives
+a 5,039 on those tables. Its callings come from two round blocks.
+At a joint visited by both blocks exchange two destinations.
+Change one call and omit the other. A joint groups calls with the same front four afterwards.
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\lab{Result of joining the two blocks}&\lab{Callings from rounds}\\
+\midrule
+All twenty passages intact&48,549,436\\
+Split at call 3 or 13 of $T$&7,987,028\\
+Split at call 4 or 12&14,227,104\\
+Split at call 7 or 9&26,610,980\\
+\midrule
+\key{Total, counting reversal separately}&\key{97,374,548}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All 1,520 callings with 391 bobs split a passage. Within this count the
+least with all twenty intact is 394 bobs, with 1,000 choices.
+\key{The unrestricted total is open.}
+
+\newpage
+\endgroup
+\markpage{A CONVERSE}{4}
+\heading{How much forces the design?}
+
+{\large Take any \key{\chosen{} of the twenty} passages on page 1.
+Keep just the sixteen six starts in each, after one consistent change
+of names. Leave the calls and order free. Every possible 5,039
+meeting that test is among the 97,374,548 already counted.\par}
+
+\sub{Why they all contain the twenty}
+In kind 6 there are ten independent exchanges, each altering four
+starts. Among the $2^{10}$ choices, 800 starts are always present
+and 880 are ever available. Try $T$ from each of the 880. Even using
+all of them at once, only the twenty starts on page 1 work. All
+320 sixes involved are fixed. The 300 calls inside the twenty
+passages are forced in every choice of the starts.
+
+These calls meet at 260 joints. The forty joints used twice occur
+at calls 1 and 6 or calls 10 and 15 of the \emph{same} passage.
+Those two calls lie on the same block. A join changes two links at
+one joint, one from each block. Hence it can split at most one $T$.
+
+\sub{Turning the argument round}
+Use even starts. Each ordered back four allows three starts, cyclic
+rotations of the front three. They cover the same six rows. We need
+one of each three. At a joint the selected sets of sources and
+destinations have equal size. There are
+$1+9+9+1=20$ pairs of such subsets.
+
+Seventeen admit an ordinary matching. The remaining three have
+just one source and one destination and require the missing link.
+Allow at most one such joint. These rules still allow many separate
+blocks. No catalogue assumption enters the test.
+
+The \subsets{} ways of keeping \chosen{} groups reduce to
+\representatives{} cases by renaming and reversal. Keep lists of
+allowed choices at the joints and back fours. Whenever all remaining
+choices agree on a start, impose that decision everywhere. Where
+decisions remain open, try both ways. The search rules out every
+table apart from two.
+
+\sub{The two tables}
+\key{Kind 4.} From each of the twenty starts, the following 27
+calls are forced. Ring all 27, including the closing bob.
+\begin{center}
+\texttt{\key{PBBBBPBPBPBBBBP}BPBPBBBBPBPB}
+\end{center}
+That gives twenty separate 162s. A single join cannot connect them.
+
+\key{Kind 6.} The ten exchanges above and twenty independent
+Q-sets give all the ordinary choices. Checking the circuits and
+their possible joins gives the count on page 3. In both tables the programs also rule out a joint with just one
+arrival and one departure that cannot be linked legally.
+\end{document}

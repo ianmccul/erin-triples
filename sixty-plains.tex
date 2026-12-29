@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Sixty plains and the twenty passages}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Sixty plains and the twenty passages}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\highlight}[1]{{\color{accent}\bfseries\texttt{#1}}}
+\newcommand{\wrd}[1]{{\large\ttfamily\bfseries #1}}
+\newcommand{\before}{\rung{PPBBBBPPPBBBBPP}}
+\newcommand{\after}{\rung{BPBPBBBBPBPBPBBBBPBPB}}
+\markpage{THE SUBSTITUTION}{1}
+\heading{Sixty plains and the twenty passages}
+\medskip
+{\large Take four round blocks covering 4,320 rows. Lengthen
+twenty passages by six sixes each. \key{The same four lines now
+give all 5,040 rows once.}\par}
+
+Begin each line at its own first row. Ring \rung{3.1.3.1.3.7} for P
+and \rung{3.1.3.1.3.5} for B. R reads J backwards.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cl@{}}
+\code{H} & \cf{PBPBPP}\\
+\code{J} & \cf{PBBPPBPBBBBPPPPBPBBPP}\\
+\code{R} & \cf{PPBBPBPPPPBBBBPBPPBBP}\\
+\code{K} & \cf{PBBPPBPBPPBPPPPBBPPPBPBBBBPPPPBPBBPP}\\
+\end{tabular}
+\end{center}
+
+\sub{What to ring at every star}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Short & \given{\cf{P}} & \cf{PBBBBP} & \given{\cf{P}} & \cf{PBBBBP} & \given{\cf{P}}\\
+Long & \cf{BPB} & \highlight{PBBBBP} & \highlight{BPB} & \highlight{PBBBBP} & \cf{BPB}\\
+\bottomrule
+\end{tabular}
+\end{center}
+From rounds either word reaches \cf{2417356}. The short one
+takes 90 changes and the long one 126. The fifteen letters
+in green are the passage discussed by Wren.
+
+\sub{The four lines}
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+First row & Ring & Stars & Short & Long\\
+\midrule
+\cf{4123657} & \rung{(*H*J)} twice & 4 & 684 & 828\\
+\cf{3426751} & \rung{(*R)} five times & 5 & 1,080 & 1,260\\
+\cf{1427653} & \rung{(*R)} five times & 5 & 1,080 & 1,260\\
+\cf{4167253} & \rung{(*J*J*K)} twice & 6 & 1,476 & 1,692\\
+\midrule
+ & Total & \key{20} & 4,320 & \key{5,040}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With the short word, mark every plain whose six begins with
+\key{bell 5 in sixths}. There are sixty. They are exactly
+letters 1, 8 and 15 of the twenty stars. Change each marked P
+to BPB to get the long version.
+
+\sub{How to use the result}
+The short lines leave out twenty-four separate blocks of five
+bobs each. The long lines absorb all of them. Page 2 gives a
+5,039 from the long lines. Pages 3 and 4 explain the construction.
+\newpage
+\markpage{THE JOIN}{2}
+\heading{A 5,039 with 469 bobs}
+\medskip
+Take the four long lines on page 1. They have 80, 120, 120
+and 154 bobs respectively. Change the three bobs that bring
+\rung{1326} to the front into plains.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Six starts at & Old bob leads to & New plain leads to\\
+\midrule
+\rung{3614275} & \rung{1326475} & \highlight{1326547}\\
+\rung{3615247} & \rung{1326547} & \highlight{1326754}\\
+\rung{3617254} & \rung{1326754} & \highlight{1326475}\\
+\bottomrule
+\end{tabular}
+\end{center}
+That joins three of the blocks. We now have a 1,260 with 120 bobs
+and a 3,780 with 351 bobs. Start at \cf{1234756}.
+
+At the six starting \rung{2417356} make a plain instead of a bob.
+That sends us into the other block at \rung{1234675}. At the six
+starting \rung{2416375} ring just \rung{3.1.3.1.3} and stop.
+Rename \rung{1234756} to rounds throughout.
+
+\sub{The complete calling from rounds}
+The joining plain is number 210. The dash at the end represents
+only the last five internal changes. Count initial rounds as the
+first of the 5,040 distinct rows.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\fontsize{10.1}{11.35}\selectfont
+\setlength\tabcolsep{5pt}
+\begin{tabular}{@{}rll@{}}
+\toprule
+First six & Letters in tens & End row\\
+\midrule
+1 & \rung{PBPBBBBPBP BPBBBBPBPB PPBBPBPPPP BBBBPBPPBB PBPBPBBBBP BPBPBBBBPB} & \rung{1275463}\\
+61 & \rung{PBPPBBPBPP PPBBBBPBPP BBPBPBPBBB BPBPBPBBBB PBPBPPBBPB PPPPBBBBPB} & \rung{7351642}\\
+121 & \rung{PPBBPBPBPB BBBPBPBPBB BBPBPBPPBB PBPPPPBBBB PBPPBBPBPB PBBBBPBPBP} & \rung{7254613}\\
+181 & \rung{BBBBPBPBPP BBPBPPPPBB BBPBPPBBPP PBBBBPBPBP BBPPBPBPPB PPPPBBPPPB} & \rung{5371624}\\
+241 & \rung{PBBBBPPPPB PBBPPBPBPB BBBPBPBPBB BBPBPBPBBP PBPBBBBPPP PBPBBPPBPB} & \rung{2713456}\\
+301 & \rung{PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPBBPPB PBBBBPPPPB PBBPPBPBPB} & \rung{4563721}\\
+361 & \rung{BBBPBPBPBB BBPBPBPBPB PPBPBPBBBB PBPBPBBBBP BPBPBBPPBP BBBBPPPPBP} & \rung{7463152}\\
+421 & \rung{BBPPBPBPBB BBPBPBPBBB BPBPBPBPBP PBPPPPBBPB PBPBBBBPBP BPBBBBPBPB} & \rung{4513276}\\
+481 & \rung{PPBBPBPPPP BBBBPBPPBB PBPBPBBBBP BPBPBBBBPB PBPPBBPBPP PPBBBBPBPP} & \rung{6725413}\\
+541 & \rung{BBPBPBPBBB BPBPBPBBBB PBPBPPBBPB PPPPBBBBPB PPBBPBPBPB BBBPBPBPBB} & \rung{6745231}\\
+601 & \rung{BBPBPBPPBB PBPPPPBBBB PBPPBBPBPB PBBBBPBPBP BBBBPBPBPP BBPBPPPPBB} & \rung{4163752}\\
+661 & \rung{BBPPPBPBBP PBPBBBBPPP PBPBBPPBPB PBBBBPBPBP BBBBPBPBPB BPPBPBPPBP} & \rung{7162345}\\
+721 & \rung{PPPBBPPPBP BBBBPPPPBP BBPPBPBPBB BBPBPBPBBB BPBPBPBBPP BPBBBBPPPP} & \rung{7546312}\\
+781 & \rung{BPBBPPBPBP BBBBPBPBPB BBBPBPBPBB PPBPBBBBPP PPBPBBPPBP BPBBBBPBP-} & \rung{2143765}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Change the joining plain back to a bob and put a bob in the gap.
+The two separate blocks return. The open version has
+$474-3-2=\mathbf{469}$ bobs.
+\newpage
+\markpage{THE ROWS}{3}
+\heading{Why the words fit together}
+\medskip
+{\large With one change of word we keep the end row. To keep
+the ringing true we must make \key{four changes of word together}.\par}
+
+\sub{Find the twenty stars}
+These are their starting rows, grouped in fours. In each star
+count the first row and leave out the far end, which begins the
+next passage.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\cf{1427653}&\cf{4123657}&\cf{4167253}&\cf{1463257}\\
+\rung{2417356}&\rung{4216357}&\rung{4237156}&\rung{2436157}\\
+\rung{3426751}&\rung{4321756}&\rung{4376251}&\rung{3471256}\\
+\rung{4612753}&\rung{6413752}&\rung{6472153}&\rung{4673152}\\
+\rung{4732651}&\rung{7431652}&\rung{7462351}&\rung{4761352}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Try the first four}
+Ring the long word from \cf{1427653}. Compare its 126 rows with
+the four old passages. Six come from the old word at the same start.
+There are 42 each from the second and third. None come from the
+fourth. So the second and third old passages both have to go.
+The same argument from the second requires the fourth.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Rows from each old passage} & \\
+New passage & 1 & 2 & 3 & 4 & Extra rows\\
+\midrule
+1 & 6 & 42 & 42 & 0 & 36\\
+2 & 42 & 6 & 0 & 42 & 36\\
+3 & 42 & 0 & 6 & 42 & 36\\
+4 & 0 & 42 & 42 & 6 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each line of four starts has exactly the same form. Take its
+first row, then take the bells in orders \rung{2137564},
+\rung{2154367} and \rung{1257364}. So the same count applies
+to every line.
+
+\sub{Where do the extra rows come from?}
+The four new passages contain all 360 rows of the old four.
+The other 144 give \key{one six from each of the twenty-four 30s}.
+The five groups of four take different sixes. Each 30 is used up
+completely by the time we have made all twenty substitutions.
+
+\notice{The file \rung{sixty-plains.txt} gives the four lines in full.
+\rung{sixty-sources.txt} includes all the old 30s.}
+\newpage
+\markpage{THE COUNTS}{4}
+\heading{A link between four kinds}
+\medskip
+In \href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt}{Claude's collection},
+keep the original names. Count how often each ordered front four
+occurs at a six start. Write $n_k$ for the table for kind $k$.
+\stand{$n_3+n_6=n_4+n_5$\quad at all 840 entries}
+The short lines on page 1 together with the twenty-four 30s give
+kind 5. The long lines give kind 6 with all twenty Q-sets bobbed.
+Exactly the same operation takes kind 3 to kind 4. Its thirty 60s
+are untouched and the twenty 126s become twenty 162s.
+
+\sub{Why the same operation works twice}
+The sixty marked plains are at the same rows in both cases.
+Find their six starts by taking \rung{1246753} and repeatedly
+taking the bells in orders \rung{4352167} and \rung{4253761} until
+no further rows appear.
+
+For one of these starts $x$, write $xP$ and $xB$ for the next start
+after a plain and a bob. Take the bells of $x$ in order
+\rung{5342761} to get $y$. Then \key{$xBPB=yP$}. This cycles the
+destinations in threes. Here is one of the twenty cycles.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$x$ & Old $xP$ & $xB$ & $xBP$ & New $xBPB$\\
+\midrule
+\rung{1246753} & \rung{4172365} & \rung{4172653} & \rung{7461325} & \highlight{6734125}\\
+\rung{7462351} & \rung{6734125} & \rung{6734251} & \rung{3627145} & \highlight{2316745}\\
+\rung{3624157} & \rung{2316745} & \rung{2316457} & \rung{1243765} & \highlight{4172365}\\
+\bottomrule
+\end{tabular}
+\end{center}
+To find the old starts of the two sixes borrowed from the 30s,
+take $x$ in orders \rung{5312467} and \rung{3451726}. These are
+$xB$ and $xBP$ with the first three bells rotated. They give
+the same two sets of six rows. A bob from either old start gives
+another start of that type, using $x$ in order \rung{4352167}
+or \rung{4253761} respectively.
+
+We have replaced precisely the same starts by the same new ones
+in both examples. This proves the identity. The other settings of
+the exchanges and Q-sets leave the counts unchanged.
+
+\sub{How many joins work?}
+From the long lines, turn just one Q-set and then try each join
+of the form on page 2. Eighteen of the twenty turns give two blocks.
+There are 676 different 5,039s from rounds, 594 with 469 bobs and
+82 with 472. All lie within the known count of 97,374,548.
+
+\notice{All 676 callings are in \rung{sixty-joins.tsv}. The checks
+are in \rung{sixty\_plains.py}.}
+\end{document}

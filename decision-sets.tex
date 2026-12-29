@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. The 391, the 394 and a round 5,002}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The 391, the 394 and a round 5,002}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\newcommand{\strip}[5]{
+  \node[rounded corners=3pt,minimum width=2.43cm,minimum height=0.98cm,
+    text=white,fill=#4,inner sep=0pt] (#1) at (#2,#3)
+    {\sffamily\bfseries\large #5};}
+\definecolor{slate}{HTML}{415E86}
+\definecolor{plum}{HTML}{755172}
+\markpage{FOUR STRIPS}{1}
+\heading{Three plains out, three bobs in}
+The 391-bob and 394-bob callings both give a 5,039 in which every row
+occurs once, counting the initial rounds. We can go from the first to
+the second by cutting at just three plains. \key{All 5,040 rows stay
+inside the same four strips.}
+
+\sub{Cut at decisions 25, 32 and 787}
+Number the letters of the 391 from 1. Ring \head{3.1.3.1.3} before each
+letter and once more at the end. P makes sevenths, B makes fifths.
+Take away those three plains. Each strip now starts and finishes
+with \head{3.1.3.1.3}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=east] at (-1.45,0) {\subtotal{391}};
+  \node[anchor=east] at (-1.45,-2.7) {\subtotal{394}};
+  \strip{x}{0}{0}{ink}{X\ \ \small 150}
+  \strip{y}{3.49}{0}{accent}{Y\ \ \small 42}
+  \strip{z}{6.98}{0}{slate}{Z\ \ \small 4,530}
+  \strip{t}{10.47}{0}{plum}{T\ \ \small 318}
+  \strip{yy}{0}{-2.7}{accent}{Y\ \ \small 42}
+  \strip{xx}{3.49}{-2.7}{ink}{X\ \ \small 150}
+  \strip{tt}{6.98}{-2.7}{plum}{T\ \ \small 318}
+  \strip{zz}{10.47}{-2.7}{slate}{Z\ \ \small 4,530}
+  \foreach \p in {1.745,5.235,8.725} {
+  \node at (\p,0) {\joinP};
+  \node at (\p,-2.7) {\joinB};}
+  \foreach \a/\b/\c in {x/xx/ink,z/zz/slate,y/yy/accent,t/tt/plum}{
+   \draw[draw=\c,line width=1.3pt,-{Latex[length=2.5mm]},
+          preaction={draw=white,line width=4pt}]
+   (\a.south) to[out=-90,in=90,looseness=.68] (\b.north);}
+\end{tikzpicture}
+\par\smallskip
+\notice{The numbers are rows, including both ends. Strip widths are schematic.}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\lab{Strip} & \lab{Letters of the 391} & \lab{First row} & \lab{Last row}&\lab{Rows}\\
+\midrule
+\textcolor{ink}{\bfseries X} & 1--24   & \head{5126374} & \head{3641257} & 150\\
+\textcolor{accent}{\bfseries Y} & 26--31 & \head{6314527} & \head{1562347} & 42\\
+\textcolor{slate}{\bfseries Z} & 33--786 & \head{5126437} & \head{3641725} & 4,530\\
+\textcolor{plum}{\bfseries T} & 788--839 & \head{6314275} & \head{1562473} & 318\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Try the joins by hand}
+Read Y, X, T, Z in that order. From the end of Y at \head{1562347},
+a bob takes us to \head{5126374}, the start of X. A bob from
+\head{3641257} takes us to T. A bob from \head{1562473} takes us
+to Z. Stop at \head{3641725}. Renaming the opening row of either
+calling to rounds makes its last row \head{2143765}.
+
+The strips keep \key{5,036 individual changes} in the same direction.
+That is the most possible, since three extra bobs must be new.
+
+\sub{Three other ways to keep the twenty passages}
+Use the same 391. Cut at 9, 32 and 563 for another Y X T Z.
+Cut at 9, 32 and 533, or at 25, 32 and 757, for T Z Y X.
+Always label the four strips X, Y, Z, T in their original order.
+Each time the three new joins are bobs.
+
+\vfill
+\notice{The letters are in \head{open-5039-391.txt} and \head{open-5039-394.txt}.
+The short check \head{four\_strips.py} needs only the Python standard library.}
+\newpage
+\markpage{THE TWO CIRCUITS}{2}
+\heading{One way to make all 1,520}
+Write $U$ for \head{PBBBBPBPBPBBBBP}. Start with two round blocks,
+a 192 called \head{U P U P} and a 4,848 on the remaining rows.
+They have 20 and 373 bobs respectively.
+
+\sub{Choose one call in each circuit}
+If a plain in place of one bob takes us to the row just after
+the other bob, start just after the first bob. Come round to the
+plain, continue through the second circuit and stop just short of
+its bob. The two bobs have become a plain and a gap. We have
+$393-2=\text{\key{391}}$ bobs in 5,039 changes.
+
+The same idea works when two plains can be replaced by a bob
+and a gap. Now we get $393+1=\text{\key{394}}$ bobs.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\lab{Pairs of circuits} & \lab{391s per pair} & \lab{394s per pair}\\
+\midrule
+230 & 6 & 4\\
+20 & 7 & 4\\
+\midrule
+\key{250 pairs} & \key{1,520 words} & \key{1,000 words}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The 1,520 are \key{all the known 391s}. Each has nine intact
+pairs \head{U P U} and one more intact $U$. The 1,000 are all the
+known 394s with twenty intact passages. Each has ten intact pairs.
+We count reversals separately throughout.
+
+\sub{Why these 250?}
+Take the 840 rows just before decisions in the printed 391, including
+the gap. Match each to its next pre-call row in the two round blocks.
+There are 366 compulsory bobs. At each of twenty Q-sets we can use
+either three plains or three bobs. Each Q-set gives the same three
+rows after the calls in a different order.
+
+With all twenty plain we have
+ten separate 192s as well as other blocks. The two exits from each
+192 use two of the twenty Q-sets, all different.
+
+To have 393 bobs we must turn nine Q-sets. To end up with just two
+circuits we must leave one 192 alone and take one exit from each of
+the other nine. Of the $10\times2^9=5,120$ ways to do this,
+250 leave the rest in one circuit. A change of names pairs them.
+Read one from each pair in both directions to give the table.
+
+\vfill
+\notice{Pair 60 gives page 1. The two circuits start at \head{1463527} and
+\head{1236475}. The joins are \head{S23/10} and \head{S16/765} in
+\head{four-joins.tsv}. The checker \head{four\_joins.py} rebuilds the
+table and verifies the words from rounds.}
+\newpage
+\markpage{COMPARING ROWS}{3}
+\heading{A round 5,002 to go with both}
+Take the 393-bob 5,002 in \head{5002-match-393.txt} from
+\head{3645271}. Begin with the first letter, put \head{3.1.3.1.3} between
+letters and finish with \head{3.1.3}. Use the names on page 1
+for the two open extents.
+
+\sub{Compare the letters at the same row}
+Of the 834 rows where we make decisions, 832 are also decision
+rows in each open extent. The opening row is missing in both,
+and one other row is the gap. Here are \key{all} exceptions
+to agreement among the 834. Positions count letters from 1.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}rrcrr@{}}
+\toprule
+\lab{5,002 position}&\lab{Before}&\lab{393 bobs}&\lab{391 bobs}&\lab{394 bobs}\\
+\midrule
+1&\head{3645271}&\joinP&\total{absent}&\total{absent}\\
+21&\head{4312765}&\joinB&\joinP&\joinP\\
+29&\head{7423165}&\joinB&\joinP&\joinP\\
+105&\head{1243576}&\joinP&\joinB&\joinB\\
+120&\head{3641725}&\joinB&\joinP&\total{gap}\\
+135&\head{1243765}&\joinP&\joinB&\joinB\\
+172&\head{3641572}&\joinB&\joinP&\joinP\\
+179&\head{1562347}&\joinB&\joinP&\joinB\\
+204&\head{3641257}&\joinB&\joinP&\joinB\\
+257&\head{1562473}&\joinB&\total{gap}&\joinB\\
+648&\head{4312576}&\joinB&\joinP&\joinP\\
+664&\head{1243657}&\joinP&\joinB&\joinB\\
+680&\head{4312657}&\joinB&\joinP&\joinP\\
+\midrule
+\multicolumn{3}{l}{\lab{Same row and letter}}&\key{821}&\key{824}\\
+\multicolumn{3}{l}{\lab{Same individual change}}&\key{4,989}&\key{4,992}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{How much stays in order?}
+The 394 starts with \key{2,855 consecutive changes} of the 393,
+changes 1,028--3,882. The table allows a different order. All
+4,168 internal changes of the 393 occur in both open callings.
+Adding them to the matching decisions gives the bottom line.
+
+No round 5,002, in any naming, improves either total for either
+open calling. For the 394 the best choice for matching decisions
+is unique. For the 391 there are two. Both use 393 bobs.
+
+\vfill
+\notice{5,002 generated by Erin5002, after Richard Weeks.
+This is a different 393 from \head{5002-393.txt}. See
+\head{decision-rows.tsv} for the three positions at each row.}
+\newpage
+\markpage{THE BOUNDS}{4}
+\heading{How close can the two lengths get?}
+A decision matches if it is made at the same row with the same
+letter. A change matches if the same row leads to the same next
+row. Allow one renaming throughout and ignore the order.
+
+\sub{Why 833 decisions is the limit}
+If the last decision of the 5,002 matches, the following
+\head{3.1.3} brings us to its opening row four changes after
+that decision. Those three internal changes always follow a
+decision in the 5,039, even at the end.
+
+The first decision cannot match as well. This would put the
+opening row at two points in a true extent, since the decisions
+are six changes apart. Hence \key{at most 833} can match.
+At equality either the first or last is missing. Each match
+fixes the next pre-call row, so all 833 must run consecutively.
+
+\sub{How often is the limit attained?}
+Take the 834 letters $w$ of any of the 2,670,882 round 5,002s
+in the forward Weeks family. Use the 5,039 convention of page 1.
+\stand{\head{BBPB}\quad letters 1 to 833 of $w$\quad\head{BP}}
+Start at \head{7143562} to see the 5,002 in its own names.
+The extra 38 rows fill the omissions. Each construction is
+distinct, since the last letter of $w$ is known to be plain.
+These words start BB and their reverses start PB. Together they
+give all \key{5,341,764} known words attaining the upper bound.
+
+\sub{How far apart can they be?}
+For each of the 97,374,548 known 5,039s take the best round 5,002
+for each question separately. Every one has at least
+\key{818 decisions} in common and at least \key{4,986 changes}
+in common. Exactly 66 attain the lower limit for decisions and
+156 for changes.
+
+To improve either score a 5,002 must have at most sixteen
+ordinary six starts outside the known family. A separate search
+over all 184 possible lists of omissions gives only Weeks's design
+in either direction in this range. An unknown 5,002 cannot improve
+the scores. Other designs for a 5,039 remain possible.
+
+\vfill
+\notice{The accompanying text gives the checks, the distance calculation
+at the twenty Q-sets and the counts by number of bobs. The existence of
+a round 5,040 with plains and bobs alone remains open.}
+\end{document}

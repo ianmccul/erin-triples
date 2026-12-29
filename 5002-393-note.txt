@@ -1,0 +1,5 @@
+After Richard Weeks’s 5,002 of 5 May 2024 (Complib 124721). The same 5,002 rows, with 393 bobs instead of 468. Nine exchanges of four sixes save six bobs apiece. Calling seven complete Q-sets plain saves a further 21. The sixteen alterations can be made one at a time, leaving a true round 5,002 at every step.
+
+Erin5002 found 40 callings with 393 bobs. This is the only one of the 40 needing just 31 different course callings.
+
+The minimum of 393 applies with Weeks’s start, finish and 38 omitted rows, and with each ordered group of four bells occurring in front at the start of a six as often as in his calling. With those counts, 363 bobs suffice in separate blocks, but ten 192s each need a different Q-set bobbed to open them. That costs at least another 30 bobs. The unrestricted minimum is unknown.

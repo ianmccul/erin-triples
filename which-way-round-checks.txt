@@ -1,0 +1,66 @@
+Which way round the six?
+Checks on the extracted distribution, 28 December 2026
+
+5554bc12149b47a77eaa82b37e27afb9b4d15261bb7e1e661acd4876b472953e  which-way-round.zip
+No errors detected in compressed data of which-way-round.zip.
+
+From Erin-exact-parts, sh lean/check.sh
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Rows
+Checking SixTotals
+Checking OddParts
+'Ringing.noFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ringing.noSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PartEnds
+Checking Repeated
+'Ringing.noFiveRepeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ringing.noSevenRepeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pairs
+Checking TwoParts
+'Ringing.noTwoRepeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conclusion
+'Ringing.noFiveOrSevenFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ringing.noErinFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Single
+'Ringing.single_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ringing.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ringing.reinforced' does not depend on any axioms
+replaying Rows
+replaying SixTotals
+replaying OddParts
+replaying PartEnds
+replaying Repeated
+replaying Pairs
+replaying TwoParts
+replaying Conclusion
+replaying Single
+All checks passed.
+
+Separate numerical checks with check_parts.py and singles_check.py
+840 sixes partition 5,040 rows. Checked 10,080 transitions.
+All 105 even involutions, both exchanged pairs. 120 flip pairs each.
+Order 5, 168 orbits. Counts by increment [24, 36, 36, 36, 36].
+Order 7, 120 orbits. Counts by increment [0, 20, 20, 20, 20, 20, 20].
+Order 3. 24 fixed sixes for (123), none for (123)(456).
+The 91-dimensional space of mod-3 counters contains no required shift.
+23770 5040 Erin Triples Op. 13 by Nigel J Newton 5 exact parts of 1008 changes
+  one part {'7': 100, '5': 32, '567': 36} even / odd starts 88 80
+  even entry for each six [24, 36, 36, 36, 36] sum mod 5 = 0
+  actual entries [24, 37, 37, 35, 35] sum mod 5 = 1
+23769 5040 Erin Triples Op. 7 by Nigel J Newton 7 exact parts of 720 changes
+  one part {'5': 33, '7': 69, '567': 18} even / odd starts 41 79
+  even entry for each six [0, 20, 20, 20, 20, 20, 20] sum mod 7 = 0
+  actual entries [0, 26, 26, 13, 27, 14, 14] sum mod 7 = 1
+
+Separate search with round_parts.py and start_symmetry.cpp
+Order 7 start sets 36
+32 start sets, even blocks, 0 forced plain courses
+2 start sets, even blocks, 24 forced plain courses
+2 start sets, odd blocks, 3 forced plain courses
+Order 5 start sets 793
+792 start sets, even blocks, 0 forced plain courses
+1 start sets, even blocks, 60 forced plain courses
+
+Each command exited successfully. The three-part exclusion from Haythorpe
+and Johnson is a separate published calculation. The Lean proofs cover
+the two hand arguments and the example with a single.

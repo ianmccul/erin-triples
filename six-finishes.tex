@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. The six finishes}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The six finishes}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace PLAINS, BOBS AND SINGLES}{#1\enspace /\enspace #2 OF 2}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\markpage{THE LAST ROW}{1}
+\heading{Six ways to finish 5,039 of Erin Triples}
+\medskip
+Start at rounds at a six boundary and ring all 5,040 rows exactly
+once. With plains and bobs only, there is just one possible last row
+that will not come round at the next change. What happens if we allow
+the ordinary single as well?
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Singles already rung & Last row & To come round\\
+\midrule
+Even, including none & \rung{2143657} & Plain\\
+                     & \rung{2143576} & Bob\\
+                     & \cf{2143765} & \key{None of the three}\\
+\midrule
+Odd                  & \rung{2143567} & Single\\
+                     & \cf{2143675} & \key{None of the three}\\
+                     & \cf{2143756} & \key{None of the three}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent All six are attainable. The two new non-closing finishes
+need only one single each. The examples that close with a plain or
+a bob each have two singles. To do either with no singles would
+solve the open problem of a bobs-only 5,040.
+
+\sub{Why the front four are still forced}
+Add a trial plain. Split the original rows into 840 groups of six.
+Count the six start and the five rows produced by \rung{3.1.3.1.3},
+before making the decision. Throughout each group the same three bells
+occupy the first three places and the same two occupy fourths and fifths.
+
+Each bell occurs 720 times in each place in the whole extent.
+Consequently at the 840 starts it occurs $3\times720/6=360$ times in
+the front three and $2\times720/6=240$ times in fourths or fifths.
+
+Write $D,E$ for its counts in fourths and fifths separately. With
+\key{any of the three decisions}, a six starting \rung{abcdefg} gives
+a row beginning \rung{caeb}. The front four lose $d$ and gain $e$.
+So $E-D$ gives the change in membership of the front four from rounds
+to the trial row. It is at most one in absolute value and even, as
+$D+E=240$. Hence $D=E=120$.
+
+Give the places weights $3,2,4,1,0,0,0$. From fifths the bell gains four.
+From the front four it loses one. Its net gain is
+$4\times120-(360+120)=0$. Each bell has its initial weight again, so
+the trial row starts \rung{1234}. Undo the trial plain. The last row
+must start \rung{2143}. Every change except the single is odd, giving
+two groups of three possibilities. With an even number of singles
+the last row is odd. With an odd number it is even.
+
+\sub{How to use the table}
+For example, to get rounds by a single, undo \rung{567} on rounds.
+This swaps the bells in firsts and seconds and the bells in thirds
+and fourths. That gives \rung{2143567}. Undoing \rung{7} and
+\rung{5} on rounds gives the other two closing rows. The remaining
+three endings admit no such return.
+
+\newpage
+\setlength\parskip{4pt}
+\markpage{THE CALLINGS}{2}
+\heading{Make all six from the same 394}
+\medskip
+Start at rounds. Before each letter ring \rung{3.1.3.1.3}. Ring
+\rung{7} for P, \rung{5} for B, \rung{567} for S. The dash is the
+final \rung{3.1.3.1.3} alone. Number the letters from 1 to 839.
+
+\newcommand{\nword}[2]{\lab{#1}&\texttt{#2}\\}
+\begin{center}
+\fontsize{12.6}{14.5}\selectfont
+\begin{tabular}{@{}r@{\hspace{4mm}}l@{}}
+\nword{1}{PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPBPBPP BPBPBBBBPB PBPBBBBPPP}
+\nword{61}{BBBBPBPBPB BBBPBPBPBB PPPPBPPBPB PBPPPBPPBP PPPBBPPPPP BPPBPBPBPB}
+\nword{121}{PBBBBPBPBP BBBBPPPBBB BPBPBPBBBB PBPBPPBPBP BPPPBPPBPP PPBBPPPBPB}
+\nword{181}{PPBPPPPBBP PPPPBPPBPB PBPBPBBBBP BPBPBBBBPP PBBBBPBPBP BBBBPBPBPP}
+\nword{241}{BPBPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP BPPBPBPBPP PBPPBPPPPB}
+\nword{301}{BPPPPPBPPB PBPBPBPBBB BPBPBPBBBB PPPBBBBPBP BPBBBBPBPB PPBPBPBPPP}
+\nword{361}{BPPBPPPPBB PPPBPBPPBP PPPBBPPPPP BPPBPBPBPB PBBBBPBPBP BBBBPPPBBB}
+\nword{421}{BPBPBPBBBB PBPBPPBPBP BPPPBPPBPP PPBBPPPBPB BBBPPPPBPB BPPBPPPPPB}
+\nword{481}{BPPPPBPPBP BPPPBBPPPP BPPBPPPBPB PBPPBPBPBB BBPBPBPBBB BPPPBBBBPB}
+\nword{541}{PBPBBBBPBP BPBPBPPBPP PPPBBPPPPB PPBPPPBPBP BPPBPPPPPB BPPPPBPPBP}
+\nword{601}{BPPPBBPPPP BPPBPPPBPB PBPPBPBPBB BBPBPBPBBB BPPPBBBBPB PBPBBBBPBP}
+\nword{661}{BPBBPPBPBP PBPPPPBBPP PBPBBBBPPP PBPBBPPBPP PPPBBPPPPB PPBPBPPPBB}
+\nword{721}{PPPPBPPBPP PBPBPBPPBP BPBBBBPBPB PBBBBPPPBB BBPBPBPBBB BPBPBPBPBP}
+\nword{781}{PBPPPPPBBP PPPBPPBPPP BPBPBPPBPP PPPBBPPPPB PPBPBPPPBB PPPPBPPBP-}
+\end{tabular}
+\end{center}
+
+\sub{The three that do not close}
+Ring the letters as printed for \cf{2143765}. For \cf{2143675} ring
+\begin{center}
+\key{1 to 531}\qquad \cf{S}\qquad \key{839 down to 533}\qquad \cf{-}
+\end{center}
+After 3,191 changes the row is \rung{1234765}. The original plain
+at 532 took us to \rung{2143675}. A single takes us to the old last
+row \rung{2143765} instead. Ring the rest backwards. We have kept
+every row, just reading the last 1,848 in reverse order.
+
+Now reverse the whole new string of 839 letters, still starting at
+rounds and adding the dash at the end. This gives \cf{2143756}.
+The five changes between decisions read the same either way.
+
+\sub{The other three}
+First make a true 5,040 with 393 bobs and two singles. All the
+ranges below refer to the printed 394. Read each range inclusively.
+\begin{center}
+\key{1--9}\quad \cf{S}\quad \key{475 down to 33}\quad \cf{P}\quad
+\key{839 down to 477}\quad \cf{S}\quad \key{11--31}\quad \cf{P}
+\end{center}
+There are 840 letters here. Omit the dash. To see the construction,
+put plains at 32 and 840 to make separate blocks of 192 and 4,848.
+Cut them at the plains at 10 and 476. Ring the longer block backwards,
+linking the two rows before the cuts and the two after them by singles.
+
+For a 5,039, cut the new 840 letters at any P, B or S. Start at
+rounds with the next letter, read round to just before the cut and
+add the dash. The three cuts give \cf{2143657}, \cf{2143576} and
+\cf{2143567} respectively.
+\end{document}

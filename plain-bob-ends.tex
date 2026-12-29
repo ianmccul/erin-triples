@@ -1,0 +1,231 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Plain Bob Triples. Finishing a 5,039}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Plain Bob Triples\enspace /\enspace Finishing a 5,039}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{PLAIN BOB TRIPLES\enspace /\enspace 5,039}{#1\enspace /\enspace #2 OF 3}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+
+\markpage{THE LAST ROW}{1}
+\heading{How much choice is there at the end?}
+\medskip
+Start at rounds and ring 5,039 changes, getting all 5,040 rows once.
+If the last row will not come round in one more change, could it be
+almost anything?
+
+\sub{Keep the method and change the calls}
+Take Plain Bob Triples from a lead head. Stop just before the last
+lead end. Count a finish as non-closing if none of the choices in
+that row of the table will bring up rounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Allowed lead ends & Last rows & Close & Non-closing\\
+\midrule
+Plain and bob & 3 & 2 & \key{1}\\
+Plain, bob and single & 6 & 3 & \key{3}\\
+Plain, bob and C & 359 & 3 & \key{356}\\
+Plain, bob, single and C & 718 & 4 & \key{714}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use \head{127} for a plain, \head{147} for a bob and \head{12347}
+for a single. For comparison allow a further call C, place notation
+\head{123}. It makes places in firsts, seconds and thirds and exchanges
+4--5 and 6--7. The middle two lines both give a choice of three at
+each lead.
+
+\sub{Why is there only one with plain and bob?}
+Take the 720 rows with the treble leading. Pair each lead end with
+the next lead head. That makes 359 pairs. Only rounds and the last
+row have no partners. Now pair the same 720 rows in a second way,
+by applying a plain to each. This pairs them all.
+
+Start at rounds and follow the two sorts of pairs alternately.
+Each can be followed either way. The only other loose end is the
+last row of the 5,039. We reach it by a plain, then some number of
+pairs of changes, each a decision followed by a plain.
+
+Two plains do nothing. A bob followed by a plain rotates the bells
+in places 2, 3 and 4. Here are the only possible ends.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\l in {0/1243657/Plain home,5.0/1432657/Neither,10/1324657/Bob home}
+{
+\node[font=\ttfamily\large\bfseries] at (\x,0) {\t};
+\node[font=\sffamily\small,text=quiet] at (\x,-.55) {\l};
+}
+\foreach \x in {0,5}{
+\draw[-{Stealth[length=2.1mm]},color=accent,thick] (\x+1.12,0) -- node[above,font=\sffamily\scriptsize]{bob, plain} (\x+3.88,0);}
+\end{tikzpicture}
+\end{center}
+
+Another bob and plain takes us back to \head{1243657}. All three
+ends can actually be rung. The middle one is the only one that fails.
+
+For any two choices leaving the treble leading, the product permutes
+six bells. Its order is at most six. Thus there are at most six possible
+ends, two of which would come round. The bound of four non-closing
+ends is attained with \head{127} and \head{12345}.
+
+\newpage
+\markpage{WHAT MAKES THE DIFFERENCE}{2}
+\heading{One extra kind of call}
+\medskip
+
+A plain or bob leaves the bell in sevenths there, exchanges the bells
+in fifths and sixths, and rearranges the bells in the three places
+between the treble and fifths. A single leaves the same division of the bells intact. It adds
+three possible ends, \head{1234657}, \head{1342657} and \head{1423657}.
+Only the first closes by a single.
+
+The extra call C breaks that division. It moves the bell in sevenths
+and exchanges the bells in fourths and fifths. Just \key{one occurrence}
+of C, with no singles, gives nine further endings. Six occurrences
+suffice to reach every possible even finish.
+
+\sub{Counting the possibilities}
+
+The 720 rows with the treble leading include two which have already
+occurred, rounds and \head{1325476}, the end of the first lead.
+That leaves 718. The 360 groups of thirteen changes contribute an
+even number of odd permutations in all. P, B and C each swap two
+pairs. Without a single the finish must be even, so just 359 of the
+718 can occur. A single allows the other 359.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Fewest Cs needed & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Even finishes & 3 & 9 & 27 & 81 & 108 & 99 & 32\\
+Odd finishes & 3 & 9 & 27 & 80 & 108 & 99 & 33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a lower bound follow the pairs from page 1. From \head{1243657}
+try all steps consisting of one decision followed by a plain. Count
+one for a C, zero otherwise. Keep the smallest total to each row.
+Every actual decision on the path between the loose ends occurs
+only once on that path. So the calling must have at least that many Cs.
+
+The accompanying list gives a true calling attaining the bound for
+each of the 718 rows. Each odd finish uses one single, each even
+finish none. The checker rings every example.
+
+\sub{What this says about Erin}
+
+The pairing argument works whenever the treble leads only at the two
+ends of a lead and both choices leave it leading. If a bob and a plain
+together have order three, there are at most three ends.
+
+Erin has no fixed hunt bell to mark the ends of the sixes. It is
+interesting that a different argument gives the same tight restriction.
+Each bell appears 120 times in fifths at the six starts and 480 times
+in the front four. Each visit to fifths supplies four appearances at
+the front, in places 3, 1, 2 and 4 in that order. After a trial plain,
+the balance still due to each bell is exactly what it was at rounds.
+That puts the first four bells back in place. Parity leaves only three
+orders of the back three. Undo the trial plain and two of the three rows
+would come round by a plain or a bob.
+
+In particular, seeing \head{2143765} in two open extents tells us nothing
+about whether they share a design.
+
+\newpage
+\markpage{RING THEM}{3}
+\heading{Three open extents of Plain Bob Triples}
+\medskip
+Start at rounds. Before each letter ring \head{7.1.7.1.7.1.7.1.7.1.7.1.7}.
+For the letter ring \head{127} at P, \head{147} at B, \head{12347} at S,
+or \head{123} at C. After all 359 letters ring the thirteen changes once
+more. The first column numbers the letters.
+
+\newcommand{\pbline}[2]{\lab{#1}&\texttt{#2}\\}
+\sub{Plains and bobs\hfill\head{1432657}}
+\noo{184 bobs}\par\smallskip
+{\fontsize{13}{18}\selectfont
+\begin{tabular*}{\linewidth}{@{}r@{\hspace{4mm}}l@{}}
+\pbline{1}{PPBPBBBPBP PBPPBBBPPB BBPBPPPBBP BPBBPPBPPB BBPPBBBPPP BBBPBPBBBP}
+\pbline{61}{BBBPBPBBPB BBPBPPPBBB PPBBBPBPPP BPBPPPBBBP PPPBPBPPPB PPPPBBBPBB}
+\pbline{121}{BPBPBBPBPB BBPPBPPPPP BPPBBBPPBP BPPBPBPPBP BBPBBBPBPB BBPBBPPPBB}
+\pbline{181}{BPPPBBBPPB PPBPPBBBPB PBBBPPBPBB BPBPBPBBBP PPBBBPPPBB BPPBPBPPPP}
+\pbline{241}{BBBPPBBPBB PPBBBPPPBP BBBPBPBPBB BPBPBPPPPB BBPBBBPPBB PBBPPPBPPB}
+\pbline{301}{BBPPPPPBPP BBPBBBPBPB BPPBBBPPPP PBBPBBPBPP PBBBPPPBBP PPPPBBBPB}
+\end{tabular*}}\par
+\sub{One C at lead 14\hfill\head{1362745}}
+\noo{170 bobs, one C}\par\smallskip
+{\fontsize{13}{18}\selectfont
+\begin{tabular*}{\linewidth}{@{}r@{\hspace{4mm}}l@{}}
+\pbline{1}{BPBPBBPBPP BPB\given{C}PBBBPP BPPBPPPPPB PPPPPBBPBB PPBPBBBPPB PBPPPBBPBB}
+\pbline{61}{PPPBPBPBBP PBBBPPBBBP BBPBPPBBBP BPBBBPPBBP BPPPBPBPPP BPPPPBPPPP}
+\pbline{121}{BBBPPPPBBB PBBPPBPBBB PBPPBBPPPB PPPBPPPBPB PBBPPPBPPB BPBPPBBBPP}
+\pbline{181}{BBBPBPBPBB PPPBBPPPPP BPPPBBBPBP BPBBBPBPPB PBPPPPPBPP PPBBBPBBBP}
+\pbline{241}{PBPPBBBPPP BPPPBPPPBP PBBBPBBBPB BPBBBPPBPP PPPBPPPBBB PBBPBPPBBP}
+\pbline{301}{BBPBBPPBBB PBBBPBBPBB PPBPPBBPBP BPPBPBBBPB PBPBBBPPBP PPPBBPBPP}
+\end{tabular*}}\par
+\sub{Three Cs and a single\hfill\head{1765432}}
+\noo{174 bobs, one single, three Cs}\par\smallskip
+{\fontsize{13}{18}\selectfont
+\begin{tabular*}{\linewidth}{@{}r@{\hspace{4mm}}l@{}}
+\pbline{1}{BPPBPPPBBP PPBBPPPBPB BPBBBPBBPP BPPBB\key{S}BPPB PBBBPPPPPB B\given{C}BPBPBBBP}
+\pbline{61}{BPBPPPPBBB PPPBBBPBPB PBBBPPPPBB PBPBBPBPBP BBB\given{C}PBPPPB PPBPBBBPPB}
+\pbline{121}{BBPBPPBBPB PPPBBBPBPB PPPBPPBPPP PPBPBBBPPP BPBBBPBPBP BBPBBBPBPB}
+\pbline{181}{BBPBBPBBBP PBBPBPPBPB BBPBPBPPPB BPBBPPBBBP BPBBPBPPBP PBPPBPPPBP}
+\pbline{241}{PPBBPPBPPB BBPPPPPBPB BBPPBBPBPP PBPPBPPPBB PPBPBPBPPB BBPPPBBPBB}
+\pbline{301}{BPPBPPBPPP PBBBPBBPPB B\given{C}BBBPPBBB PPBPPPBBBP PBPPBPBBBP PPPPBPPBP}
+\end{tabular*}}\par
+
+\vfill
+\ruleline
+\notice{The ordinary lead and calls follow
+\href{https://www.pchurch.org.uk/ringing/03_methods/12399_plain_bob_triples.html}{the Plain Bob Triples method notes}.
+C is introduced here for the comparison. To check the callings from the
+two tables use \head{python3 plain\_bob\_ends.py}.}
+\end{document}

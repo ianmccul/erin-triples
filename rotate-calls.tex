@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples, Can we cut the calling elsewhere?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with bobs only}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{5,002 CHANGES}
+\heading{Can we cut the calling elsewhere?}
+
+\large
+Take the last five letters of
+\href{https://complib.org/composition/124721}{Richard Weeks's 5,002},
+\texttt{PBBBP}, and put them at the front. It still comes round.
+It is false by \key{18 rows}. This is the closest any such cut gets
+in the 2,670,882 callings at Weeks's counts.
+\normalsize
+
+\sub{Try the cut}
+Write P for a plain and B for a bob. Count the first plain as letter 1.
+Start from rounds with 7 for P or 5 for B. Ring \texttt{3.1.3.1.3}
+between successive letters. After the 834th letter ring \texttt{3.1.3}
+to finish. The short group stays at the join.
+
+In the altered calling these three pairs of rows occur just before
+the letters shown. Read the back four bells.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{r@{\quad}lr@{\quad}lr}
+\toprule
+\lab{Letter} &\lab{Row} &\lab{Letter} &\lab{Row} &\lab{Rows repeated}\\
+\midrule
+2&\head{241\key{6375}}&349&\head{412\key{6375}}&6\\
+4&\head{634\key{1275}}&731&\head{346\key{1275}}&6\\
+5&\head{316\key{2475}}&744&\head{163\key{2475}}&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two different rows ending in \texttt{6375} here belong to the very
+same six. The three even rows end in \texttt{6375} and the three odd
+ones in \texttt{3657}. All six are repeated. The same thing happens
+twice more.
+
+\sub{Ten cuts come round}
+Below are all the other cuts that come round in Weeks's original.
+Cutting after letter 36, for example, means starting with letter 37
+and ending with the original first 36 letters.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\small
+\begin{tabular}{@{}rrr@{\hskip 15mm}rrr@{}}
+\toprule
+\lab{After}&\lab{Row at cut}&\lab{Repeats}&\lab{After}&\lab{Row at cut}&\lab{Repeats}\\
+\midrule
+36&\head{2316457}&192&448&\head{3124675}&1,164\\
+71&\head{1236574}&348&453&\head{3124756}&1,170\\
+76&\head{1236745}&366&663&\head{2315476}&786\\
+120&\head{2317465}&546&668&\head{2315764}&786\\
+186&\head{3125647}&780&\key{829}&\head{3127654}&\key{18}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All the cut rows begin with a rotation of \texttt{123}. This gives a
+way to find every cut that comes round, even for a 5,002 we have
+never seen.
+
+\sub{What about the 393?}
+The printed calling with 393 bobs omits the same 38 rows as Weeks's
+468. So it has exactly the same ten back orders available. They occur
+at different positions. Its best cut comes after letter 793, at
+\head{2316457}, and repeats \key{216 rows}. Weeks reaches exactly
+that row after letter 36 and his cut there repeats 192 rows.
+
+Reading the letters in reverse order does give a true 393-bob 5,002
+with 36 of Weeks's omissions recovered. Page 3 explains why
+no cut of the original could give the reversed list.
+
+\vfill
+\total{Moving the final \texttt{3} alone is different. That changes where
+rounds lies within the short group and preserves truth. Here we move
+only whole letters.}
+\newpage
+
+\kicker{WHICH CUTS COME ROUND?}{ALL TRUE 5,002s}
+\heading{Twelve possible back orders}
+\large
+For \key{any} true 5,002 in this position, ten or eleven other cuts come
+round. If another cut is true it must change the missing rows. This
+rules out a repeated calling of any shorter length.
+\normalsize
+
+\sub{One label for each six}
+A row immediately before a letter is even. Use the back four bells
+of that row as its label. There are $7\cdot6\cdot5\cdot4=840$
+possible labels. A true 5,002 uses 834 different ones. The short
+group at rounds has label \texttt{4567}. It misses \texttt{1325476}
+and \texttt{3124567}. The other 36 omissions are six whole sixes.
+
+The balance rules in \emph{Which 38 rows were missed?} give the
+form of those six labels. We need only two facts at first.
+Just one missing label contains 4, 5, 6 and 7 in some order.
+Call this label $p$. Just one bell $t$ appears in the last two
+places of all six labels.
+\begin{center}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\toprule
+\lab{Weeks's missing labels}&\lab{Distinguished label and bell}\\
+\midrule
+\head{1726\quad 2467\quad 3126\quad 4265\quad 5326\quad 7546}
+&$p=\head{7546}$,\quad $t=6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Temporarily add two changes}
+Ring \head{1.3} after the final rounds. We reach \head{3124567},
+which we call $T$. Now all the steps are the same length. A cut
+in the word $AB$ after the letters $A$ gives the word $BA$.
+Let $h$ be the row before the first letter of $B$.
+
+Think of a row as a renaming of the bells. Starting the steps of
+$B$ at $h$ takes us to $T$. Following with $A$ takes us to $h$
+renamed by $T$. For the cut calling to come round two changes early,
+the same result must be $T$ renamed by $h$. Thus the two renamings
+must commute.
+
+$T$ cycles 1, 2, 3 and leaves 4, 5, 6, 7 alone. To commute with
+it, $h$ must begin with \head{123}, \head{312} or \head{231}. Its
+back four must be even, as the whole row is even. Conversely an even
+order of those four at a call guarantees that the front three are right.
+
+\sub{Count the labels}
+There are twelve even orders. We use them all except possibly $p$.
+Discard the original start. This gives \key{ten other cuts if $p$
+is even}, as it is for Weeks, and \key{eleven if $p$ is odd}.
+
+\begin{center}
+\setlength{\tabcolsep}{4.8mm}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\multicolumn{6}{@{}l}{\lab{The twelve orders, with the original start and Weeks's missing label marked}}\\[2pt]
+\head{\key{4567}} &\head{4675}&\head{4756}&\head{5476}&\head{5647}&\head{5764}\\
+\head{6457}&\head{6574}&\head{6745}&\head{7465}&\head{\textcolor{copper}{\textbf{7546}}}&\head{7654}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 184 lists consistent with the balance rules, 88 have even $p$
+and 96 have odd $p$. The rules alone do not say which lists can be rung.
+
+\vfill
+\total{The count allows either first letter. It says when the calling
+comes round. To be true it must also avoid repeating a label.}
+\newpage
+
+\kicker{WHAT A TRUE CUT MUST DO}{ALL TRUE 5,002s}
+\heading{Why the omissions must change}
+\large
+Suppose two cuts are true. The second rings \key{24, 30 or 36}
+of the first one's missing rows. It cannot leave the original list or
+the list obtained by reversal.
+\normalsize
+
+\sub{The one label that settles repetition}
+Start $BA$ at $h$ for a moment. The rows before the letters of $B$
+stay as they were. Those of $A$ have the bells 1, 2 and 3 cycled by $T$.
+Finally rename $h$ to rounds.
+
+The first operation leaves labels containing just 4, 5, 6 and 7 untouched.
+The last renames $p$ by the inverse of the back order in $h$. This
+changes $p$, because the label \head{4567} occurs only at the original
+start. If the 834 letters repeated a shorter word, a different cut would
+give the identical calling with the identical $p$. That is impossible.
+
+\sub{The rest of the list}
+Group the labels together if one is obtained from another by cycling
+1, 2 and 3. Before we rename $h$ to rounds, each group has just
+as many omissions as before. To see how to recover the individual
+labels, here is their form from the balance rules. Write $u,v,k$ for
+the three other bells among 4 to 7.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\lab{Number}&\lab{Fourths and fifths}&\lab{Sixths and sevenths, in either order}\\
+\midrule
+1&$uk$&$v,t$\\
+2&$2v$ and $v2$&$u,t$ and $k,t$, with $t$ in the same place\\
+3&$1,3,k$ in fourths and $1,3,u$ in fifths&$2,t$ in each\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line the front bell in the tail must be 2. In the
+middle line the only front bell must also be 2. This selects one
+label from each group, even when the front of $h$ is a rotation of
+\head{123}. So the only change to the missing list
+is the renaming of 4 to 7 given by the cut.
+
+That renaming keeps $t$ in its place in $p$. Reading the letters
+backwards swaps the bells within each pair of the label
+(\head{abcd} becomes \head{badc}) then renames \head{3215476} to
+rounds. It puts $t$ in the other place in $p$. Thus \key{no rotation
+is the reverse}.
+
+\sub{What can be common to both cuts?}
+If $t$ moves, the last line has different tails. The middle line cannot
+match either as $t$ had a fixed place there. The top line has changed
+already. If $t$ stays,
+the other three back bells must cycle. Just the labels beginning
+\head{13} or \head{31} survive. One or both occur, since the
+same bell cannot appear twice in a label. Add the two fixed omissions
+and the overlap is 2, 8 or 14 rows.
+
+\sub{The five-letter cut from page 1}
+At the cut \head{3127654}, restoring rounds reverses the names
+4 to 7. If that cut were true, the label \head{7546} would become
+\head{4675} and the bell common to the six tails would be 5, still
+in sevenths. The reversed calling also loses \head{4675} but its
+common bell is 7, in sixths. So even though these particular labels
+agree, the whole lists could never be the same.
+
+\newpage
+\kicker{THE TWO KNOWN FAMILIES}{PROOF WITH A FIXED SET OF COUNTS}
+\heading{Why all ten cuts are false}
+\large
+Take a calling with Weeks's missing rows and his counts of the ordered
+first four at the starts of sixes. Imagine that a second cut is true.
+Colour the labels before the cut {\bfseries\color{copper}red} and the others {\bfseries\textcolor[HTML]{21558A}{blue}}.
+The original start \head{4567} is red. The new start must be blue.
+\normalsize
+
+\sub{Two ways to carry the colour along}
+A forced step links labels of the same colour unless it points to
+one of the two starts. The arrows below are forced steps. None points
+to any possible start. The fixed-count argument for the 393-bob
+calling gives these steps even allowing all nine exchanges of starts
+and both calls at every complete Q-set.
+
+The mark $\sim$ joins two of a group of three related by cycling 1, 2, 3,
+with all three present. They must all have one colour. Otherwise $T$
+takes some red label to a blue one. Moving the red letters to the end
+then repeats that six.
+
+For example, \head{6375}, \head{6275} and \head{6175} all occur.
+We must begin \head{4567} $\to$ \head{6375}. So all three are red.
+From \head{6275} follow the two arrows backwards to \head{3167}.
+
+\sub{Trace the ten possible starts}
+Each line begins with a label already reached. The arrows may be
+followed either way. The ten other possible starts are in bold.
+\begin{center}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}l@{}}
+\texttt{4567 $\rightarrow$ 6375}\\
+\texttt{6375 $\sim$ 6275 $\leftarrow$ 1567 $\leftarrow$ 3167}\\
+\texttt{3167 $\sim$ 2367 $\rightarrow$ 6173}\\
+\texttt{6173 $\sim$ 6271 $\rightarrow$ 7512 $\sim$ 7523 $\rightarrow$ 2435}\\
+\texttt{2435 $\rightarrow$ 3654}\\
+\texttt{3654 $\rightarrow$ 5146 $\sim$ 5246 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{7654}}}\\
+\texttt{3654 $\sim$ 1654 $\rightarrow$ 6254 $\sim$ 6154 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{7465}}}\\
+\texttt{2435 $\sim$ 1425 $\rightarrow$ 4325}\\
+\texttt{4325 $\rightarrow$ 3725 $\sim$ 1735 $\rightarrow$ 3457 $\sim$ 2457 $\rightarrow$ 5374 $\sim$ 5174 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{6457}}}\\
+\texttt{4325 $\sim$ 4135 $\leftarrow$ 6435 $\sim$ 6415 $\leftarrow$ 7561}\\
+\texttt{7561 $\sim$ 7563 $\leftarrow$ 4376}\\
+\texttt{4376 $\sim$ 4176 $\leftarrow$ 3647 $\sim$ 2647 $\rightarrow$ 6347 $\sim$ 6147 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{5764}}}\\
+\texttt{4376 $\sim$ 4276 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{5647}}}\\
+\texttt{4376 $\leftarrow$ 2476 $\sim$ 3476 $\rightarrow$ 7264 $\sim$ 7164 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{5476}}}\\
+\texttt{7561 $\sim$ 7562 $\rightarrow$ 5462 $\sim$ 5461 $\leftarrow$ 7156 $\sim$ 7256 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{4675}}}\\
+\texttt{6173 $\sim$ 6372 $\leftarrow$ 5672 $\leftarrow$ 4257 $\sim$ 4357 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{6745}}}\\
+\texttt{3167 $\sim$ 2367 $\leftarrow$ 5267 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{4756}}}\\
+\texttt{6375 $\sim$ 6175 $\rightarrow$ 7451 $\sim$ 7453 $\rightarrow$ 4653 $\sim$ 4652 $\leftarrow$ 7245 $\sim$ 7345 $\leftarrow$ {\fontseries{b}\selectfont\color{copper}\underline{6574}}}\\
+\end{tabular}
+\end{center}
+All ten are red. This contradicts the requirement for a blue start.
+The result carries over to the other family by reversing the words.
+
+\vfill
+\total{A direct check of all 26,708,820 other cuts giving rounds
+in the first family found 1,733,174 with 18 repeated rows. All move
+the last five letters \head{PBBBP} to the front. Every other such cut
+repeats at least 126 rows. Whether two cuts could both be true with
+other counts remains open.}
+\end{document}

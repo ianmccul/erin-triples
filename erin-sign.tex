@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={The sign of a bobs-only Erin cover}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{accent}\sffamily\bfseries\small ERIN TRIPLES}
+\fancyhead[R]{\color{quiet}\sffamily\small Bobs only\enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\color{quiet}\sffamily\small The sign of a bobs-only Erin cover}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\renewcommand\arraystretch{1.12}
+\newcommand{\heading}[1]{\par\medskip{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subheading}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\smallnote}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\cyc}[1]{[#1]}
+\newcommand{\ord}{\operatorname{sgn}}
+\newcommand{\F}{\mathbb F_2}
+\begin{document}
+\color{ink}
+\heading{The sign of a bobs-only Erin cover}
+A \emph{cover} is a set of round blocks that together ring each row once.
+A peal would be a cover with just one block. Can we tell whether the number
+of blocks is odd without tracing them?
+
+\key{Yes.} The starting row chosen for each six determines the parity. A
+single swap reduces the calculation to 70 permutations on 12 symbols.
+The resulting formula is quadratic in the choices of starting rows.
+
+\subheading{One swap at the output}
+Use even starting rows. Each of the 840 sixes has a suffix $defg$
+and three possible entries, given by rotating the front three bells.
+From the start $r=abcdefg$, the changes $3.1.3.1.3$ followed by fifths
+or sevenths give
+\[
+     B r=caebdfg \quad\hbox{(bob)},\qquad
+     P r=caebgdf \quad\hbox{(plain)} .
+\]
+The successor permutation $\sigma$ of the suffixes has one cycle per
+block. If there are $k$ blocks, its sign is $(-1)^{840-k}=(-1)^k$.
+Put $J(uvwx)=vuwx$. This auxiliary swap has 420 transpositions, so
+$\ord(J\sigma)=\ord(\sigma)$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Call & Input & Successor $\sigma$ & After $J$ & Places $4,6,7$ after $J$\\
+\midrule
+Bob & $defg$ & $bdfg$ & $dbfg$ & $dfg$\\
+Plain & $defg$ & $bgdf$ & $gbdf$ & $gdf$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows the cyclic order $T=\cyc{dfg}$ survives. Rotations agree,
+while $\cyc{dgf}$ has the opposite direction. There are $2\binom73=70$
+such triples. For each one there are three choices of $d$ and four of
+$e$ outside $T$. These are the 12 symbols of a local permutation.
+Its inputs are $(e,d)$ and its outputs are $(b,x)$, with $x=d$ for a bob
+and $x=g$, the predecessor of $d$ in $T$, for a plain.
+
+\subheading{Why the calls need not be chosen}
+Fix $T$ and two distinct outside bells $e,b$. This gives one \emph{joint},
+named by the common target prefix $caeb$. The order of the remaining
+letters $a,c$ is forced by even parity. The three source positions $d$
+and three target positions $x$ are joined by the two calls in a six-cycle.
+
+The starts specify which sources and targets are present. Their numbers
+must agree. A single pair must fit. Two selected positions on each side
+always have a unique matching. At size three the two matchings, all
+plain and all bob, differ by an even 3-cycle. These are precisely the
+complete Q-sets. Thus all choices of calls for the same starts give
+the same 70 signs, and multiplying them gives the sign of the cover.
+
+\subheading{One joint in full}
+At joint 1357 the outside bells are $1,3,5,7$ and $T=\cyc{246}$.
+The three possible entries lead to the following targets.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Start & Bob & Plain & Forbidden\\
+\midrule
+3712546 & 1357246 & 1357624 & 1357462\\
+3714562 & 1357462 & 1357246 & 1357624\\
+3716524 & 1357624 & 1357462 & 1357246\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the first two starts and the targets 1357462 and 1357624,
+the first start must take a plain and the second a bob.
+
+\vfill
+\smallnote{For the sixes see \href{https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf\#page=2}{D.\ E.\ Knuth, pp.\ 2--3}.
+The \href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/cubes/README.md}{front cubes in the census}
+use $\cyc{abc}$. The 70 triples preserved after the swap use $\cyc{dfg}$.}
+
+\newpage
+\heading{Where the sign changes}
+For each oriented triple $T$, read its three columns in cyclic order
+starting with the smallest bell. Order the four outside bells numerically.
+Make two tables, each with four rows and three columns.
+
+\textbf{Outgoing.} In slot $(e,d)$ record $b$ from the selected start $abcdefg$.
+
+\textbf{Incoming.} In slot $(b,x)$ record $e$ from the selected target
+$caebxyz$ with $\cyc{xyz}=T$. Use the actual target before applying $J$.
+
+Let $n_{eb}$ be the number of occurrences of $b$ in outgoing row $e$.
+This is also the number of occurrences of $e$ in incoming row $b$.
+Define three counts for $T$.
+
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item $K_T=\sum_{e<e',\,b>b'} n_{eb}n_{e'b'}$ counts crossings when
+groups ordered by $(e,b)$ are reordered by $(b,e)$.
+\item $R_T$ counts the rows of both tables having three different letters
+in odd relative order.
+\item $M_T$ counts double joints with one plain and one bob.
+\end{itemize}
+\[
+  {\color{accent}\boxed{\displaystyle k\equiv\sum_T(K_T+R_T+M_T)\pmod 2}}
+\]
+
+\textbf{Proof.} Stably sort each row by its entries. Matching whole groups
+at the two ends costs $K_T$ transpositions modulo two. A group of size
+zero, one or three has positive internal sign.
+
+At a double joint put back the omitted source $i$ and target $j$ as
+a pair, numbering columns $0,1,2$. If the pair is allowed, the completed
+permutation is even. Otherwise the matching is mixed and its completion
+is a transposition. Deleting the pair adds $i+j$ to the exponent.
+Each side adds one exactly when the repeated letter occupies columns
+0 and 2. That is its row's sorting parity. The two contributions cancel,
+leaving just $R_T$ and $M_T$ in addition to $K_T$.
+
+\textbf{Cyclic form.} If each row of three distinct colours is compared
+with the cyclic order of its own front triple, replace $K_T$ by the bit
+$[\,n\not\equiv n^{\mathsf t}\pmod 2\,]$. The six possible cases up to
+relabelling are worked out in \texttt{local-sign.md}.
+
+\subheading{Why degree two is necessary}
+Start with the supplied kind 33 and take every complete Q-set plain.
+Two disjoint changes $A,B$ each replace eight starting rows, keeping
+all joint counts fixed. At joint 1357, with $T=\cyc{246}$, they act on
+opposite sides.
+\begin{center}
+\begin{tabular}{@{}lcccr@{}}
+\toprule
+Change & Sources $d$ & Targets $x$ & Calls at 1357 & Blocks\\
+\midrule
+Neither & $4,6$ & $2,4$ & two plains & 64\\
+$A$     & $4,6$ & $4,6$ & two bobs & 58\\
+$B$     & $2,4$ & $2,4$ & two bobs & 58\\
+Both    & $2,4$ & $4,6$ & one of each & \key{55}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each possible start occurs an even number of times in these four covers,
+but the block counts sum to an odd number. No affine rule on individual
+starts can work. The example on the preceding page gives the last line
+of the table. Only at this joint do the four mixed indicators add to one
+modulo two.
+\vfill
+\smallnote{The exact replacements and the 163 related settings are given in
+\texttt{local-sign.md} and \texttt{check\_fields.py}.}
+
+\newpage
+\heading{Can parity exclude a peal?}
+Let $X_r$ indicate that start $r$ is selected. One product occurs in
+both the sign and the test for a forced plain course.
+\[
+                     Z_r=X_{Br}\,X_{B^{-1}Pr}.
+\]
+
+\subheading{A forbidden pair}
+For $r=abcdefg$, the source $B^{-1}Pr=abcgedf$ cannot lead to
+$Br=caebdfg$. As $r$ runs over the three possible sources at a joint
+$q$, these are the three forbidden pairs. The numbers of selected
+forbidden pairs for empty, single, pure double, mixed double and full
+joints are $0,0,1,2,3$, respectively. Hence the mixed indicator is
+\[
+  M_q\equiv\binom{n_q}{2}+\sum_{r\text{ a possible source at }q} Z_r
+                  \pmod 2.
+\]
+The binomial counts pairs of selected sources. This gives a quadratic
+expression over $\F$, and the crossing count is already quadratic.
+For the row term, count sorting inversions as products of two selection
+bits. Add one product for each letter occurring in both extreme columns
+of a row. This cancels the inversions of repeated pairs. The extra terms
+for constant rows cancel in pairs at the two ends of every full joint.
+
+\subheading{The same pair breaks a plain}
+If $r$ and $Pr$ are both selected, avoiding $r\to Pr$ requires the bobs
+$r\to Br$ and $B^{-1}Pr\to Pr$. They fit exactly when $Z_r=1$. Choosing
+bobs at all complete joints realizes every available break simultaneously.
+The indicator of a remaining plain arc is therefore $X_r X_{Pr}(1-Z_r)$.
+
+The plain permutation $P$ has 360 orbits of seven starts. A whole orbit
+is a forced block of 42 changes precisely when all its starts are present
+and all seven products vanish.
+
+\subheading{The remaining question}
+\key{Does every cover with an odd number of blocks contain a plain course?}
+If so, a peal is impossible. A peal would have a single block of 840
+sixes and therefore could not contain a separate block of seven.
+
+For the 34 joint-count patterns in the
+\href{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt}{60 supplied kinds},
+all starts with those counts were tested, allowing arbitrary symmetry
+breaking. Only two patterns allow odd parity.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kinds & Even block count & Odd block count & Common forced courses\\
+\midrule
+14 & 0 & 1 & at least 3\\
+33 and 49--59 & 356,352 & 311,296 & at least 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle columns count start sets in one labelling of each pattern.
+Across all 34 patterns and all labellings, 907,813,141,722 start sets can
+avoid every plain course. All give an even number of blocks.
+The question for arbitrary joint counts remains open.
+
+\textbf{A separate necessary condition.} For each ordered front $abc$
+and outside bell $e$, compare how many selected starts have $e$ in
+fourths and how many have it in fifths. A finite search independent of
+the census proves that at least 40 of the 840 comparisons must differ.
+\vfill
+\smallnote{Reproducible checks and limits of the additional search are in
+\texttt{local-sign.md} and \texttt{balances.md}.}
+\newpage
+\heading{How many bobs could a peal use?}
+\key{A peal would require between 147 and 588 bobs, in multiples of three.}
+The argument uses only the courses that supply starting rows. It works
+without the census and without assuming any symmetry.
+
+Among the 2,520 possible starts, call an orbit of $P$ or $B$ \emph{active}
+if it contains even one selected start. Each active plain orbit requires
+at least one bob to leave it, or it closes as a separate block. Likewise,
+each active bob orbit requires a plain or closes separately.
+
+The divisibility follows from page 1. At a fixed $T$ let $p_d$ count
+the plains among the four inputs at $d$. There are four outputs at $x=d$,
+so $4-p_d+p_{\mathrm{next}(d)}=4$. The three $p_d$ agree. Thus both
+plains and bobs occur in multiples of three at every $T$.
+
+\subheading{At least 252 plains}
+A bob fixes the last two bells $fg$. For each of their 42 orders there
+are 20 sixes and 12 bob orbits of length five. Take $fg=67$ and iterate
+$B$. The 792 choices of five orbits give the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Number of different sixes reached & 14 & 15 & 16 & 17 & 18 & 19 & 20\\
+Choices of five bob orbits & 60 & 72 & 180 & 240 & 120 & 120 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every pair therefore needs at least six active bob orbits. In a peal
+these require at least $42\cdot6=252$ plains, leaving at most 588 bobs.
+
+\subheading{At least 147 bobs}
+Every suffix $s$ is represented in three distinct plain courses. At
+least one must be active. Let $Y_r$ indicate that the \emph{course}
+containing $r$ is active. Then
+\[
+             D_s=\sum_{r\text{ ending in }s}Y_r-1\ge0.
+\]
+Apply a uniformly random even relabelling, or an odd relabelling coupled
+with reversal, using each of the 5,040 operations equally often. This
+permutes the courses and the suffixes, preserving all these inequalities.
+The mean of each $Y_r$ is the same number $p$, the fraction of the
+360 plain courses that are active.
+
+Multiply $D_s$ by two factors, each either $Y_r$ or $1-Y_r$, and take
+the mean. Each answer is nonnegative. A positive integer combination
+of 243 such inequalities cancels every pair and triple of courses,
+leaving just
+\[
+ 134588070664391379\,p-54351342229342691\ \ge\ 0 .
+\]
+Consequently $360p\ge145.38\ldots$, so at least 146 courses must supply
+starts. Each needs an exit in a peal. The next multiple of three is 147.
+
+\subheading{Checking the bound}
+The weights and the three factors for each term are in
+\texttt{course-bound.txt}. The verifier expands them using $Y_r^2=Y_r$
+and identifies sets of courses under relabelling and reversal. All
+arithmetic is integral. A shorter hand argument using just four
+inequalities gives a lower bound of 141 bobs.
+\vfill
+\smallnote{See \texttt{course-bound.md} for both arguments. Run
+\texttt{python3 -B check\_course\_bound.py} to check the certificate
+and the table. Neither endpoint is known here to be attainable.}
+\end{document}

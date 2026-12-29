@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Which 38 rows are left out?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with 393 bobs}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\newcommand{\labelrow}[2]{\texttt{#1}\enspace\texttt{\color{quiet}#2}}
+\newcommand{\readme}{\texttt{P} is a plain (\texttt{7}), \texttt{B} is a bob (\texttt{5}). Ring \texttt{3.1.3.1.3} between call positions.}
+\newcommand{\linepair}[8]{\noo{#1}&\head{#2}&\texttt{#3}&\total{#4}&\noo{#5}&\head{#6}&\texttt{#7}&\total{#8}\\}
+\newcommand{\plaincalling}{\lab{No.}&\lab{End row}&\lab{Bob positions}&\lab{B}&\lab{No.}&\lab{End row}&\lab{Bob positions}&\lab{B}\\}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{5,002 CHANGES}
+\heading{Which 38 rows are left out?}
+
+\large
+With exactly the same start and finish as
+\href{https://complib.org/composition/124721}{Richard Weeks's 5,002}, we can ring
+\key{36 of the 38} rows he left out. Start one change earlier in the
+six and we can ring \key{all 38}. Both callings take 393 bobs.
+
+\sub{Keep the usual start \hfill \normalfont\small page 2}
+Take the 393-bob calling that leaves out exactly Weeks's 38 rows.
+Reverse the order of the 834 letters. Begin with sevenths at the
+first change and finish with \texttt{3.1.3} as before. Together with
+Weeks's 5,002 we now have 5,038 different rows. Just two are missing.
+
+\sub{Why we cannot do any better with that start}
+Read back from rounds through the last three changes.
+Now imagine we go on another two changes after rounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ccccc@{\hspace{4mm}}|@{\hspace{4mm}}cc@{}}
+ \multicolumn{4}{c}{\lab{FINAL FOUR ROWS}}&&\multicolumn{2}{c}{\lab{NEXT TWO ROWS}}\\
+ \ttfamily 3215476 &\ttfamily 2314567 &\ttfamily 2135476 &\ttfamily 1234567 &&
+ \textcolor{copper}{\ttfamily 1325476} &\textcolor{copper}{\ttfamily 3124567}\\
+ \lab{Before} &\lab{3} &\lab{1} &\lab{3} &&\lab{1} &\lab{3}\\
+\end{tabular}
+\end{center}
+
+Alternately making thirds and lead takes us round these six rows,
+whichever one we begin with and whichever way we go. The 5,040
+rows fall into 840 such sets of six.
+
+Between the first and last calls we have 833 complete sixes. If any
+of them used either of the last two rows in the table, it would use
+all six and therefore repeat the four already rung. \key{Both rows
+must be missing.} They are the only ones absent from both callings.
+
+\sub{Start one change earlier \hfill \normalfont\small page 3}
+Keep the original 834 letters in order. Take the final \texttt{3} and
+put it at the beginning. This time the last three rows are
+\texttt{3124567}, \texttt{1325476}, \texttt{1234567}. The new set of
+38 missing rows has no overlap at all with Weeks's.
+
+\begin{center}
+\normalsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Compared with Weeks & In both & Missing from both & Distinct rows\\
+\midrule
+Original 393 & 5,002 & 38 & 5,002\\
+Reversed letters & 4,966 & 2 & 5,038\\
+One change earlier & 4,964 & 0 & \key{5,040}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{How can a change of start matter?}
+Rounds is the name we give the row where we begin. Changing that row
+changes the names of the bells throughout. For example, shifting the
+start one change earlier exchanges 1 with 2, 4 with 5 and 6 with 7.
+The old missing row \texttt{1237546} becomes \texttt{2136457}, one of the
+38 now missing. We can check the entire list in the same way.
+
+\sub{A test for the usual start}
+If a true bobs-only 5,002 beginning at a call position misses both
+\texttt{3451726} and \texttt{1745326}, it must miss exactly Weeks's
+38 rows. Of the 184 possible lists of omissions, only his includes
+both these rows. The accompanying note gives the short check.
+
+\vfill
+{\small\color{quiet}Both new versions use the same ringing up to reversal,
+rotation and renaming the bells. Each is a true round block of 5,002.
+The totals in the last column count the rows covered by two performances.}
+
+\normalsize
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace 5,002 CHANGES}{393 BOBS\enspace / \enspace 441 PLAINS}
+\heading{Reversed letters}
+{\sffamily\small\color{accent}Generated by Erin5002\enspace / \enspace After Richard Weeks}\par
+Begin with a plain from rounds. Make sevenths at change 1. Use \texttt{7} for a plain and \texttt{5} for a bob with \texttt{3.1.3.1.3} between letters. After the last plain finish \texttt{3.1.3}.
+
+Read down the left side first. Each line has 14 call positions, except the last, which has eight.
+The end rows are at 84-change intervals. The last line ends at rounds after 46 changes.
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\fontsize{11.6}{13.90}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlr@{\hspace{8mm}}rrlr@{}}
+\toprule
+\plaincalling
+\midrule
+\linepair{1}{5261347}{4.6.10.11}{4}{31}{2516734}{2.4.6-9.11.13}{8}
+\linepair{2}{6351724}{2.5.7.11.12}{5}{32}{7241365}{1-4.8-11.13}{9}
+\linepair{3}{3526147}{1.5.8.10.12}{5}{33}{5264137}{1.3-6.8.10.12.14}{9}
+\linepair{4}{7135642}{2.5.10.11}{4}{34}{5274631}{3.9.10}{3}
+\linepair{5}{1625347}{3.6.8.10.12.14}{6}{35}{1265743}{1.4.6.10.11}{5}
+\addlinespace[3.5pt]
+\linepair{6}{2371564}{1-3.5.7.9-12}{9}{36}{3415627}{2.5.9.11.13}{5}
+\linepair{7}{7543621}{2-5.7.9.11-14}{10}{37}{5726314}{2.4.6-9.11.13}{8}
+\linepair{8}{1674235}{2.4.7.9.11}{5}{38}{3542167}{1-4.8-11.13}{9}
+\linepair{9}{5136742}{1.4.9.10.14}{5}{39}{7564213}{1.3-6.8.10.12.14}{9}
+\linepair{10}{2751643}{2.5.10.11}{4}{40}{7534612}{3.9.10}{3}
+\addlinespace[3.5pt]
+\linepair{11}{7631542}{3.6.8.10.12.14}{6}{41}{4517326}{1.4.8.10.12}{5}
+\linepair{12}{3527164}{1-3.5.7.9-12}{9}{42}{4615327}{1.7.8.13}{4}
+\linepair{13}{2145637}{2-5.7.9.11-14}{10}{43}{3416257}{2.4.8.9.14}{5}
+\linepair{14}{7526341}{2.4.7.9.11.13}{6}{44}{3142576}{3.7.9.11.14}{5}
+\linepair{15}{1732456}{1-4.6.8.10-13}{10}{45}{6571324}{2.4-7.9.11.13.14}{9}
+\addlinespace[3.5pt]
+\linepair{16}{4163275}{3-6.8.10.12-14}{9}{46}{1236574}{1.2.6-9.11.13}{8}
+\linepair{17}{1576342}{1.3.5.8.10.12}{6}{47}{4235716}{1-4.6.8.10.12}{8}
+\linepair{18}{2315647}{2.5.10.11}{4}{48}{4632715}{1.7.8.13}{4}
+\linepair{19}{3675142}{3.6.8.10.12.14}{6}{49}{7436125}{2.4.8.9.14}{5}
+\linepair{20}{7123564}{1-3.5.7.9-12}{9}{50}{7624351}{3.7.9.10.13}{5}
+\addlinespace[3.5pt]
+\linepair{21}{2541673}{2-5.7.9.11-14}{10}{51}{1756243}{1.4.9.10.14}{5}
+\linepair{22}{3624715}{2.4.7.9.11}{5}{52}{2417635}{2-5.10.12.13}{7}
+\linepair{23}{5316247}{1.4.9.10.14}{5}{53}{7536214}{2.4.6-9.11.13}{8}
+\linepair{24}{7253641}{2.5.10.11}{4}{54}{2743165}{1-4.8-11.13}{9}
+\linepair{25}{2613547}{3.6.8.10.12.14}{6}{55}{5764312}{1.3-6.8.10.12.14}{9}
+\addlinespace[3.5pt]
+\linepair{26}{1572364}{1-3.5.7.9-12}{9}{56}{5724613}{3.9.10}{3}
+\linepair{27}{7345612}{2-5.7.9.11-14}{10}{57}{4715236}{1.4.8.10.12}{5}
+\linepair{28}{2674153}{2.4.7.9.11}{5}{58}{3671524}{1.3.5-8.10.12.14}{9}
+\linepair{29}{3256741}{1.4.9.10.14}{5}{59}{7512463}{1-3.7-10.12.14}{9}
+\linepair{30}{7432615}{2-5.10.12.13}{7}{60}{1234567}{2-5.7}{5}
+\midrule
+\multicolumn{4}{r}{\subtotal{198}}&\multicolumn{4}{r}{\subtotal{195}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallskip\lab{Start}\enspace \texttt{1234567 2143657 1246375 1423657 4126375 4213657 2416375 4261735}
+\par\lab{Finish}\enspace \texttt{5327164 3521746 3257164 2351746 3215476 2314567 2135476 1234567}
+\vfill
+{\small\color{quiet}Relative to the original 393, begin at \texttt{3215476}, ring backwards and rename that row to rounds. This interchanges 1 with 3, 4 with 5 and 6 with 7. Only \texttt{1325476} and \texttt{3124567} stay missing.}
+\newpage
+\kicker{ERIN TRIPLES\enspace / \enspace 5,002 CHANGES}{393 BOBS\enspace / \enspace 441 PLAINS}
+\heading{One change earlier}
+{\sffamily\small\color{accent}Generated by Erin5002\enspace / \enspace After Richard Weeks}\par
+Begin with thirds from rounds. Make sevenths at change 2. Use \texttt{7} for a plain and \texttt{5} for a bob with \texttt{3.1.3.1.3} between letters. After the last plain finish \texttt{3.1}.
+
+Read down the left side first. Each line has 14 call positions, except the last, which has eight.
+The end rows are at 84-change intervals. The last line ends at rounds after 46 changes.
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\fontsize{11.6}{13.90}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlr@{\hspace{8mm}}rrlr@{}}
+\toprule
+\plaincalling
+\midrule
+\linepair{1}{4672135}{2.4-7.9.11.13.14}{9}{31}{7143652}{4-7.9.13.14}{7}
+\linepair{2}{5124637}{1.2.6-9.11.13}{8}{32}{6745231}{5.8.12.14}{4}
+\linepair{3}{1542763}{1-4.6.8.11.13}{8}{33}{1472563}{2.5.7.9-12.14}{8}
+\linepair{4}{6743215}{1.5.8.13.14}{5}{34}{2736451}{2.4-7.11-14}{9}
+\linepair{5}{2351746}{6.9.11.13}{4}{35}{5417623}{2.4.6-9.11.13}{8}
+\addlinespace[3.5pt]
+\linepair{6}{3467512}{1.3-6.8.10.12-14}{10}{36}{6524137}{1.3.6.12.13}{5}
+\linepair{7}{6235417}{1.5-8.10.12.14}{8}{37}{1247635}{4.7.9.13.14}{5}
+\linepair{8}{6214753}{1-3.5.7.10.11.13}{8}{38}{6143572}{5.8.12.14}{4}
+\linepair{9}{1742653}{4-7.9.13.14}{7}{39}{2415367}{2.5.7.9-12.14}{8}
+\linepair{10}{2456317}{5.8.10.13.14}{5}{40}{5176432}{2.4-7.11-14}{9}
+\addlinespace[3.5pt]
+\linepair{11}{7415632}{2.6.9.14}{4}{41}{3421657}{2.4.6-9.11.13}{8}
+\linepair{12}{4136257}{1.5.7.10}{4}{42}{6354271}{1.3.6.12.13}{5}
+\linepair{13}{7543162}{1.2.8.11.13}{5}{43}{2634517}{4.7.11.13}{4}
+\linepair{14}{6271453}{1.3.5-8.10.12.14}{9}{44}{1543726}{1.4.6.8-11.13}{8}
+\linepair{15}{1745326}{1-3.7-10.12.14}{9}{45}{4237561}{1.3-6.10-13}{9}
+\addlinespace[3.5pt]
+\linepair{16}{3476152}{2-5.7.9.12.14}{8}{46}{6145327}{1.3.5-8.10.12.14}{9}
+\linepair{17}{2457613}{2.6.9.14}{4}{47}{7413562}{2.5.7.9-12.14}{8}
+\linepair{18}{4516372}{1.5.7.10}{4}{48}{3126457}{2.4-7.11-14}{9}
+\linepair{19}{2741563}{1.2.8.11.13}{5}{49}{5471632}{2.4.6-9.11.13}{8}
+\linepair{20}{6543127}{1.5.8.13.14}{5}{50}{6534721}{1.3.6.12.13}{5}
+\addlinespace[3.5pt]
+\linepair{21}{1372546}{6.9.11.13}{4}{51}{7341625}{4.7.9.13.14}{5}
+\linepair{22}{3465721}{1.3-6.8.10.12-14}{10}{52}{6742513}{5.8.12.14}{4}
+\linepair{23}{6137425}{1.5-8.10.12.14}{8}{53}{3475261}{2.5.7.9-12.14}{8}
+\linepair{24}{5314762}{1-3.5.7.10.12.14}{8}{54}{5716423}{2.4-7.11-14}{9}
+\linepair{25}{7654123}{4.7.12.13}{4}{55}{2437651}{2.4.6-9.11.13}{8}
+\addlinespace[3.5pt]
+\linepair{26}{6142375}{3.5.8.13.14}{5}{56}{6254317}{1.3.6.12.13}{5}
+\linepair{27}{3257146}{6.9.11.13}{4}{57}{3624571}{4.7.11.13}{4}
+\linepair{28}{2461573}{1.3-6.8.10.12-14}{10}{58}{3561247}{1.4.8.11.12}{5}
+\linepair{29}{6325471}{1.5-8.10.12.14}{8}{59}{2634175}{2.4.7.12.13}{5}
+\linepair{30}{6374152}{1-3.5.7.10.11.13}{8}{60}{1234567}{3.5}{2}
+\midrule
+\multicolumn{4}{r}{\subtotal{198}}&\multicolumn{4}{r}{\subtotal{195}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallskip\lab{Start}\enspace \texttt{1234567 2135476 1253746 2157364 2513746 5217364 5123746 1527364}
+\par\lab{Finish}\enspace \texttt{4132657 4316275 3412657 3146275 1342657 3124567 1325476 1234567}
+\vfill
+{\small\color{quiet}Relative to the original 393, begin at \texttt{2135476}, ring forwards and rename that row to rounds. This interchanges 1 with 2, 4 with 5 and 6 with 7. All 38 previously missing rows occur.}
+\end{document}

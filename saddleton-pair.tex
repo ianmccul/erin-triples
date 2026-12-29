@@ -1,0 +1,348 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. What survives of XY?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace What survives of XY?}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.07}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+
+\newcommand{\markpage}[2]{\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{#1\enspace /\enspace #2 OF 4}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\newcommand{\joinP}{\textsf{\bfseries\color{accent}P}}
+\newcommand{\joinB}{\textsf{\bfseries\color{copper}B}}
+\newcommand{\cf}[1]{\texttt{\bfseries #1}}
+\newcommand{\pub}[2]{\href{https://complib.org/composition/#1}{#2}}
+\newcommand{\letterbox}[1]{\textsf{\bfseries\large #1}}
+\markpage{THE REARRANGEMENT}{1}
+\heading{What survives of XY?}
+
+{\large In the 10,080 of Erin Triples rung at St Lawrence Jewry in
+2005, each half comes round in five parts. Keep every change and
+rearrange them into two open extents. We still have \key{eight Xs
+and one Y}. The Y has an X on either side.\par}
+
+\sub{Two ways to ring the same six pieces}
+Take the two rows on either side of any one change, with the bells
+named exactly as in \pub{44142}{Philip A B Saddleton's peal}.
+That move occurs just as often in each new order as in the old one.
+A plain makes sevenths and a bob makes fifths.
+
+\begin{center}
+\renewcommand\arraystretch{1.1}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}crccr@{\qquad}crccr@{}}
+\toprule
+&\lab{Rows}&\lab{From}&\lab{To}&\lab{Bobs}& &\lab{Rows}&\lab{From}&\lab{To}&\lab{Bobs}\\
+\midrule
+\key{1}&1,260&\rung{1325764}&\rung{3152746}&119&
+\given{4}&192&\rung{1325647}&\rung{3152467}&20\\
+\key{2}&3,084&\rung{1325476}&\rung{3152674}&278&
+\given{5}&504&\rung{1325476}&\rung{3152674}&46\\
+\key{3}&696&\rung{1325647}&\rung{3152467}&68&
+\given{6}&4,344&\rung{1325764}&\rung{3152746}&396\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each side of the table contains every row exactly once. Bob counts
+exclude the single change after each piece. Each length counts rows,
+so the first 1,260 rows take 1,259 changes, plus the join to piece 2.
+
+\begin{center}
+\begin{tikzpicture}[x=2.29cm,y=1.28cm,
+piece/.style={rounded corners=2pt,minimum width=1.56cm,minimum height=.81cm,inner sep=0pt},
+lab/.style={font=\sffamily\bfseries\small,text=quiet},
+arr/.style={-{Stealth[length=1.6mm]},thin,quiet}]
+\foreach \i/\n/\z/\w/\v/\sh in {0/1/1260/3/696/accent,1/2/3084/2/3084/accent,2/3/696/1/1260/accent,3/4/192/6/4344/copper,4/5/504/5/504/copper,5/6/4344/4/192/copper}{
+\node[piece,fill=\sh!9,text=\sh] (a\i) at (\i,0) {\textbf{\n}\enspace\small\z};
+\node[piece,fill=\sh!9,text=\sh] (b\i) at (\i,-1) {\textbf{\w}\enspace\small\v};
+}
+\node[lab,anchor=east] at (-.48,0){I};
+\node[lab,anchor=east] at (-.48,-1){II};
+\foreach \i/\j/\s/\t in {0/1/P/B,1/2/B/P,2/3/P/B,3/4/B/P,4/5/P/B}{
+\draw[arr] (a\i)--node[above=1pt,lab]{\s} (a\j);
+\draw[arr] (b\i)--node[above=1pt,lab]{\t} (b\j);
+}
+\draw[arr] (a5.east) -- ++(.44,0) node[right,lab]{B to 1};
+\draw[arr] (b5.east) -- ++(.44,0) node[right,lab]{P to 3};
+\node[lab,text=accent] at (1,.70) {466 bobs in 5,039 changes};
+\node[lab,text=copper] at (4,.70) {463 bobs in 5,039 changes};
+\end{tikzpicture}
+\end{center}
+In II the three pieces on each side come in the opposite order.
+\key{Ring every piece forwards.} All six joins change over. Try the
+first join of I. A plain takes \rung{3152746} to \rung{1325476},
+the start of piece 2. In II a bob at the very same row takes you to
+\rung{1325764}, the start of piece 6.
+
+\sub{Where the two extents start}
+In I start at \rung{1325764}. After 5,039 changes the row is
+\rung{3152467}. One plain gives \rung{1325647}. Another 5,039
+changes lead to \rung{3152746}. One bob closes the 10,080. The
+two joins bring the total to $466+463+1=\mathbf{930}$ bobs.
+
+Rename either opening to rounds. Its last row becomes
+\rung{2143765}. A further plain gives \rung{1234675}, a bob
+\rung{1234756}. Both would repeat an earlier row.
+
+\ruleline
+\notice{Read on for the complete calling in three unit types, a reason
+for the six pieces and a way to cut them out of the published peal.}
+
+\newpage
+\markpage{THE CALLING}{2}
+\heading{Ten positions on a pentagon}
+A position means a vertex \emph{and} a direction of travel. Each has
+three possible starts. At \rung{12345} the choices are
+\rung{1325476} for C, \rung{1325647} for U and \rung{1325764} for V.
+
+\begin{minipage}[c]{.31\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,...,5}{\coordinate (p\i) at ({90-72*(\i-1)}:1.62);}
+\draw[quiet!65,line width=1pt] (p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\draw[-{Stealth[length=2.8mm]},accent,line width=1.8pt] ($(p1)!.20!(p5)$)--($(p1)!.79!(p5)$);
+\foreach \i in {2,...,5}{\node[fill=white,draw=quiet!75,line width=.6pt,circle,minimum size=6.8mm,font=\bfseries]at(p\i){\i};}
+\node[fill=accent,text=white,circle,minimum size=7.2mm,font=\bfseries]at(p1){1};
+\node[text=accent,font=\bfseries\sffamily\small]at(0,.10){$1\to5$};
+\node[text=quiet,font=\sffamily\footnotesize]at(0,-.35){ahead};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.67\linewidth}
+Write \rung{abcde} from where you stand, reading
+\emph{against} the direction of travel. The next vertex ahead
+is $e$. The unit you ring determines where you go.
+
+\smallskip
+\begin{tabular}{@{}cll@{}}
+\code{C}&Step forward and turn round&\rung{edcba}\\
+\code{U}&Step back and turn round&\rung{baedc}\\
+\code{V}&Step forward and keep going&\rung{eabcd}
+\end{tabular}
+
+\smallskip
+The exit call determines what you ring there.
+For example C ends with a bob to go to U,
+or a plain to go to V.
+\end{minipage}
+
+\sub{How to ring the units}
+Start just after a decision. Ring \rung{3.1.3.1.3} before each of the
+letters below and once more at the end. The next change is the exit.
+The last two columns give the unit that follows it.
+
+\begin{center}\small
+\renewcommand\arraystretch{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccllcc@{}}
+\toprule
+&\lab{Rows}&\lab{Start}&\lab{Internal decisions}&\lab{P}&\lab{B}\\
+\midrule
+\code{C}&156&\rung{acbed76}&\rung{PBPBBPPBPBBBBPPPPBPBBPPBP}&V&U\\
+\code{U}&96&\rung{acbe6d7}&\rung{PBBBBPBPBPBBBBP}&U&C\\
+\code{V}&252&\rung{acbe76d}&\rung{PPBBPBPBPBBBBPBPBPBBBBPBPBPPBBPBPPPPBBBBP}&C&V\\
+\bottomrule
+\end{tabular*}\end{center}
+
+Here are the six pieces in full. At the end of each, take the joining
+change shown on page 1. Inside each piece use the exit that leads
+to the next unit.
+
+\begin{center}
+\renewcommand\arraystretch{1.1}
+\begin{tabular}{@{}crl@{\hspace{7mm}}crl@{}}
+\key{1}&1,260&\rung{VVVVV}&\given{4}&192&\rung{UU}\\
+\key{2}&3,084&\rung{CV\textcolor{accent}{\textbf{CUUCVVCUU}}CVCUUCVC}&\given{5}&504&\rung{CUUC}\\
+\key{3}&696&\rung{UCUUCU}&\given{6}&4,344&\rung{VCUUCVCUUCVCVVVVVCVCUUCV}\\
+\end{tabular}
+\end{center}
+
+\sub{Reading the 2005 calling}
+\key{X is CUU, Y is CVV}, both going on to C. They take 58 and 110
+sixes respectively. In piece 2 the highlighted units are XYX,
+a run of 1,356 changes. Count the first decision in the 466-bob
+passage as 1. The run takes decisions 279--504 in I and
+185--410 in II. Each open extent contains four complete Xs.
+The single Y lies in this run. Neither version has a shorter period
+or a reflection in its 1,680 decisions.
+
+U twice undoes itself. X acts like C and Y like U. Thus XY advances
+two steps, YX retreats two. In
+\href{https://lists.ringingworld.co.uk/pipermail/ringing-theory_bellringers.org/2005-August/013685.html}{the published $(XY)^5(YX)^5$}
+the first part ends are \rung{4512367} and \rung{3451267}.
+
+The 30 named units contain all 5,040 rows once. Each new half uses
+all 30. Each old half doubles the five Vs facing one way and misses
+the five facing the other. That accounts for the $5\times252=1,260$
+rows repeated in each old half.
+
+\newpage
+\markpage{WHY ONLY TWO ORDERS}{3}
+\heading{A ring of ten positions}
+The original peal uses each of the thirty units twice. Inside a unit
+the next row is forced. At the exit one visit ends with a plain, the
+other with a bob. A complete open passage starting at a unit entrance
+must therefore visit every unit once.
+
+At each position three units arrive and three can leave. There are
+only two ways to use all three once each. For instance if C takes
+a plain to V, then V must take a plain to C and U a plain to U.
+A bob at C similarly forces all bobs. The other passage must take
+the opposite choice.
+
+One position is special. Call it H and name it \rung{12345}.
+Start the first open extent there. It then needs only two other
+arrivals at H, and three at every other position. Its last exit
+must therefore point to H. The second extent begins there too.
+
+\sub{Follow C and U alternately from H}
+This visits all ten positions. Both C and U can be followed in
+either direction. Here is the ring opened out at H, with the
+two sets of exit calls underneath.
+
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=.72cm]
+\foreach \i/\s/\p/\q in {0/H//,1/1/P/B,2/2/B/P,3/3/P/B,4/4/B/P,5/5/P/B,6/6/B/P,7/7/P/B,8/8/B/P,9/9/B/P,10/H//}{
+\ifnum\i=0\def\sh{ink}\else\ifnum\i=10\def\sh{ink}\else\ifodd\i\def\sh{accent}\else\def\sh{copper}\fi\fi\fi
+\node[circle,fill=\sh!10,minimum size=6mm,font=\sffamily\bfseries\small,text=\sh] (v\i) at (\i,0) {\s};
+\ifnum\i>0\ifnum\i<10
+\node[font=\ttfamily\bfseries,text=accent] at (\i,-1.65) {\p};
+\node[font=\ttfamily\bfseries,text=copper] at (\i,-2.55) {\q};\fi\fi
+}
+\foreach \i/\z in {0/12345,1/54321,2/45123,3/32154,4/23451,5/15432,6/51234,7/43215,8/34512,9/21543,10/12345}
+\node[font=\ttfamily\scriptsize,text=quiet] at (\i,-.8) {\z};
+\foreach \i/\j/\w in {0/1/C,1/2/U,2/3/C,3/4/U,4/5/C,5/6/U,6/7/C,7/8/U,8/9/C,9/10/U}
+\draw[quiet,thick] (v\i)--node[above=1pt,font=\sffamily\bfseries\footnotesize]{\w} (v\j);
+\node[font=\sffamily\small\bfseries,text=accent]at(0,-1.65){466};
+\node[font=\sffamily\small\bfseries,text=copper]at(0,-2.55){463};
+\end{tikzpicture}
+\end{center}
+
+\key{A bob carries you straight on.} If you arrive by C you leave
+by U, and conversely. A plain arriving by U sends you straight back
+by U. For instance plains at both 3 and 4 would trap the two Us on
+the link between them.
+
+Suppose an odd position is plain and a later even one is plain.
+Choose the closest such pair. The intervening calls must all be
+bobs. The traveller turns back at each end, so a separate round
+block is trapped between them. Two bobs at those ends have exactly
+the same effect in the \emph{other} half.
+
+Thus 1 must differ from 2, 4, 6 and 8. Also 8 must differ from
+1, 3, 5 and 7. This forces the first eight settings. V visits all
+five odd positions in a cycle. Setting all five to bob would trap
+a separate 1,260. \key{That fixes the ninth setting as well.}
+
+\sub{Now trace the three routes from H}
+Stop each route at the next return to H. The top line of settings
+gives pieces 1, 2 and 3. The bottom gives 4, 5 and 6. In each case
+the piece beginning with C must go in the middle. U cannot go
+directly to V, nor V to U. Choose which end to start from. The
+unused exits at H then force the other half.
+
+\ruleline
+\notice{A cut inside a unit would force the same start in both halves.
+The preceding row has only that successor, so it must come last.
+This would give a closed extent on these units. With no break at H,
+each of the two V cycles needs a plain, giving an odd and an even
+plain. On a ring those two turns again trap a circuit.}
+
+\newpage
+\markpage{SOURCES AND CHECKS}{4}
+\heading{Back to the rung peal}
+No cut of the published 10,080 gives an open extent. Any 5,040
+successive rows contain at most 4,128 different ones. From rounds
+each half has 3,780. Here is how to make the first new order using
+the original changes.
+
+\sub{Twenty cuts in the original order}
+Number the units from 1 to 60 in \rung{(CUUCVV)}$^5$\rung{(CVVCUU)}$^5$.
+Unit 1 starts at \rung{1325476}, five changes before rounds. Take
+each indicated run of whole units, through the decision at its end.
+Read across each line. The run 59--4 passes through the end.
+
+\begin{center}
+\renewcommand\arraystretch{1.25}
+\begin{tabular}{@{}l*{10}{c}@{}}
+\toprule
+\lab{First half}&\cf{5}&\cf{23}&\cf{11}&\cf{29--31}&\cf{45--55}&\cf{39--43}&\cf{57--58}&\cf{27}&\cf{34--36}&\cf{25--26}\\
+\lab{Second}&\cf{59--4}&\cf{18--22}&\cf{6--10}&\cf{24}&\cf{37--38}&\cf{56}&\cf{44}&\cf{32--33}&\cf{28}&\cf{12--17}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These cuts begin at the row after change 499. The first ten runs
+account for 5,040 changes, including the plain into the next half.
+The second ten include the final bob.
+
+The ordered pair of rows at each of the 60 exits identifies that
+exit uniquely. In version I here, twenty have a different next exit
+in cyclic order. Each such gap needs at least one cut. The table
+attains the minimum. There are ten choices for H and two orders.
+Six of these twenty named circuits need twenty cuts and the other
+fourteen need twenty-four.
+
+\sub{An earlier 5,039 is only nine moves away}
+Take \pub{35002}{Saddleton's 5,070}, which he
+\href{https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-August/026613.html}{posted in August 2017}.
+Start after change 2,857. Read through the end and carry on to
+change 2,826. That is a complete open extent, \rung{1325647}
+to \rung{3152746}, with 475 bobs. The units are
+$(\mathrm{UC})^4\,\mathrm{U}\,(\mathrm{UC})^5\,
+\mathrm{V}^5\,\mathrm{C}\,\mathrm{V}^5$.
+
+At each of the three fronts \rung{2453}, \rung{4125} and
+\rung{1342}, make the three bobs plain. Follow the new joins. This
+gives \key{the first half of II} with 466 bobs. The other 5,030
+changes still link the very same rows.
+
+\pub{87549}{Richard Weeks's 5,040} yields a 469-bob open extent on
+removing the jump at change 5,035. \pub{165714}{Michael Ovenden's
+5,070} gives another with 451 bobs, starting at change 5,065.
+
+\sub{Independent ways to check the result}
+With H fixed, 80 open routes begin with U, 80 with V and none
+with C. Only two from each start leave a complete route for the
+other half. Swapping the two halves gives the same round block.
+
+The accompanying \rung{saddleton\_pair.py} builds the units, rings
+both orders and compares every ordered pair of rows, including
+multiplicity. It also tries every route through the thirty units.
+The optional \rung{erin\_history.py} checks downloaded Complib rows.
+
+\ruleline
+\notice{The printed calling starts at rounds with a decision. Rounds
+recurs at 6,108 and 10,080. The two open passages begin after
+changes 4,843 and 9,883. The uniqueness here concerns rearrangements
+preserving the individual moves of the 2005 peal.}
+\end{document}

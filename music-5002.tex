@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples, 5,002 with the same music and 32 different rows}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace 5,002 changes with 393 bobs}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\newcommand{\labelrow}[2]{\texttt{#1}\enspace\texttt{\color{quiet}#2}}
+\newcommand{\readme}{\texttt{P} is a plain (\texttt{7}), \texttt{B} is a bob (\texttt{5}). Ring \texttt{3.1.3.1.3} between call positions.}
+\newcommand{\linepair}[8]{\noo{#1}&\head{#2}&\texttt{#3}&\total{#4}&\noo{#5}&\head{#6}&\texttt{#7}&\total{#8}\\}
+\newcommand{\plaincalling}{\lab{No.}&\lab{End row}&\lab{Bob positions}&\lab{B}&\lab{No.}&\lab{End row}&\lab{Bob positions}&\lab{B}\\}
+\kicker{ERIN TRIPLES\enspace /\enspace BOBS ONLY}{5,002 CHANGES}
+\heading{The same music, 32 different rows}
+
+\large
+Move the last two changes of the 393-bob calling to the front.
+They are \texttt{1.3}. Keep all 834 plains and bobs in the same order.
+We ring \key{32 of the 38 rows} missing from
+\href{https://complib.org/composition/124721}{Richard Weeks's 5,002}
+and keep every music total he lists.
+
+\sub{How to choose the start}
+\normalsize
+The original 393 and Weeks's 468 omit the same rows. With either word,
+changing the start has the following effect. On the last line only, read
+the letters backwards. The first three use the letters in their printed order.
+
+\begin{center}
+\setlength\tabcolsep{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+\toprule
+&\lab{Before first}&\lab{Recovered}&\lab{CRUs}&\lab{Front}&\lab{Back}&\lab{All runs}&\lab{46s}\\
+\midrule
+Original& --- & 0&140&48&47&95&117\\
+One earlier& \head{3}&38&137&42&47&89&120\\
+\key{Two earlier}&\head{1.3}&\key{32}&\key{140}&48&47&\key{95}&117\\
+Reversed letters& --- &36&137&47&47&94&120\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All four have 23 567s, all 24 657s, Whittingtons, Queens, Tittums, Kings and
+Backrounds. The runs are four consecutive bells in either order. The six
+CRU endings are \texttt{457 467 547 567 647 657}, with the cover bell understood.
+
+\sub{Why two changes make this difference}
+The original ends \texttt{3215476 2314567 2135476 1234567}. Begin instead
+at \texttt{2314567} and call that rounds. Thus old 1 becomes 3, old 2
+becomes 1 and old 3 becomes 2. The other bells keep their names.
+Every ending using only 4, 5, 6 and 7 occurs just as often. In particular
+this accounts for the CRUs and 46s. Checking the front separately gives
+all 48 runs there.
+
+The very first two changes now give \texttt{1325476} and \texttt{3124567},
+the two rows no calling with the original start can reach.
+Just one whole six is missing from both lists.
+
+\begin{center}
+{\ttfamily\large\color{accent}1237546\quad1325764\quad2135764\quad2317546\quad3127546\quad3215764}
+\end{center}
+
+\sub{Why 95 runs is the most possible}
+The alternating changes \texttt{3} and \texttt{1} divide the extent into
+disjoint sets of six rows. A 5,002 uses 833 complete sixes and four rows of the
+one containing rounds. At the usual start those four rows are the last four
+shown above. The other two are missing, since a complete six containing
+either would repeat the four. Moving the start by one or two changes
+leaves out \texttt{2314567} and \texttt{3215476} instead. Moving it by three
+gives the original pair again.
+
+Either way, one row ending in \texttt{4567} is missing. The extent contains
+48 runs at each end, giving a ceiling of \key{95}. The new calling omits
+only \texttt{2314567} among those runs.
+
+\vfill
+{\small\color{quiet}These are four versions of one circular ringing, allowing reversal and renaming.
+Page 3 explains why the figure of 32 holds for any 5,002 in the usual position.}
+
+\newpage
+\kicker{ERIN TRIPLES\enspace /\enspace 5,002 CHANGES}{393 BOBS\enspace /\enspace 441 PLAINS}
+\heading{Two changes earlier}
+{\sffamily\small\color{accent}Generated by Erin5002\enspace / \enspace After Richard Weeks}\par
+Begin with \texttt{1.3} from rounds. Make sevenths at change 3. Use
+\texttt{7} for a plain and \texttt{5} for a bob with \texttt{3.1.3.1.3}
+between letters. After the last plain at change 5,001, finish with \texttt{3}.
+
+Read down the left side first. Each line has 14 call positions except the
+last, which has eight. The end rows are at 84-change intervals. The last
+line ends at rounds after 46 changes. The column B counts bobs.
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\fontsize{11.6}{13.9}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlr@{\hspace{8mm}}rrlr@{}}
+\toprule
+\plaincalling
+\midrule
+\linepair{1}{5671342}{2.4-7.9.11.13.14}{9}{31}{6517234}{4-7.9.13.14}{7}
+\linepair{2}{4317562}{1.2.6-9.11.13}{8}{32}{7563412}{5.8.12.14}{4}
+\linepair{3}{1546327}{1-4.6.8.11.13}{8}{33}{1654327}{2.5.7.9-12.14}{8}
+\linepair{4}{7563241}{1.5.8.13.14}{5}{34}{3265714}{2.4-7.11-14}{9}
+\linepair{5}{3426175}{6.9.11.13}{4}{35}{4157623}{2.4.6-9.11.13}{8}
+\addlinespace[3.5pt]
+\linepair{6}{2754631}{1.3-6.8.10.12-14}{10}{36}{7341562}{1.3.6.12.13}{5}
+\linepair{7}{7235461}{1.5-8.10.12.14}{8}{37}{1537642}{4.7.9.13.14}{5}
+\linepair{8}{7136524}{1-3.5.7.10.11.13}{8}{38}{7514236}{5.8.12.14}{4}
+\linepair{9}{1567324}{4-7.9.13.14}{7}{39}{3152467}{2.5.7.9-12.14}{8}
+\linepair{10}{3452761}{5.8.10.13.14}{5}{40}{4615732}{2.4-7.11-14}{9}
+\addlinespace[3.5pt]
+\linepair{11}{6157432}{2.6.9.14}{4}{41}{2357164}{2.4.6-9.11.13}{8}
+\linepair{12}{5213764}{1.5.7.10}{4}{42}{7423516}{1.3.6.12.13}{5}
+\linepair{13}{6541237}{1.2.8.11.13}{5}{43}{3274561}{4.7.11.13}{4}
+\linepair{14}{7635124}{1.3.5-8.10.12.14}{9}{44}{1546273}{1.4.6.8-11.13}{8}
+\linepair{15}{1562473}{1-3.7-10.12.14}{9}{45}{5234617}{1.3-6.10-13}{9}
+\addlinespace[3.5pt]
+\linepair{16}{2651734}{2-5.7.9.12.14}{8}{46}{7512463}{1.3.5-8.10.12.14}{9}
+\linepair{17}{3457621}{2.6.9.14}{4}{47}{6154237}{2.5.7.9-12.14}{8}
+\linepair{18}{5142736}{1.5.7.10}{4}{48}{2315764}{2.4-7.11-14}{9}
+\linepair{19}{3564127}{1.2.8.11.13}{5}{49}{4657132}{2.4.6-9.11.13}{8}
+\linepair{20}{7541263}{1.5.8.13.14}{5}{50}{7246513}{1.3.6.12.13}{5}
+\addlinespace[3.5pt]
+\linepair{21}{1624375}{6.9.11.13}{4}{51}{6527143}{4.7.9.13.14}{5}
+\linepair{22}{2756413}{1.3-6.8.10.12-14}{10}{52}{7564321}{5.8.12.14}{4}
+\linepair{23}{7215643}{1.5-8.10.12.14}{8}{53}{2653417}{2.5.7.9-12.14}{8}
+\linepair{24}{4126537}{1-3.5.7.10.12.14}{8}{54}{4165723}{2.4-7.11-14}{9}
+\linepair{25}{6471523}{4.7.12.13}{4}{55}{3257614}{2.4.6-9.11.13}{8}
+\addlinespace[3.5pt]
+\linepair{26}{7512346}{3.5.8.13.14}{5}{56}{7432561}{1.3.6.12.13}{5}
+\linepair{27}{2431675}{6.9.11.13}{4}{57}{2374516}{4.7.11.13}{4}
+\linepair{28}{3754126}{1.3-6.8.10.12-14}{10}{58}{2743165}{1.4.8.11.12}{5}
+\linepair{29}{7325416}{1.5-8.10.12.14}{8}{59}{3271546}{2.4.7.12.13}{5}
+\linepair{30}{7621534}{1-3.5.7.10.11.13}{8}{60}{1234567}{3.5}{2}
+\midrule
+\multicolumn{4}{r}{\subtotal{198}}&\multicolumn{4}{r}{\subtotal{195}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallskip\lab{Start}\enspace \texttt{1234567 1325476 3124567 1342657 3146275 3412657 4316275 4132657}
+\par\lab{Finish}\enspace \texttt{1527364 5123746 5217364 2513746 2157364 1253746 2135476 1234567}
+\vfill
+{\small\color{quiet}
+Whittingtons at 1,664, Kings at 2,132, Queens at 2,178, Tittums at 2,474 and Backrounds at 2,689.
+Change numbers count from the first change after rounds.}
+\newpage
+\kicker{HOW THE OMISSIONS CHANGE}{ANY BOBS-ONLY 5,002}
+\heading{The six that decides it}
+
+\large
+Start with a call position at change one and finish \texttt{3.1.3}.
+Of the six wholly missing groups, just \key{one} has 1, 2 and 3
+in front, in some order. Find that group. Are 4 and 5 together
+in fourths and fifths, or in sixths and sevenths?
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\lab{How many of the original 38 are recovered?}&\lab{Yes}&\lab{No}\\
+\midrule
+One change earlier &32&38\\
+Two changes earlier &32&32\\
+Reverse the letters at the usual start &30&36\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\normalsize
+In Weeks's example the group is the six printed on page 1.
+Its back four are \head{7546} or \head{5764}, so the answer is no.
+
+\sub{Finding the group}
+Use an even row to name each group by its last four bells \(defg\).
+An odd row there has \(edgf\). Call 4 to 7 the high bells.
+The balance rules on page 4 give the following facts.
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item One high bell \(t\) is always in the last pair. Each other bell
+appears once as \(d\) and once as \(e\). The companion of \(t\)
+is 2 three times, and each of the other high bells once.
+\item The six triples \(\{d,f,g\}\) are the same six, with multiplicities,
+as the triples \(\{e,f,g\}\). This follows by counting the back three
+before and after each six and subtracting from the extent.
+\end{itemize}
+
+When the companion is high, neither \(d\) nor \(e\) can be 1 or 3.
+For instance, if \(d=1\), the matching triple would have to use
+\(e=1\) and the very same companion. That companion occurs only once.
+The other cases follow in just the same way.
+
+So of the three groups with a high last pair, one has \(d=2\),
+one has \(e=2\), and one has all four high. Write its first pair
+as \(uk\) and its last pair as \(v,t\) in either order.
+Matching the triples from this group shows that the other two
+first pairs are \(2v\) and \(v2\). Indeed the triple containing \(u,v,t\)
+must be matched using companion \(u\) and \(e=v\). Likewise the one
+containing \(k,v,t\) needs companion \(k\) and \(d=v\).
+
+\sub{Comparing the lists}
+Moving the start one or two changes earlier replaces 2 by 1 in the
+description of the last pairs and the two first pairs above. Only the
+all-high group can be common. On reversal the special bell \(t\) changes,
+so a common last pair must again be high. The new \(v\) differs from
+the old one, ruling out both \(2v\) and \(v2\).
+
+Moving two earlier fixes the high bells. Moving one earlier or reversing
+exchanges 4 with 5 and 6 with 7, and exchanges the two places in each
+pair to get the even label. Thus the all-high group survives exactly in
+the yes column for those two operations. The two omissions from the
+short group survive reversal only. This gives every entry in the table.
+
+To see the renamings explicitly, make the starting row shown on
+page 1 into rounds. Going one earlier exchanges 1 with 2, 4 with
+5 and 6 with 7. Going two earlier cycles 1, 3 and 2. For the reverse,
+go three earlier, exchanging 1 with 3, 4 with 5 and 6 with 7, then
+read the full ringing backwards. Reversing that last \head{3.1.3}
+and each \head{3.1.3.1.3} leaves them unchanged.
+
+\newpage
+\kicker{THE BALANCE RULES}{ANY BOBS-ONLY 5,002}
+\heading{Why one bell stays at the back}
+
+Read the block backwards from the final rounds. The short group
+comes first, starting at \head{1234567}. It begins \head{3.1.3} and
+then takes a plain or bob. There are 833 whole sixes as well.
+All 834 starts are even rows. Each has its own label \(defg\), the
+last four bells of its start. The alternating internal changes
+cycle through the six rows corresponding to a label, so distinct
+whole sixes use distinct labels and none can use \head{4567}.
+
+\sub{Two counts that return to their starting values}
+Write the row as \(abcdefg\). Here are the next starts.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&\lab{Plain}&\lab{Bob}\\
+\midrule
+Ordinary six & \(caebgdf\)&\(caebdfg\)\\
+Short group & \(bceagdf\)&\(bceadfg\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+First, a group takes \(d\) out of the first four and puts \(e\) in.
+Also the old \(d,f,g\) are the new back three in some order. Both
+counts balance over the whole ringing. They balance over all 840
+possible labels too. Subtract the 834 labels used. On the six missing
+ones, the \(d\)'s and \(e\)'s have the same multiplicities, and the
+unordered triples of page 3 match.
+
+Second, give places one to seven the weights
+\(\mathbf{3,2,4,1,0,0,0}\). In an ordinary six the bell in fifths
+gains 4. Each of the front four loses 1. The other two keep their
+weights. On the short group the changes to these gains are
+\(-1,+2,-1\) for bells 1, 2 and 3. For example, 2 goes to lead,
+gaining 1 instead of losing 1.
+
+For a particular bell let \(E\) count the missing labels in which it
+is in fifths, and \(L\) those with it in the last two. Its ordinary
+gain on the missing list is \(4E-(6-E-L)\). All 840 labels would
+give zero gain. The 834 actually rung give zero including the short
+correction. So the ordinary gain on the missing list equals that
+correction. In other words,
+\[
+5E+L=\begin{cases}
+5 &\text{for 1 and 3},\\
+8 &\text{for 2},\\
+6 &\text{for 4, 5, 6 and 7}.
+\end{cases}
+\]
+
+\sub{The one absent from fifths}
+No bell can occur twice in fifths. Six occur once and one is absent.
+This last bell \(t\) is absent from fourths too. It cannot be 2 as
+that would require eight last-pair appearances. Nor can it be 1 or 3.
+That would put it in just five last pairs. The single remaining
+label would have to match its own triples, which is impossible
+since \(d\ne e\).
+
+Thus \(t\) is high and is in the last pair six times. The equation
+now gives three appearances for 2, one for each of the other high
+bells and none for 1 and 3. This proves the rule used on page 3.
+
+\sub{Four named rows are unavoidable}
+With the usual start, a missing row ending in two high bells must
+have 1 and 3 in front among the first three places. After moving
+one or two earlier it must have 2 and 3 there instead. This applies
+to the two missing rows of the short group as well. It rules out
+omitting Whittingtons \head{1275346}, Tittums \head{1526374} and
+Kings \head{7531246} at any start. Backrounds \head{7654321} is safe
+because a missing last pair always includes a high bell. Queens
+\head{1357246} passes the test for a possible omission at the usual
+start. All four examples ring it.
+\end{document}

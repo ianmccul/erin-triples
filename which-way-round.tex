@@ -1,0 +1,349 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,microtype,xcolor,booktabs,fancyhdr}
+\usepackage[scaled=.95]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{1A303F}
+\definecolor{teal}{HTML}{006A67}
+\definecolor{clay}{HTML}{AB431B}
+\definecolor{muted}{HTML}{485F69}
+\definecolor{wash}{HTML}{EDF5F3}
+\definecolor{rustwash}{HTML}{FFF0E7}
+\definecolor{rule}{HTML}{B9CCCC}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Which way round the six?},pdfsubject={Exact parts in bobs-only Erin Triples}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ERIN TRIPLES\quad\textcolor{muted}{/}\quad EXACT PARTS}
+\fancyhead[R]{\sffamily\small\color{muted}28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Which way round the six?}
+\fancyfoot[R]{\sffamily\small\color{teal}\bfseries\thepage\ \textcolor{muted}{/}\ 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5.3pt plus 1pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.065}
+\newcommand{\titleline}[1]{\par{\fontsize{25}{29}\selectfont\bfseries #1\par}\vspace{1pt}}
+\newcommand{\subhead}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\aside}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\other}[1]{\textcolor{clay}{\textbf{#1}}}
+\newcommand{\pno}[1]{\texttt{#1}}
+\newcommand{\pin}[1]{\textsf{\textbf{\color{teal}#1}}\enspace}
+\newcommand{\orig}{https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin}
+\newcommand{\hj}{https://arxiv.org/pdf/1702.02623}
+\newcommand{\rc}[4]{%
+  \node[font=\ttfamily\large,anchor=east,inner sep=0pt] at (#1-.10,#2) {#3};
+  \node[font=\ttfamily\large,anchor=west,inner sep=0pt] at (#1+.10,#2) {#4};}
+\begin{document}
+\color{ink}
+
+\titleline{Which way round the six?}
+
+Simon Gay asks why Claude's proof for five or seven parts stops working
+when we allow singles. Surely a single puts just the same bells into the
+first four places as a plain or a bob?
+
+\textbf{It does.} The difference shows up when we ask which way round
+we have rung the \emph{next} six. Claude keeps track of the average
+of the moving bells in the front four, reading it at each six start.
+For now, just watch the two bells that change places across the line.
+
+\subhead{Try a bob, then try a single instead}
+Start from rounds at a six boundary. Ring \pno{3.1.3.1.3} to reach
+\pno{1325476}. Make the call, then read down either column.
+The thin line marks the edge of the front four. The call at the bottom swaps pairs within the front
+four, so their membership stays the same into the following six.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \path[use as bounding box] (0,0) rectangle (15.6,6.47);
+  \node[font=\sffamily\bfseries] at (4.0,6.05) {Bob\ \ (5)};
+  \node[font=\sffamily\bfseries] at (11.6,6.05) {Single\ \ (567)};
+  \foreach \x in {4.2,11.8} {
+    \draw[rule] (\x,1.35)--(\x,5.56);
+    \fill[wash] (\x-1.52,4.86) rectangle (\x+1.21,5.49);
+    \fill[rustwash] (\x-1.52,1.38) rectangle (\x+1.21,2.01);
+    \draw[rule] (\x,1.38)--(\x,5.49);
+    \draw[teal,very thick,->] (\x-1.95,5.31)--(\x-1.95,1.61);
+  }
+  \rc{4.2}{5.17}{315\key{2}}{\other{4}67}
+  \rc{4.2}{4.47}{1354}{276}
+  \rc{4.2}{3.78}{1532}{467}
+  \rc{4.2}{3.08}{5134}{276}
+  \rc{4.2}{2.39}{5312}{467}
+  \rc{4.2}{1.69}{351\other{4}}{\key{2}76}
+  \rc{11.8}{5.17}{315\key{2}}{\other{4}76}
+  \rc{11.8}{4.47}{1354}{267}
+  \rc{11.8}{3.78}{1532}{476}
+  \rc{11.8}{3.08}{5134}{267}
+  \rc{11.8}{2.39}{5312}{476}
+  \rc{11.8}{1.69}{351\other{4}}{\key{2}67}
+  \foreach \t [count=\i] in {3,1,3,1,3}{
+    \node[font=\sffamily\small,text=muted] at (7.8,5.52-.697*\i) {\t};
+  }
+  \node[font=\sffamily\small,text=teal,anchor=west] at (5.5,5.17) {even};
+  \node[font=\sffamily\small,text=clay,anchor=west] at (13.1,5.17) {odd};
+  \node[font=\sffamily\small,text=clay,anchor=west] at (5.5,1.69) {odd};
+  \node[font=\sffamily\small,text=teal,anchor=west] at (13.1,1.69) {even};
+  \foreach \x in {4,11.6}
+   \node[font=\sffamily\bfseries] at (\x,.64) {\key{2} goes out,\quad \other{4} comes in};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+\textbf{Now read the right column upwards.} The five changes still read
+\pno{3.1.3.1.3}. All six rows are the same as before, but this time
+\other{4 goes out} and \key{2 comes in}. Any change in the average of
+the front four has reversed sign.
+
+\subhead{Why turn just one column round?}
+With rounds even, each swap of neighbours changes the parity of a row.
+The five internal changes and an ordinary plain or bob each make three
+swaps. That gives 18 swaps per six. A single makes only two at the end,
+giving 17. So a single switches the parity of the six starts until the
+next single.
+
+With plains and bobs we can take every six from an even entry. Read the
+left column down and the right one up. The last four bells at these entries
+are \pno{2467} and \pno{4267}. \textbf{Those are a cancelling pair in
+the proof.} A single lets the second six be rung the other way round. The two changes of average can then reinforce
+one another.
+
+\aside{The columns show two alternative continuations. They need not occur
+next to one another in a composition. The same front-four argument works
+for the quick six of Stedman, \pno{1.3.1.3.1}.}
+\newpage
+
+\titleline{One part, two answers}
+Imagine an \key{exact five-part}. Ring the same calling five times straight
+through. At each part end the same five bells move on one step round a
+cycle. The other two keep their names. We must see all 5,040 rows once
+and come round only at the end.
+
+\subhead{The part end says one}
+\begin{minipage}[c]{.69\linewidth}
+Give the moving bells numbers 0 to 4 in their travelling order.
+Use a clock with five marks, so a step on from 4 takes us back to 0.
+
+At each six start take the average of the numbered bells among the
+front four. Ignore the two unnumbered bells. To average three
+numbers, for instance, ask which mark added to itself three times
+gives their sum on this clock.
+\end{minipage}\hfill%
+\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[>=Stealth]
+\foreach \j in {0,1,2,3,4} {
+  \pgfmathsetmacro{\A}{90-72*\j}
+  \draw[->,teal,thick] (\A-14:1.49) arc[start angle=\A-14,delta angle=-44,radius=1.49];
+  \node[fill=wash,text=teal,circle,font=\sffamily\bfseries,minimum size=7.5mm] at (\A:1.49) {\j};
+}
+\node[font=\sffamily\bfseries] at (0,0) {+1};
+\end{tikzpicture}
+\end{minipage}
+
+For example, 0, 1 and 3 add to 4. Their average is 3, since three
+lots of 3 make 9, which is 4 on this clock. After relabelling, the
+numbers become 1, 2 and 4. Their average is now 4. There is always
+a unique answer since 2, 3 and 4 are all coprime to 5.
+
+Every numbered bell goes up one at the part end. The average therefore
+goes up one too. Add up the changes through the first part. Each
+intermediate reading is the finish of one step and the start of the
+next, so it drops out. The total \key{must be one}.
+
+\subhead{The sixes say zero}
+From an even entry, the last four bells name the six. The three
+even rows have those same last four bells, with the front three
+turning. Each gives the same six rows. In a true extent we visit
+each of these $7\times6\times5\times4=840$ sixes once.
+
+Group together the five sixes obtained from one another by the part
+end. No smaller group is possible since only two bells stay fixed.
+The first part visits \textbf{one six from every group}. Otherwise the
+five repeats would miss a group or ring some rows twice.
+
+All five members give the same change of average, since relabelling
+adds one at both ends. Pair each group with the group obtained by
+exchanging fourths and fifths at the start. If the six begins \pno{abcdefg}, the next
+six starts with \pno{a}, \pno{b}, \pno{c} and \pno{e} in front.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \foreach \y/\a/\b/\c in {0/d/e/teal,-.8/e/d/clay} {
+   \node[font=\ttfamily\large] at (1.0,\y) {\a\b fg};
+   \node[font=\sffamily\small,text=muted] at (3.25,\y) {front four};
+   \node[font=\ttfamily\large] at (5.1,\y) {abc\textcolor{\c}{\bfseries\a}};
+   \draw[\c,->,thick] (6.0,\y)--(7.42,\y);
+   \node[font=\ttfamily\large] at (8.36,\y) {abc\textcolor{\c}{\bfseries\b}};
+   \node[anchor=west,text=\c] at (9.78,\y) {\texttt{\a} out,\quad\texttt{\b} in};
+  }
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+Here \pno{abc} means the same three bells in any order. Exchanging
+places works before or after relabelling. The two averages have simply
+changed places, so the changes cancel. Even a group paired with itself
+would contribute zero, the only mark equal to its own negative on an odd
+clock. The total \other{must be zero}.
+
+\textbf{That is the contradiction.} For seven parts use a seven-mark
+clock and number all seven bells. The same argument works throughout.
+
+\aside{Adapted from \href{\orig/exact-parts.md}{Claude's argument of 25 December}.
+Claude pairs groups by reversing the clock labels. Exchanging fourths and
+fifths makes the cancellation visible on the rows themselves.}
+\newpage
+
+\titleline{What if each part comes round?}
+
+Here Simon's distinction matters. The proof on page 2 needs the first
+part to end where the next one starts, with the bells moved on one step.
+If the first part comes back to its own starting row, the change of
+average \textbf{should be zero}. There is no contradiction.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \path[use as bounding box] (0,-.5) rectangle (15.6,4.62);
+  \node[font=\sffamily\bfseries,text=teal] at (3.8,4.26) {One exact five-part};
+  \node[font=\sffamily\bfseries,text=clay] at (11.8,4.26) {Five separate round blocks};
+  \draw[rule] (7.8,0)--(7.8,4.49);
+  \foreach \i in {0,1,2,3,4} {
+    \pgfmathsetmacro{\A}{90-\i*72}
+    \pgfmathtruncatemacro{\numbering}{\i+1}
+    \begin{scope}[shift={(3.8,2.06)}]
+      \draw[->,teal,line width=1.35pt] (\A-4:1.56) arc[start angle=\A-4,delta angle=-60,radius=1.56];
+      \fill[teal] (\A:1.56) circle (.058);
+      \node[font=\sffamily\bfseries,text=teal] at (\A-36:1.14) {\numbering};
+    \end{scope}
+    \begin{scope}[shift={(11.8,2.01)}]
+      \coordinate (loop) at (\A:1.17);
+      \draw[->,clay,line width=1.2pt] ($(loop)+(85:.53)$) arc[start angle=85,delta angle=-325,radius=.53];
+      \node[font=\sffamily\bfseries,text=clay] at (loop) {\numbering};
+    \end{scope}
+  }
+  \node[font=\sffamily\small] at (3.8,-.12) {Join already present at each part end};
+  \node[font=\sffamily\small] at (11.8,-.12) {Would need new joins};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+\subhead{Could we start with five copies and put the joins in later?}
+Suppose a 1,008 comes round and four relabelled copies supply all the
+remaining rows. Put the five copies on top of one another, identifying
+the corresponding sixes. We would see a \emph{single} circuit through
+all 168 groups of sixes. For seven copies of a 720 the circuit would
+pass through 120 groups.
+
+This is precisely what a separate computer search can test. Haythorpe
+and Johnson allowed the part to come round. Their
+\href{\hj\#page=11}{Table 1} reports no such circuit for either
+\textbf{Erin5} or \textbf{Erin7}. In \textbf{Sted5} they found four.
+\href{https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html}{Andrew Johnson}
+explains the difference between finding blocks and joining them.
+
+\subhead{What if we keep the starts and change the calls?}
+A complete Q-set changes three plains to three bobs, or the reverse.
+That cycles three destinations. Think of two successive swaps. Each
+swap joins two circuits or splits one, so the number of circuits changes
+by an even number. An even number of blocks can never become one.
+
+A second calculation allows the calls to break the symmetry. Fix a
+cycle of five or seven bells. Choose one of the three even starts for
+each six, making corresponding choices on its copies. Keep every
+choice for which legal calls can link all the starts in round blocks.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Relabelling & Sets of starts & Even block count & Odd block count\\
+\midrule
+Five-cycle & 793 & 793 & 0\\
+Seven-cycle & 36 & 34 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The parity column is well defined because the only free choices at
+fixed starts are complete Q-sets. Each of the two odd cases forces
+\emph{three entire plain courses} to ring separately. So even allowing
+different Q-sets in different parts cannot give a peal.
+
+\aside{The table is a separate enumeration for bobs-only Erin, reproducible
+with \pno{round\_parts.py} and \pno{start\_symmetry.cpp}. This argument leaves
+open a peal using different starts without the symmetry.}
+\newpage
+
+\titleline{And the other part numbers?}
+
+In an exact peal the parts run straight into one another. Grouping
+them into equal batches keeps the repetition. Six parts, for instance,
+would also make two equal halves. It suffices to check prime numbers
+of parts. The part end permutes seven bells, so the only primes to
+consider are 2, 3, 5 and 7. A repeated calling must line up the six
+boundaries, since fifths or sevenths is made every sixth change.
+
+\subhead{Two parts of Erin}
+Suppose two halves have the same calling. The part end must exchange
+two pairs of bells. It has order two and is even because all sixes
+have an even number of swaps. Pick one exchanged pair, say $X,Y$.
+At each six start score a win for one of them using this rule.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \node[anchor=east,font=\sffamily\small,text=muted] at (1.9,0) {weakest};
+  \foreach \p [count=\i] in {3,1,2,4,5,6,7} {
+    \node[fill=wash,text=teal,circle,minimum size=.89cm,font=\sffamily\bfseries\large] at (\i*1.51+1.08,0) {\p};
+    \ifnum\i<7 \draw[muted,thick,->] (\i*1.51+1.63,0)--(\i*1.51+1.99,0); \fi
+  }
+  \draw[clay,thick,->] (11.65,-.49) to[bend left=34] (8.63,-.49);
+  \node[anchor=west,font=\sffamily\small] at (12.33,0) {strongest};
+  \node[font=\sffamily\small,text=clay] at (10.14,-1.32) {except that fifths beats sevenths};
+\end{tikzpicture}
+\end{center}
+\vspace{-3pt}
+
+The numbers are \emph{places}. The place further right wins, with
+the one exception shown. A bob moves the bells along
+$3\to1\to2\to4\to5\to3$. In the ordinary order the bell in fifths
+drops to the bottom, passing the four bells to its left. The exception
+also reverses the result for the pair in fifths and sevenths and for
+the pair about to occupy those places, fourths and sevenths.
+
+A plain gives the same result as a bob. It just rotates the back three,
+where fifths beats sevenths, sevenths beats sixths and sixths beats
+fifths. All three beat the four in front.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Where $X,Y$ stand when the winner changes & Sixes in the extent\\
+\midrule
+One in the front three, the other in fifths & $2\times5\times4\times3=120$\\
+Fourths and fifths, fourths and sevenths, or fifths and sevenths
+& $3\times2\times5\times4=120$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Count the last four bells of the even entry. In the first line choose
+which bell is fifth and fill three other places. In the second line
+choose the pair of places and its order, then fill the two spare places.
+
+The two halves have the same number of changes of winner, since
+interchanging $X,Y$ preserves this list of cases. Each half has
+$240/2=120$. The same bell therefore wins at both ends of the first
+half. But $X$ and $Y$ have exchanged places. \key{Impossible.}
+
+\subhead{Three parts}
+This case needs a separate result. The
+\href{\hj\#page=11}{computer search by Haythorpe and Johnson}
+excludes it for Erin. That completes the argument about exact parts.
+\textbf{Whether bobs-only Erin can be rung in one true 5,040 remains open.}
+
+\aside{Based on Claude's \href{\orig/two-part.md}{two-part proof}. Examples
+with singles are Nigel J Newton's \href{https://complib.org/composition/23770}{five-part}
+and \href{https://complib.org/composition/23769}{seven-part} 5,040s of Erin.}
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Twelve marks out of 840}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Twelve marks out of 840}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\linespread{1.115}
+\begin{document}
+\color{ink}
+
+\newcommand{\rung}[1]{\texttt{#1}}
+\newcommand{\notice}[1]{{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\stand}[1]{\begin{center}\color{accent}\bfseries\large #1\end{center}}
+\newcommand{\ruleline}{\par\smallskip{\color{accent}\hrule height 0.6pt}\smallskip}
+\newcommand{\given}[1]{{\bfseries\color{copper}#1}}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE RESULT \enspace / \enspace 1 OF 4}
+\heading{Twelve marks out of 840}
+
+{\large Write down the first four bells before every plain or bob of a
+true 5,002. Mark an order if you wrote it an odd number of times.
+Exchange any two disjoint pairs of bells. \key{At least twelve orders
+must change between marked and unmarked.}}
+
+\sub{Try swapping 1 with 3 and 2 with 6}
+Start the usual way, with the first decision at rounds. Between
+decisions ring \rung{3.1.3.1.3}. After the last decision finish with
+\rung{3.1.3}. That gives 834 readings and 840 possible orders.
+
+In Richard Weeks's 5,002 and in the 393-bob arrangement, 344 orders
+occur once and 20 occur three times. There are 364 marks. Below are
+all the differences under this exchange. Each line accounts for two
+of the twelve orders that change.
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}cr@{\hspace{14mm}}cr@{}}
+\toprule
+\lab{ORDER}&\lab{COUNT}&\lab{AFTER THE EXCHANGE}&\lab{COUNT}\\
+\midrule
+\rung{3152}&1&\rung{1356}&2\\
+\rung{3127}&1&\rung{1367}&2\\
+\rung{5341}&1&\rung{5143}&2\\
+\rung{1734}&1&\rung{3714}&2\\
+\rung{7415}&1&\rung{7435}&2\\
+\rung{4573}&0&\rung{4571}&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The same six additions work nineteen ways}
+Add one to each order in the first column. Now the exchange preserves
+every count. So does cycling $1\to2\to6\to3\to4\to1$, keeping 5
+and 7 fixed. These are tests of the counts. The calls themselves are
+free to differ.
+
+There are 5,039 ways to change the names, excluding the identity.
+For an odd permutation, read backwards too. That keeps the comparisons
+on the same stroke. In reverse, replace $abcd$ by $badc$ before
+renaming, since a plain and a bob both have that effect at the front.
+Keep the new names throughout the comparison.
+
+\key{Nineteen} changes of name alter just twelve marks and preserve
+every count after those six additions. Each of the other 5,020
+alters at least \key{210 marks} and at least 218 counts. That gap
+is special to this design. The twelve-mark bound for two swaps
+holds for any true 5,002. It also holds for one swap with reversal.
+\newpage
+
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE MISSING GROUPS \enspace / \enspace 2 OF 4}
+\heading{Which sixes are missing?}
+Take one group for each decision, reading \key{backwards} from the
+row just before it. The first group begins at rounds and goes back
+through the finish. It has four rows. The other 833 groups have
+six each.
+
+\sub{Each group has a label}
+Write $abcdefg$ for a reading in full. In an ordinary group the even
+rows have the same last four bells $defg$, and the odd rows have
+$edgf$. These are precisely the six rows belonging to the label
+$defg$. The short group has label \rung{4567} and uses four of its
+six rows. Truth therefore leaves \key{six labels missing altogether}.
+Write a missing label as an arrow $d\to e$ carrying $fg$.
+
+From $abcdefg$ the next reading backwards is $caebgdf$ or
+$caebdfg$ according to the decision at the end of the step.\par
+\sub{Three rules for the six arrows}
+Let $D_x,E_x,F_x,G_x$ count bell $x$ in the four positions of
+the missing labels. Brackets $[abc]$ mean that $abc,bca,cab$ are
+identified. The three rules are
+\begin{align*}
+D_x&=E_x,\\
+5E_x+F_x+G_x&=6+w_x,\qquad w=(-1,2,-1,0,0,0,0),\\
+\{[dfg]\}&=\{[efg]\}\quad\text{with multiplicity.}
+\end{align*}
+At every step the first four lose $d$ and gain $e$. Also $[dfg]$
+becomes the last three bells in cyclic order at the next reading.
+These changes balance on going round, and on the complete set of
+labels, hence also on the missing ones.
+
+For the middle rule give the seven places weights $3,2,4,1,0,0,0$.
+The ordinary change in a bell's weight is $+4$ in fifths, $-1$ in
+the first four and zero otherwise. At the short step the new front
+is \rung{2351} in place of \rung{3152}, adding $w_x$ to the
+ordinary change. Sum round the block and subtract from the complete
+set of labels.
+
+\sub{A small enumeration}
+Thus $D_x=E_x\le1$. The six arrows permute six letters without a
+fixed point. Choose the omitted letter $t$, the permutation, and
+the carried pairs in either order with the required multiplicities.
+Keep the lists satisfying the cyclic rule.
+
+The letter $t$ cannot be 2, which would need eight appearances.
+For 1 or 3 it would need five. In the cyclic rule keep just
+triples containing $t$. These arrows have the same starts as ends
+after cancelling $fg$, so they are whole cycles. That rules out
+five. Thus $t$ occurs on all six arrows.
+
+The check gives 192 lists. Eight omit \rung{4567}, leaving 184
+at rounds.
+\newpage
+
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{RECOVERING THE LIST \enspace / \enspace 3 OF 4}
+\heading{Three sheets of boxes}
+Make two sheets of 280 boxes and one sheet of 210. For each marked
+order $abcd$, toggle the following boxes. Toggling means switching
+off a box that was on or switching on one that was off.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\lab{FIRST SHEET}&\lab{SECOND SHEET}&\lab{THIRD SHEET, NO ROTATIONS}\\
+\midrule
+$[abc]d$&$[bda]c$&$abc$ and $bda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Think of toggling once per reading. Identical readings cancel
+in pairs. From $abcdefg$ the next reading backwards has front
+$caeb$. This contributes $[abc]e$ on sheet two, and $abc$ as
+its second ordered triple on sheet three. At the short step
+\rung{2351} still gives $[123]5$ on sheet two but contributes
+\rung{312} in place of \rung{123} on sheet three.
+
+\sub{What the sheets tell us}
+On a complete set of labels, every box on each of the first two
+sheets receives three readings. For instance, fixing $[abc]d$
+leaves three even arrangements of the last three bells. For each missing $defg$ take the
+cyclic triple $[abc]$ making $abcdefg$ even. Switch off $[abc]d$
+on sheet one and $[abc]e$ on sheet two. On sheet three only
+\rung{123} and \rung{312} are on. All the ordinary contributions
+there cancel in pairs.
+
+In every list from page 2 the missing labels give six different
+cyclic triples. Match these across sheets one and two to recover
+$d,e$. The even stroke fixes the order of $f,g$. Thus \key{the
+marks determine the six missing labels}.
+
+\sub{No exact match is possible}
+To preserve sheet three, an even renaming must fix 1, 2 and 3.
+Reversing a reading exchanges the two ordered triples and reverses\linebreak[0]
+the last two letters of each. An odd renaming with reversal must send the pair \rung{132} and
+\rung{321} to \rung{123} and \rung{312} in some order. This forces
+1 and 3 to exchange and 2 to stay fixed.
+
+Both must fix the letter $t$ absent from the arrow endpoints.
+Every arrow carries $t$. In every list, following the other carried
+letter from 2 gives $2\to u\to v\to k\to2$, with $t,u,v,k$ the
+four bells above 3. An even match must therefore fix every letter.
+
+Every list has an arrow $1\to3$ or $3\to1$ carrying 2 and $t$.
+Reversal changes $defg$ to $edgf$. Swapping 1 and 3 restores the
+endpoints but leaves the carried pair backwards. No other arrow
+starts there. This rules out an odd match too.
+\newpage
+
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{THE FINITE CHECK \enspace / \enspace 4 OF 4}
+\heading{Can five pairs suffice?}
+A double swap, or a single swap with reversal, returns every order
+to itself when applied twice. Orders therefore stay fixed or move
+in pairs. A pair contributes two discrepancies if one order is
+marked and the other is clear. Otherwise it contributes none.
+
+\sub{Compare the three sheets}
+Cancel the common boxes on the original and renamed sheets.
+Every discrepant pair touches at most two boxes on each of the
+first two sheets and four on the third. A quick count eliminates
+most comparisons.
+
+The rules on page 3 depend only on the front triple at the short
+step. We may move its last four bells by any even renaming. The
+192 lists on page 2 then fall into sixteen sets of twelve, and
+every set has a representative possible at rounds. Test the 21
+single swaps and 105 double swaps on one representative per set.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\lab{RENAMING}&\lab{TESTED}&\lab{TOO MANY BOXES}&\lab{LEFT TO TRY}\\
+\midrule
+One swap with reversal&336&296&40\\
+Two swaps&1,680&1,624&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Finish the remaining 96 comparisons}
+If $a,b,c$ boxes remain on the three sheets, the lower bound on
+the number of further pairs is
+\[
+\max\bigl(\lceil a/2\rceil,\lceil b/2\rceil,\lceil c/4\rceil\bigr).
+\]
+Pick a box still required. Any solution must use a pair that
+touches it an odd number of times. Try each such pair in turn,
+toggle its boxes and repeat. Stop a branch whenever the number
+of boxes left on a sheet requires more pairs than remain.
+
+Even allowing repeated pairs, \key{none of these tests succeeds
+in five pairs}. Hence every comparison of the specified kinds
+changes at least twelve marks. The six pairs on page 1 attain
+the bound for two swaps.
+
+\sub{Check the calculation}
+Run \rung{python3 -B twelve\_marks.py} using Python 3.10 or later
+with assertions enabled. The accompanying files include the
+seven callings and the code for ringing them. No solver or
+extra library is needed.
+
+The checker builds the 192 lists from the balance rules, checks
+the list properties used on page 3, tests all 2,016 comparisons
+and verifies both the twelve differences and the gap on page 1.
+It does not assume that all 184 possible lists occur in true blocks.
+\end{document}

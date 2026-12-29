@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=19mm,top=18mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Which 38 rows were missing?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The missing rows}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\heading}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\noo}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{quiet}#1}}
+\newcommand{\head}[1]{\texttt{#1}}
+\newcommand{\code}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\total}[1]{{\sffamily\small\color{quiet}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\subtotal}[1]{{\sffamily\bfseries\small\color{ink}#1 bobs}}
+\newcommand{\kicker}[2]{\lab{#1}\hfill\lab{#2}\par\smallskip}
+\begin{document}
+\color{ink}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pos}[1]{\textsf{\small\textcolor{quiet}{#1}}}
+
+\newcommand{\vhead}[1]{\textsf{\textcolor{quiet}{\small\bfseries #1}}}
+\newcommand{\hi}[1]{\textcolor{copper}{\bfseries #1}}
+\newcommand{\tally}[4]{\row{#1} & #2 & #3 & #4\\}
+\kicker{ERIN TRIPLES\enspace / \enspace BOBS ONLY}{A TEST AT THE BACK}
+\heading{Which 38 rows were missed?}
+\large
+
+In \href{https://complib.org/composition/124721}{Richard Weeks's 5,002} the
+\key{sixth} is in sixths or sevenths in every missing row. The same
+is true in the 393-bob arrangement. Read its 834 letters backwards,
+keeping the usual start and finish, and it is the \key{seventh}
+instead. Only \row{1325476} and \row{3124567} are missing both ways.
+
+\sub{Watch the second}
+At each call position, including plains, exactly two of the back
+three bells cross. At a plain they are in fifths and sixths.
+At a bob they are in sixths and sevenths. Whenever the second
+is one of these two, count which bell it crosses.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+&\multicolumn{6}{c}{\vhead{Crossings with the second}}\\
+\cmidrule(l){2-7}
+&1&3&4&5&6&7\\
+\midrule
+Weeks and the printed 393 &40&40&40&41&\hi{37}&39\\
+The other 38 &40&40&41&40&39&\hi{37}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The counts against 4, 5, 6 and 7 must be \key{37, 39, 40 and 41}
+in some order in \emph{every} true round 5,002 of bobs-only Erin
+in this position. This includes any new set of omissions. The second
+crosses each of 1 and 3 exactly 40 times at the back.
+
+\sub{Two more tallies give every missing row}
+Use the row \key{immediately before} each plain or bob, beginning
+with rounds. Count how often the second is in sixths. Call that
+number $S$. For $D$, add one if fourths and fifths are occupied
+by \row{13} in that order and subtract one for \row{31}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&$S$&\row{13}&\row{31}&$D$\\
+\midrule
+Weeks and the printed 393&117&20&19&$+1$\\
+The other 38&120&20&19&$+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the four counts against bells 4 to 7, together with $S$ and $D$,
+on page 2. There is no need to save the calling or the order in
+which the crossings came.
+
+\sub{One bell makes a place 120 times}
+At each decision give a point to the bell making sevenths at a
+plain or fifths at a bob. One bell scores \key{120}. Each of the other
+six scores \key{119}. The bell with 120 is the one the second
+crosses 37 times. In the printed 393 it is the sixth, making
+sevenths 59 times and fifths 61 times.
+\sub{A short test just for Weeks's set}
+At the same 834 decisions, count the times 7 crosses out over 4
+in the back three. Also count \row{53} in fourths and fifths
+immediately before a decision. If the totals are \key{21 and 19}
+respectively, the missing rows must be Weeks's. Only one of the
+184 lists on page 4 gives this pair of totals.
+\vfill
+\noo{Throughout, start with a call position at change 1 and finish
+\row{3.1.3}. A plain makes sevenths, a bob makes fifths. Ring
+\row{3.1.3.1.3} between letters. The last call position is change 4,999.}
+
+\newpage
+\kicker{THE RECONSTRUCTION}{SIX GROUPS AND TWO ROWS}
+\heading{From the counts to the rows}
+\normalsize
+
+Set $j=120-S$. It is 0, 1, 2 or 3. Name four bells $t,u,v,k$ by
+how often each crosses the second at the back.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+&\vhead{37 times}&\vhead{39 times}&\vhead{40 times}&\vhead{41 times}\\
+\midrule
+$j=1$ or $3$ & $t$ & $u$ & $v$ & $k$\\
+$j=0$ or $2$ & $t$ & $k$ & $v$ & $u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Write down six strings of four bells}
+Use one line for each $d$ in the table. Write $d$ then $e$. For
+the last two letters write $xt$ if the last column holds, and
+$tx$ otherwise. The three choices for $e$ in the middle of the
+table depend on $D$. If $j$ is 1 or 2 then $D$ must be zero.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}c@{\qquad}ccc@{\qquad}c@{\qquad}l@{}}
+\toprule
+&\multicolumn{3}{c}{\vhead{Second letter $e$}}\\
+\cmidrule(lr){2-4}
+$d$ & $D=-1$ & $D=0$ & $D=+1$ & $x$ & \vhead{Use $xt$ when}\\
+\midrule
+$1$ & $3$ & $3$ & $u$ & $2$ & $j\ge 2$\\
+$3$ & $u$ & $1$ & $1$ & $2$ & $j\ge 2$\\
+$k$ & $1$ & $u$ & $3$ & $2$ & $j$ is odd\\
+$2$ & $v$ & $v$ & $v$ & $u$ & $j$ is even\\
+$u$ & $k$ & $k$ & $k$ & $v$ & $j$ is odd\\
+$v$ & $2$ & $2$ & $2$ & $k$ & $j$ is even\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{For example, take Weeks}
+Here $j=3$ and $D=+1$. The bells $(t,u,v,k)$ are $(6,7,4,5)$.
+Taking the lines in order gives the six strings below. For the other
+version $j=0$, $D=+1$ and $(t,u,v,k)=(7,4,5,6)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& $1$ & $3$ & $k$ & $2$ & $u$ & $v$\\
+\midrule
+Weeks &\row{1726}&\row{3126}&\row{5326}&\row{2467}&\row{7546}&\row{4265}\\
+Other &\row{1472}&\row{3172}&\row{6372}&\row{2547}&\row{4675}&\row{5267}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each string take an even row ending in it. An even row has an
+even number of pairs of bells in reverse order. Ring \row{3.1.3.1.3}
+from it. All six rows, including the start, are missing. For
+\row{1726} they are
+\begin{center}
+\row{3451726}\quad \row{4357162}\quad \row{4531726}\quad
+\row{5437162}\quad \row{5341726}\quad \row{3547162}.
+\end{center}
+Add the two rows \row{1325476} and \row{3124567} to the six sets of
+six. This gives all 38. If a table gives \row{4567}, discard it.
+That class already contains rounds.
+
+\newpage
+\kicker{WHY IT WORKS}{THE SIX ABSENT CLASSES}
+\heading{What the missing rows must look like}
+\normalsize
+Read the ringing backwards from the final rounds. First comes a group
+of four rows starting \row{1234567}, with internal changes \row{3.1.3}.
+Then come 833 complete groups of six, with \row{3.1.3.1.3} inside
+each. Every group ends with a plain or a bob carrying us to the next
+start. These starts are the rows immediately \emph{before} the decisions
+in the forward ringing.
+
+In one class of six the three even rows end in the same $defg$.
+The odd ones end in $edgf$. A row determines its class, and a
+complete group uses it all. The short group therefore leaves
+\row{1325476} and \row{3124567} unused in its own class. Six
+classes are omitted altogether.
+
+\sub{Three balances on the six missing labels}
+Write an absent label $defg$ as an arrow $d\to e$ carrying $fg$.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item At a step between group starts the front four lose $d$ and
+gain $e$. Thus each bell occurs equally often as $d$ and as $e$
+on the used list, hence also on the missing list.
+\item Give places one to seven weights $3,2,4,1,0,0,0$. Over an
+ordinary group the bell in fifths gains four and each of the front
+four loses one. The short group adds $-1,+2,-1$ for bells 1, 2, 3
+respectively. Write this correction as $w$. Over all 840 labels the ordinary changes
+of weight sum to zero. On a label the ordinary change for one bell
+is $-1$, with five added if it is $e$ and one added if it is in $fg$.
+The sum of these changes on the six missing labels must equal $w$.
+So for each bell separately
+\[
+  5\,(\text{times as }e)+(\text{times in }fg)=6+w.
+\]
+\item The next rear three are a cyclic rotation of $dfg$. So the
+cyclic triples $[dfg]$ and $[efg]$ have identical lists, counting
+multiplicities. This holds for all 840 labels and for the used ones,
+so also for the missing six.
+\end{enumerate}
+
+By the equation each bell occurs at most once as $e$. The arrows
+therefore permute six bells. The remaining bell $t$ cannot be 2,
+which would need eight appearances in $fg$. Nor can it be 1 or 3.
+Either would be carried on five arrows. In the triple balance
+keep only triples containing $t$. This keeps the same five arrows on
+both sides, since $t$ is never a head or a tail. Cancel their common
+$fg$ letters. The five heads must be the same set as the five tails,
+forcing the remaining arrow to go to itself.
+
+\key{Thus $t$ is one of 4, 5, 6, 7 and occurs in $fg$ on every
+arrow.} The other carried bells are 2 three times and the three
+bells left over from 4, 5, 6, 7 once each.
+
+\sub{Why one bell scores 120}
+Return to the forward direction. Write the row before a decision
+as $abcdefg$. The suffix of the row before the next decision is
+$f c g e$ after a plain and $e c f g$ after a bob. This holds even
+across rounds. In particular the bob leaves the sixth and seventh
+places unchanged from one decision to the next.
+
+For a given bell count its appearances in sixths before and after
+these steps. Since the bobs leave sixths unchanged, the number of
+plains on which it was $f$ must equal the number on which it was $g$.
+Counting sevenths similarly equates $g$ and $e$ on plains.
+The bell makes a place as $g$ on plains and $e$ on bobs. Its score
+is therefore the number of times it was $e$ over \emph{all} decisions.
+Each bell would occur there 120 times among 840 labels.
+We lose one occurrence for every bell except $t$.
+
+\newpage
+\kicker{WHY IT WORKS}{COUNTING THE CROSSINGS}
+\heading{How the second identifies the four bells}
+\normalsize
+
+\sub{The order of the tails}
+Let $x$ be the extra bell carried with $t$ on the arrow from $d$.
+Call its order positive for $xt$, negative for $tx$. Call $[efg]$
+the target triple of this arrow and $[dfg]$ its source triple. By
+balance match each target to a source. There are two possibilities.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\vhead{Other arrow starts at}&\vhead{Extra bell there}&\vhead{Order}\\
+\midrule
+$e$ & $x$ & Same\\
+$x$ & $e$ & Opposite\\
+\bottomrule
+\end{tabular}
+\end{center}
+A unique extra cannot recur at $e$, so must use the second line. This uses the
+three sources other than 1, 2 and 3. The remaining three targets
+carry 2. To match sources 1 and 3 requires the first line, so both
+these sources carry 2. Write $k$ for the third source carrying 2.
+
+Following each source to its extra now gives
+$2\to u\to v\to k\to 2$ and $1,3\to 2$.
+Indeed a fixed point repeats a bell and a two-cycle among the
+unique extras would make an arrow go to itself. The matches give
+heads $v,k,2$ at $2,u,v$ and alternating signs round the four-cycle.
+The three remaining heads are $1,3,u$. The arrow ending in $u$
+uses the second line, and those ending in 1 and 3 use the first.
+This gives the three columns of page 2. The signs at 1 and 3
+agree, and must agree with that at $k$ unless $k$ goes to $u$.
+
+The number of endings $2t$ is $j=120-S$. These occur only at
+$1,3,k$, so $k$ has positive sign precisely when $j$ is odd,
+and 1 and 3 have positive sign precisely when $j\ge 2$. An absent
+$13$ reduces the $13$ tally by one, and likewise for $31$. This
+explains the choice by $D$.
+
+\sub{Two candidate pairs, one crossing}
+Before a call the back three are $efg$. At a plain $ef$ cross.
+At a bob $fg$ cross. The unused pair in either case occupies
+fourths and sixths just before the \emph{next} call. Therefore
+the number of crossings of any pair is obtained by counting
+\[
+               \text{\key{one for $ef$}}\quad+\quad\text{\key{one for $fg$}}
+                \quad-\quad\text{\key{one for $df$}}
+\]
+over the used labels. The order gives the bell going out first and
+the bell coming in second. All 840 labels would give 20 in each
+direction. Add the two directions for the table. Subtract the contributions
+from the six absent labels on page 2.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\vhead{Paired with 2}&1&3&$t$&$u$&$v$&$k$\\
+\midrule
+$j$ odd &40&40&37&39&40&41\\
+$j$ even&40&40&37&41&40&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the three tails containing 2 contribute three $2t$ pairs.
+Any extra contribution from $ef$ at $v$ cancels the subtraction
+from $df$ at 2, since those arrows have the same sign. That leaves
+$40-3=37$ meetings of the second with $t$.
+
+Of the $24\times 8$ possible
+lists, eight contain \row{4567}. The other 184 have different tallies.
+These are necessary conditions. We do not know which other lists
+can be rung.
+\end{document}
