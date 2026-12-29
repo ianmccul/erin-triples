@@ -169,6 +169,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Symmetry of the integer counts alone](notes/starts/count-sections.md)
 - [Symmetry of the counts without symmetry of the calls](notes/starts/parity-symmetry.md)
 - [Five bells going round and two standing still](notes/starts/five-cycle.md)
+- [Four symmetries at most, even for the odd counts](notes/starts/orbit-sections.md)
 
 ## The ends of the sixes
 

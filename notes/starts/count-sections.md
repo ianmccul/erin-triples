@@ -6,8 +6,8 @@ Can the starts break the symmetry enough to make a peal?
 **A peal could have at most four symmetries of its integer
 counts, including the identity.** The order-six test below
 rules out all eight ways in which a group of that size can act.
-The [parity calculation](parity-symmetry.md) excludes orders
-seven and above even if only the parities are preserved.
+The [calculation with marks alone](orbit-sections.md) now gives the
+same bound even if only the parities are preserved.
 In counting symmetries an odd permutation acts with reversal,
 taking the joint `abcd` to the relabelled `badc`.
 

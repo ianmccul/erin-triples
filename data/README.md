@@ -15,6 +15,7 @@ are separate quantities.
 | What do the 34 patterns record? | [Groups of kinds](count-patterns.tsv) · [All 840 counts](first-four-counts.tsv) | [Counting the first four](../notes/overview/count-patterns.md) |
 | How do the 5,039s vary? | [Twenty starts](5039-twenty.tsv) · [Counts](5039-twenty-counts.tsv) · [Q-sets](5039-qsets.tsv) | [The open extent](../notes/overview/open-extent.md) |
 | Which moves are fixed in a 5,002? | [Common passages](5002-common.tsv) · [Twenty starts](5002-twenty.tsv) · [Omissions](5002-omission-lists.tsv) | [Weeks’s design](../notes/missing-rows/shared-passages.md) |
+| What can have six symmetries of the marks? | [171 witnesses](six-marks.tsv) | [Eight groups of order six](../notes/starts/orbit-sections.md) |
 | Where is the 393 grid? | [Far calls](5002-393-complib.tsv) | [Entry and checks](../notes/overview/weeks-5002.md) |
 
 The other files include certificates, weights, witnesses and search

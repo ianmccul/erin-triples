@@ -110,9 +110,10 @@ test. The node counts include this preliminary work.
 | 71 | 33 | 1,432,180,736 | 5 |
 | 72 | 36 | 11,453,771,776 | 6 |
 
-In particular a hypothetical peal has at most **six** symmetries of
-its parity vector, counting the identity. This does not require it to
-be in parts or to have symmetric integer counts.
+The tests so far leave at most six symmetries of the parity vector.
+The [five-cycle](five-cycle.md) and [eight groups of order six](orbit-sections.md)
+reduce this to **at most four**, counting the identity. Neither result
+requires the calling to be in parts or the integer counts to be symmetric.
 
 The 8,301 labelled known count vectors have distinct joint parities.
 Their stabilizer orders range from 4 to 168. Kind 60 has order 4 and

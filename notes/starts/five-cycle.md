@@ -20,6 +20,8 @@ or the other. No assumption is made about a list of known designs.
 
 These are exhaustive computational results. The two searches use
 the same reduction, by looking at each of the two fixed bells in turn.
+[The order-six calculation](orbit-sections.md) completes the bound
+of four symmetries for the marks of any bobs-only peal.
 
 ## Looking at one fixed bell
 
