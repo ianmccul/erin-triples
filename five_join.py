@@ -1,6 +1,6 @@
 """Combine two 30-cube projections for a close five-cycle at 5,002.
 
-See five_sections.cpp for the projection test. Use run_five.py to merge
+See five-cycle.md and five_sections.cpp for the projection test. Use run_five.py to merge
 the ranges, then five_join.cpp to try the extensions. The 'control'
 command writes just the projections needed to recover the known sample.
 """

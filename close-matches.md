@@ -6,9 +6,10 @@ or the other. Consequently **any other single-block design can have
 at most five**. This is an exhaustive result under a symmetry
 condition. The unrestricted question stays open.
 
-A particular case needs only **one** comparison. If a seven-cycle
-of the bells changes at most twelve marks, that also forces the
-Weeks design or its reverse for a single round 5,002.
+Two cases need only **one** comparison. If either a seven-cycle
+or a [five-cycle](five-cycle.md) of the bells changes at most
+twelve marks, that forces Weeks's design or its reverse for a
+single round 5,002.
 
 Count the first four bells just before each decision and mark an
 order if its count is odd. Use the usual start at rounds and finish

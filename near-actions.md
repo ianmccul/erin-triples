@@ -47,6 +47,8 @@ Add one to each order in the first column. The 840 counts are
 now unchanged by the exchange. These **same six additions** make
 all 19 close comparisons exact, even as integer counts. Among
 them is the five-cycle $1\to2\to6\to3\to4\to1$ fixing 5 and 7.
+[One such five-cycle](five-cycle.md) already suffices to recognise
+the design of a single round 5,002.
 If the integer counts themselves are compared before addition,
 the remaining 5,020 changes of names each disagree on at least
 218 orders.

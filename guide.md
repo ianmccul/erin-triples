@@ -117,8 +117,8 @@ The next nearest changes 210. [Proof](near-actions.md) ·
 [Callings and checker](near-actions.zip)
 The [search for close matches](close-matches.md) shows that any
 different single-block design has at most five of those 5,039
-changes of name within twelve marks. A single close seven-cycle
-already forces Weeks's design or its reverse.
+changes of name within twelve marks. A single close [five-cycle](five-cycle.md)
+or seven-cycle already forces Weeks's design or its reverse.
 
 [Looking for a different design](design-pairs.md) allows each
 ordinary six to come from either of **any two** of the 60 full

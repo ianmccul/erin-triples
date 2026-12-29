@@ -58,7 +58,7 @@ printable account, the PDF follows the title.
 - [From twenty blocks to 391 bobs](qsets.md) · [PDF](qsets.pdf)
 - [Where the twenty passages can come from](sixty-plains.md) · [PDF](sixty-plains.pdf)
 - [Twenty full Q-sets and the two tables they allow](twenty-fronts.md)
-- [Five ways of pairing the bells round the 7th](sixth-place.md)
+- [Five ways of pairing the bells round the 7th](sixth-place.md) · [PDF](sixth-place.pdf)
 - [How close is a 5,039 to a round 5,002?](decision-sets.md) · [PDF](decision-sets.pdf)
 
 ## Which 38 rows are missing
@@ -166,6 +166,7 @@ printable account, the PDF follows the title.
 - [Adding three patterns of odd counts](three-marks.md)
 - [Symmetry of the integer counts alone](count-sections.md)
 - [Symmetry of the counts without symmetry of the calls](parity-symmetry.md)
+- [Five bells going round and two standing still](five-cycle.md)
 
 ## The ends of the sixes
 

@@ -1,4 +1,4 @@
-"""Range driver for five_projection.cpp. Also audit and merge the ranges."""
+"""Run, audit and merge the ranges for five_sections.cpp. See five-cycle.md."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256

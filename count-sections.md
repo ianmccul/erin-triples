@@ -16,6 +16,9 @@ of round blocks.** For a specified five-cycle there are exactly 16
 possible labelled count vectors. Keeping only the symmetry of the
 counts allows **8,606,717,953** different choices of starts. Only
 [793 of these](start-symmetry.md) respect the five-cycle themselves.
+An [independent test](five-cycle.md) finds the very same 16
+tables when only the positions of the odd counts are required
+to go round in fives.
 
 For a specified seven-cycle there are exactly six possible labelled
 count vectors. Two of these allow odd parity, but force three separate

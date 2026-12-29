@@ -86,7 +86,9 @@ for a repeated calling. A [second calculation at a seven-cycle](count-sections.m
 uses just ten front cubes before restoring the full counts. At a
 five-cycle [the corresponding test](count-sections.md#what-the-16-answers-permit)
 on the integer counts has 16 answers and all require even block
-parity. This last test requires equal counts as integers.
+parity. The [two fixed bells calculation](five-cycle.md) now
+shows that preserving just their parities under a five-cycle
+forces exactly the same 16 answers.
 
 The order-eight cases use a shortcut. Fix two bells, either 2 and 3
 or 6 and 7. Keep the 50 front cubes whose front three include at least
