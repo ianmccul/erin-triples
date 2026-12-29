@@ -376,6 +376,11 @@ at 392 and 400 at 393 up to rotation, reversal and renaming. With
 exactly two ordinary singles, 392 is the minimum on these tables.
 [All 510 callings](data/peals-392-393.tsv) · [Complete checks](downloads/two-singles.zip)
 
+[Can the pairs of bells in thirds differ?](notes/singles/different-thirds.md)
+They can. In [two identical 1,452s](callings/2904-different-thirds.txt)
+the pairs are 1 and 2, then 3 and 4. Another 29 round blocks complete
+the extent. At those counts 30 blocks with 422 bobs is best possible.
+
 [Two singles and the number of bobs](pdf/singles-mod3.pdf) gives the
 remainder in a 5,040 of Erin or Stedman from the place of the bell
 that stays put at both singles. [Proof for any number of singles](notes/singles/singles-mod3.md) ·

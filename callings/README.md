@@ -77,6 +77,7 @@ give the full calling with end rows.
 
 - [10,080 with 789 bobs](10080-789.txt) · [Reverse](10080-789-reverse.txt) · [10,004](10004-786.txt)
 - [Saddleton’s 10,080 rearranged](10080-reordered.txt) · [Two open extents](10080-two-paths.txt)
+- [Two identical parts in a 2,904 and 29 other blocks](2904-different-thirds.txt) · [Different pairs in thirds](../notes/singles/different-thirds.md)
 - [Two complementary round blocks](two-covers.txt) · [Four starting rows](four-starts.txt) · [A 4,716 and two 162s](4716-418.txt) · [Why fifths needs three blocks](../fifths.md)
 
 The following files contain blocks or shorter pieces. Some examples

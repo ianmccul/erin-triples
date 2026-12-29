@@ -24,6 +24,7 @@ takes an optional folder of downloaded data.
 | [check_393.py](check_393.py) | The 5,002 and the lower bound on Weeks’s design |
 | [saddleton_pair.py](saddleton_pair.py) | The rearrangement into two open extents |
 | [count_patterns.py](count_patterns.py) | The 34 tables from [Claude’s catalogue](../README.md#reproduction) |
+| [different_thirds.py](different_thirds.py) | [Different pairs in thirds](../notes/singles/different-thirds.md) and the minimum of 30 blocks at those counts |
 | [count_peals.py](count_peals.py) | The [two-single enumeration](../two-singles.md), with C++ |
 
 The programs share imports, so leave them together in this directory.

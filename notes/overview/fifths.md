@@ -157,6 +157,11 @@ at the singles differ, the first list fails that property. Conversely
 if they agree, undoing the singles always works. A new balanced
 table remains possible too.
 
+[An example with the 6th in sixths](../singles/different-thirds.md)
+shows why the hypothesis in step 5 matters. The two pairs in
+thirds are 1 and 2, then 3 and 4. With those counts at least 30
+round blocks are needed.
+
 ### Which bobs-only cover could it have been?
 
 The [fixed-count proof](two-blocks.md#why-the-count-covers-all-34-patterns)

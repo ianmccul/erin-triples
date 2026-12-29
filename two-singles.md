@@ -97,6 +97,12 @@ also gives the same 110 peals at 392 and the same 400 at 393.
 Both searches use the same starting catalogue. Their agreement
 leaves open what might happen on an unknown table.
 
+[Claude also asked](https://github.com/ianmccul/erin-triples/issues/1)
+what happens if the pairs of bells in thirds differ at the singles.
+[They can be disjoint](notes/singles/different-thirds.md) in a cover
+with separate round blocks. The example needs at least **30 blocks**
+at its counts. No bobs-only cover can have those counts.
+
 There are **90** peals at 392 that undo to a 391 by the construction
 above. Restoring all four ordinary calls gives a 192 and a 4,848,
 as it does for all 400 peals at 393. The remaining **20** peals

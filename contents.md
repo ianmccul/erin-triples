@@ -46,6 +46,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 ## What the singles change
 
 - [What two singles tell us about the number of bobs](notes/singles/singles-mod3.md) · [PDF](pdf/singles-mod3.pdf) · [ZIP](downloads/singles-mod3.zip)
+- [Two singles with different pairs of bells in thirds](notes/singles/different-thirds.md) · [All 30 blocks](callings/2904-different-thirds.txt)
 - [A hand proof of the bob counts](notes/singles/bob-clock.md)
 - [Six ways to finish 5,039 of Erin Triples](notes/singles/six-finishes.md) · [PDF](pdf/six-finishes.pdf) · [ZIP](downloads/six-finishes.zip)
 - [How much freedom is there at the end of 5,039?](notes/singles/plain-bob-ends.md) · [PDF](pdf/plain-bob-ends.pdf) · [ZIP](downloads/plain-bob-ends.zip)
