@@ -27,7 +27,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 
 - [A round 5,040 of Erin Triples with 392 bobs and two singles](two-singles.md) · [PDF](peal-392.pdf) · [ZIP](downloads/two-singles.zip)
 - [A 5,002 of Erin Triples with 393 bobs](notes/overview/weeks-5002.md) · [PDF](pdf/5002-393.pdf)
-- [A complete extent in 5,039 changes of Erin Triples](notes/overview/open-extent.md) · [ZIP](downloads/check-394.zip)
+- [A complete extent in 5,039 changes of Erin Triples](notes/overview/open-extent.md) · [PDF](pdf/missing-rounds.pdf) · [ZIP](downloads/check-394.zip)
 - [Where do the 34 patterns come from?](notes/overview/count-patterns.md) · [PDF](pdf/count-patterns.pdf)
 - [Exact parts in bobs-only Erin Triples](notes/overview/exact-parts.md)
 - [Two separate 2,520s of Erin Triples](notes/overview/two-blocks.md)

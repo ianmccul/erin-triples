@@ -6,6 +6,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <map>
 #include <vector>
 #include <utility>
 
@@ -63,14 +64,30 @@ array<array<Integer,2>,841> opened{};
 array<array<Integer,841>,3> chances{};
 Integer openings[3][4]{};
 
+// At fixed starts count words separately for each row that could be
+// renamed to rounds. A double has one possible gap if its calls agree.
+// At a plain triple each unordered pair gives a different gap.
+array<int,200> by_start{};
+std::map<int,int> multiplicity;
+
 void open_words(std::uint64_t cycle, int pattern, int copies, int maximum, int calls) {
-    int d[2]{}, q[2]{};
-    for (int c : {0,1})
-        for (auto [i, j] : doubles[c])
-            d[c] += ((cycle >> i) ^ (cycle >> j)) & 1;
+    int d[2]{}, q[2]{}, gap = 0;
+    for (int c : {0,1}) {
+        for (auto [i, j] : doubles[c]) {
+            int split = ((cycle >> i) ^ (cycle >> j)) & 1;
+            d[c] += split;
+            by_start[gap++] += split;
+        }
+    }
     for (int i = 0; i < 20; ++i) {
         int hits = (cycle >> (3*i)) & 7;
-        if (hits != 0 && hits != 7) q[(pattern >> i) & 1] += 2;
+        if (hits == 0 || hits == 7) continue;
+        int bob = (pattern >> i) & 1;
+        q[bob] += 2;
+        if (!bob) {
+            for (int j = 0; j < 3; ++j)
+                by_start[gap+3*i+j] += ((hits >> j) ^ (hits >> ((j+1)%3))) & 1;
+        }
     }
     assert(q[0] + q[1] > 0);
     assert(2 <= calls && calls < 840);
@@ -158,7 +175,11 @@ void six(int mask, int copies) {
             cin >> i >> j;
             assert(cin && 0 <= i && i < 60 && 0 <= j && j < 60);
         }
+        // Two ends on the same forced path always belong to one block.
+        std::erase_if(cuts, [](auto p) { return p.first == p.second; });
     }
+    assert(doubles[0].size() + doubles[1].size() + 60 == by_start.size());
+    by_start.fill(0);
     int minimum = 60, top = 0, pairs = 0;
     for (int pattern = 0; pattern < (1 << 20); ++pattern) {
         std::uint64_t unseen = (1ULL << 60) - 1;
@@ -197,6 +218,7 @@ void six(int mask, int copies) {
             bobs[calls].add(mask, pattern, copies, 840-maximum, short_bobs);
         }
     }
+    for (int n : by_start) multiplicity[n] += copies;
     cout << "case " << mask << " " << copies << " " << minimum << " "
          << top << " " << pairs << "\n";
 }
@@ -243,6 +265,8 @@ int main() {
         total += copies;
     }
     assert(total == 1024);
+    for (auto [n, count] : multiplicity)
+        cout << "same " << n << " " << count << "\n";
     for (int i = 0; i <= 60; ++i) if (histogram[i])
         cout << "blocks " << i << " " << histogram[i] << " " << longest[i] << "\n";
     for (int i = 0; i <= 420; ++i) lengths[i].print("length", i);

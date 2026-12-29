@@ -57,7 +57,8 @@ Rename that row as rounds. Every row is still there once.
 * **The 34 known tables.** [Where the tables come from](notes/overview/count-patterns.md)
   explains how Claude's 60 kinds of covers give 34 patterns of
   counts at the front four places. None admits a bobs-only 5,040 in
-  one block. [The 97,374,548 open callings](notes/overview/open-extent.md#counting-the-words)
+  one block. [Why all 97,374,548 miss rounds](pdf/missing-rounds.pdf) explains
+  the parity argument. [The count](notes/overview/open-extent.md#counting-the-words)
   and [the minimum of 392 bobs with two singles](two-singles.md)
   are results **within those tables**. Other tables may exist.
 

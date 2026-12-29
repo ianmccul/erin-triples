@@ -5,6 +5,10 @@ Start at rounds at the beginning of a six. Ring the
 `3.1.3.1.3`. The sequence contains every one of the 5,040 rows exactly
 once, including the initial rounds. It finishes at `2143765`.
 
+[97,374,548 ways of missing rounds](../../pdf/missing-rounds.pdf) gives the
+argument on one page. See also [how the callings divide among the
+sets of six starts](#how-many-sets-of-six-starts).
+
 This is a **true, complete, non-round block**. An extent describes
 the set of rows. A round block returns to the initial row. See the
 [CCCBR Framework for Method Ringing, sections D and J](https://framework.cccbr.org.uk/edition2/fundamentals.html).
@@ -390,6 +394,10 @@ choice at a time. Even in this union no vertex reaches more than
 
 ### Counting the words
 
+[One-page explanation](../../pdf/missing-rounds.pdf) ·
+[The 391-bob example](#another-5039-with-33-fewer-bobs) ·
+[Why these are the only three finishes](5039-finish.txt)
+
 It follows that every open extent on these counts is obtained by
 crossing two destinations in a [two-block cover](two-blocks.md).
 Conversely, choose two sources at one joint in different blocks.
@@ -433,11 +441,94 @@ stabilizer have order four.
 These totals are restricted to the known integer counts. The
 endpoint theorem and both consequences above are unrestricted.
 
+## How many sets of six starts?
+
+The distinction is easiest to see in the [391](../../callings/open-5039-391.txt).
+After 191 changes a bob would close a 192. The plain actually rung
+takes us to `1234756`, the start of a 4,848. Its last bob would take
+us back to `1234756`, so we leave it off.
+
+| Before the call | Plain | Bob |
+| --- | --- | --- |
+| `2143657` | `1234567` | `1234675` |
+| `2143576` | `1234756` | `1234567` |
+| `2143765` | `1234675` | `1234756` |
+
+In the 391 we have only the bottom two rows of the table at this
+point in a six. Of the possible successors, `1234675` is four changes
+into a six, at change 3,352. To start the same sixes in round blocks
+we must therefore use two bobs here. To start at rounds and finish
+at `2143765` we must use the plain and leave the last call blank.
+
+With any numbering of the bells, fixing one or two rows on each side
+of this table leaves at most one way of matching them. With all three
+present the only choices are three plains and three bobs. Changing a
+complete Q-set cycles three destinations, the effect of two swaps.
+Each swap joins two blocks or splits one in two. Consequently **every
+arrangement in round blocks on these starts has an even number of
+blocks**. No rearrangement of the calls can give a peal.
+
+The [short check](../../python/same_starts.py) keeps the 840 starts exactly as
+printed and tries all $2^{20}$ settings of the Q-sets. It rings each
+successful calling from rounds and checks every row. There are **182**
+callings, 40 with 391 bobs, 92 with 394 and 50 with 397.
+
+### From one example to the whole count
+
+* With the bells named as rung there are **20,378** different sets of
+  840 starts among the 97,374,548 callings. Each gives between **4**
+  and **22,544** callings from rounds.
+* Allowing bell renaming and reading the sixes backwards leaves **71**
+  sets. In the [two-block census](two-blocks.md#counting-kind-6) the 1,024
+  choices for one labelling fall into 72 classes. Just one needs at
+  least four blocks. Every pair of blocks has at least one usable cut.
+* Recording only how often each ordered front four occurs at a six
+  start leaves **one table**, number 6 of [Claude's 34](count-patterns.md).
+  The search exhausts all 34. Whether there are other tables is open.
+
+To reproduce the first count, keep the cuts separate in the
+[calculation above](#counting-the-words). On a given set of starts a
+possible initial row specifies the gap uniquely. Its predecessor
+is fixed by the forbidden move $F$. Each double with two equal calls
+gives one candidate. Discard pairs of ends on the same forced path, since
+they must be in the same block. This leaves 140 doubles for each of
+the 1,024 choices. Each of the twenty full Q-sets gives three more
+candidates, one for each pair cut when all three are plain.
+
+Of these $1{,}024\times200$ candidates, 1,020 never give a single path.
+The ten even renamings preserving this table act freely on the rest,
+since fixing the initial row fixes every bell. Conversely, two choices
+giving the same starts after renaming the initial row to rounds differ
+by just such a renaming. Hence $(204{,}800-1{,}020)/10=20{,}378$.
+
+### What a peal on different starts would give us
+
+There is an unrestricted conclusion here. A set of starts giving a
+5,039 that finishes at `2143765` can **never** give a bobs-only peal.
+If the [gap can be undone](#when-can-the-gap-be-undone), the resulting
+two blocks give the parity argument above. If it cannot, there is
+no way to match the two ends at that gap in round blocks. This is
+true even for a table yet to be discovered.
+
+Conversely, one bobs-only peal would give **840 different 5,039s**
+that come round at the next change. Start at any six, rename its
+first row to rounds and omit the change just before it. If two
+839-letter callings agreed, so would their omitted calls, since the
+total number of bobs in the peal is fixed. The cyclic calling would
+then have [exact parts](exact-parts.md).
+
+Ringing backwards gives 840 more, since a [reflection of the
+calling](../repetition/call-reflections.md#why-one-mismatch-is-impossible)
+is impossible. A peal with $b$ bobs would thus contribute $2b$
+callings ending at `2143576` and $2(840-b)$ at `2143657`, counting
+reverses separately as above. From the last row we can restore the
+missing call uniquely.
+
 ## Check the calling and counts
 
-The first script uses just the selected calling, with
+The first two scripts use the printed callings alone. Choose from
 [391](../../callings/open-5039-391.txt), [394](../../callings/open-5039-394.txt), [406](../../callings/open-5039-406.txt) or [424](../../callings/open-5039.txt)
-bobs. It checks all 5,040 rows, both possible repeats and the weights.
+bobs for the first script. It checks the rows, repeats and weights.
 For the last three commands use the [pinned data](../block-parity/local-sign.md#reproduce).
 
 ~~~sh
@@ -447,12 +538,15 @@ python3 -B python/open_5039.py --bobs 394
 python3 -B python/open_5039.py --bobs 406
 python3 -B python/open_5039.py --details
 python3 -B python/open_5039.py --rows
+python3 -B python/same_starts.py
 python3 -B python/open_singleton.py "$data"
 g++ -std=c++20 -O3 -march=native cpp/two_blocks.cpp -o /tmp/erin-blocks
 python3 -B python/two_blocks.py "$data" --census --solver /tmp/erin-blocks --save /tmp/erin-spectrum.txt
 ~~~
 
-The `open` lines in the saved table give the number of bobs followed by
-separate totals at doubles and at full joints, for one labelling. The
+The `same` lines give a number of callings and the number of candidate
+initial rows with that count before dividing by ten. The `open` lines
+give the number of bobs followed by separate totals at doubles and
+at full joints, for one labelling. The
 `cuts` and `chance` lines refer to all pairs, equal pairs and 4,860 plus
 180 pairs respectively, numbered 0, 1 and 2.

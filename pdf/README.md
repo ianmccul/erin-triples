@@ -10,6 +10,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 
 - [A round 5,040 of Erin Triples with 392 bobs and two singles](../peal-392.pdf) · [Note](../two-singles.md)
 - [A 5,002 of Erin Triples with 393 bobs](5002-393.pdf) · [Note](../notes/overview/weeks-5002.md)
+- [97,374,548 ways of missing rounds](missing-rounds.pdf) · [Note](../notes/overview/open-extent.md#how-many-sets-of-six-starts)
 - [Where do the 34 patterns come from?](count-patterns.pdf) · [Note](../notes/overview/count-patterns.md)
 - [The same bell in fifths at both singles](fifths.pdf) · [Note](../notes/overview/fifths.md)
 

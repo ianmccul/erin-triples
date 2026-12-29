@@ -276,7 +276,11 @@ They cross two stretches containing 26 and 12 intermediate rows.
 [tables of first-four counts](data/first-four-counts.tsv) or see
 [which kinds share them](data/count-patterns.tsv). Only kind 6 supplies
 a 5,039 among those patterns. It gives **97,374,548** callings
-from rounds. [The count](notes/overview/open-extent.md#counting-the-words)
+from rounds on **20,378 sets of six starts**. Allow for renaming and
+reading backwards and there are just **71**.
+[Why they all miss rounds](pdf/missing-rounds.pdf) ·
+[The count](notes/overview/open-extent.md#counting-the-words) ·
+[What a bobs-only peal would give us](notes/overview/open-extent.md#what-a-peal-on-different-starts-would-give-us)
 
 [Wren’s pentagon in the public peals](notes/pentagon/pentagon-census.md)
 compares the sixes and the actual passages separately. On the table of

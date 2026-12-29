@@ -496,13 +496,16 @@ def verify(case, output):
     """Check the totals, and reconstruct an actual cover at each reported length."""
     cases, blocks_by_count, lengths, bobs = {}, {}, {}, {}
     joined, chances = defaultdict(dict), defaultdict(dict)
-    opened, cuts = {}, {}
+    opened, cuts, same = {}, {}, {}
     check21, halves = [], []
     for line in output.splitlines():
         typ, *fields = line.split()
         key, *v = map(int, fields)
         if typ == "kind21":
             check21.append((key, *v))
+        elif typ == "same":
+            assert key not in same
+            same[key], = v
         elif typ == "open":
             assert key not in opened
             opened[key] = v
@@ -532,6 +535,8 @@ def verify(case, output):
         masks[least, top] += copies
     assert masks == {(2, 810): 902, (2, 808): 121, (4, 390): 1}
     assert cases[363] == [1, 4, 390, 0]
+    paired_classes = sum(pairs > 0 for _, _, _, pairs in cases.values())
+    assert (paired_classes, len(cases)) == (71, 72)
     total = 37_655_176
     assert sum(n*pairs for n, _, _, pairs in cases.values()) == total
     assert sum(n for n, top in blocks_by_count.values()) == 1 << 30
@@ -577,7 +582,19 @@ def verify(case, output):
     assert sum(x for x, _ in opened.values()) == sum(cuts[0][:2])
     assert sum(y for _, y in opened.values()) == cuts[0][2] == cuts[0][3]
     assert sum(map(sum, opened.values())) == 973_745_480
+    # Older saved runs lack the breakdown by initial row.
+    if same:
+        assert sum(same.values()) == 200 * 1024 and same[0] == 1020
+        assert all(n % 10 == 0 for n in same.values())
+        del same[0]
+        assert sum(k*n for k, n in same.items()) == sum(map(sum, opened.values()))
+        assert (min(same), max(same), same[182]) == (4, 22544, 480)
+        assert all(k % 2 == 0 for k in same)
+        print("Distinct sets of six starts from rounds", sum(same.values()) // 10,
+              "with", min(same), "to", max(same), "callings each")
     print("Open 5,039s from rounds", sum(map(sum, opened.values())) // 10)
+    print("Sets of six starts giving two blocks, up to relabelling and reversal",
+          paired_classes, "of", len(cases))
     print("Kind 6, numbers of starts by (minimum blocks, longest block)", dict(masks))
     print("Kind 6, counts and maxima by number of blocks", blocks_by_count)
     print("Two blocks", total, "shorter lengths", len(lengths), "equal", lengths[420][0])
@@ -633,6 +650,8 @@ def main():
                 opt.save.write_text(output, encoding="utf8")
         else:
             output = opt.verify.read_text(encoding="utf8")
+        if opt.solver:
+            assert "same " in output, "Recompile two_blocks.cpp to count each gap separately"
         totals, lengths = verify(case, output)
         if opt.alternate:
             alternate_check(case, opt.alternate, totals, lengths)

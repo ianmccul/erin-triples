@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=17mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{A84421}
+\definecolor{wash}{HTML}{EDF5F3}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. 97,374,548 ways of missing rounds}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\go}[2]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}{#2}}
+\newcommand{\lastrow}{\texttt{\bfseries\color{copper}2143765}}
+\newcommand{\rounds}{\texttt{\bfseries\color{accent}1234567}}
+\begin{document}
+\color{ink}
+\lab{ERIN TRIPLES}\hfill\lab{PLAINS AND BOBS ONLY}\par
+{\fontsize{24}{27}\selectfont\bfseries 97,374,548 ways of missing rounds\par}
+Start from rounds at the beginning of a six. Ring 5,039 changes, using every row
+once including rounds. Why do all the callings we've found end at \lastrow?
+
+\sub{Try the one with 391 bobs}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ every node/.style={inner sep=3pt},
+ r/.style={font=\ttfamily\bfseries\large},
+ routearrow/.style={->,line width=0.95pt},
+ lbl/.style={font=\sffamily\small,inner sep=2pt}]
+\node[r] (a) at (0,0) {\rounds};
+\node[r] (b) at (4.9,0) {2143576};
+\node[r] (c) at (9.6,0) {1234756};
+\node[r] (d) at (14.5,0) {\lastrow};
+\draw[routearrow] (a) -- node[lbl,above=2pt] {191} (b);
+\draw[routearrow,accent] (b) -- node[lbl,above=2pt,font=\sffamily\bfseries] {plain} (c);
+\draw[routearrow] (c) -- node[lbl,above=2pt] {4,847} (d);
+\draw[routearrow,quiet,rounded corners=6pt] (b.south) -- ++(0,-.64) -| (a.south)
+ node[pos=.25,lbl,fill=white] {bob closes the 192};
+\draw[routearrow,quiet,rounded corners=6pt] (d.south) -- ++(0,-.64) -| (c.south)
+ node[pos=.25,lbl,fill=white] {bob closes the 4,848};
+\end{tikzpicture}
+\end{center}
+At \row{2143576} a bob brings us round. A plain takes us into the 4,848 instead.
+At the end a bob would repeat \row{1234756}. A plain would repeat change 3,352.
+
+\sub{Why can't we join the other ends as well?}
+\noindent\begin{minipage}[c]{.48\linewidth}
+\centering\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\lab{Last row}&\lab{Plain}&\lab{Bob}\\
+\midrule
+\row{2143657}&\rounds&\row{1234675}\\
+\row{2143576}&\row{1234756}&\rounds\\
+\lastrow&\row{1234675}&\row{1234756}\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.495\linewidth}
+These are the only three possible finishes.
+Read down the plain and bob columns.
+They give the same three rows shifted round one place.
+To use each once, we need three plains or three bobs.
+\end{minipage}
+
+Fix just two rows on each side and there's at most one way to match them up.
+The same applies with any numbering of the bells. So if we keep the same
+840 six starts, our only freedom in making round blocks is to switch whole Q-sets.
+
+Each switch cycles three ends round, which takes two swaps. Each swap joins
+two blocks or splits one in two. \key{We started with two blocks, so we'll always
+have an even number.}
+
+Keep the join shown above. The twenty complete Q-sets give us 1,048,576 ways
+of calling the remaining sixes. Just \key{182} take us through all 840 sixes from
+rounds. Forty have 391 bobs, 92 have 394 and 50 have 397. None can come round
+at the next change.
+
+\sub{What did we count?}
+Every one of the 97,374,548 comes from two round blocks. Change one call to
+get from the first into the second and leave off the last change. Each pair gives
+between 10 and 136 ways of doing this. We count each distinct calling from
+rounds once, with reverses counted separately.
+
+\par\smallskip
+{\setlength\fboxsep{6pt}\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+\centering
+\begin{tabular}{@{}rl@{}}
+\key{20,378}&sets of 840 six starts, with the bells named as rung\\
+\key{71}&sets if we allow for renaming the bells and ringing backwards\\
+\key{1}&table of how often each front four occurs at a six start
+\end{tabular}
+\end{minipage}}}\par
+
+\sub{What would a bobs-only peal give us?}
+We checked all 34 of Claude's tables. A peal would need a new one.
+It would give \key{840 different 5,039s} that come round at the next change.
+Start at each six in turn, call that row rounds and leave off the last change.
+If two gave the same calling, the omitted call would also be the same and the
+peal would have exact parts.
+
+\vfill
+{\color{accent}\hrule height .65pt}\smallskip
+{\small\sffamily
+\go{peal-392.pdf}{The 391}\hfill
+\go{notes/overview/5039-finish.txt}{Why three finishes?}\hfill
+\go{notes/overview/open-extent.md\#counting-the-words}{Count and checks}\hfill
+\go{notes/overview/exact-parts.md}{Why no exact parts?}\par}
+\end{document}
