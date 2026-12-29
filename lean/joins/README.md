@@ -1,6 +1,6 @@
 # When the starts repeat but the calling need not
 
-See [the argument for ringers](../../joining.md). An exact repeat
+See [the argument for ringers](../../notes/round-blocks/joining.md). An exact repeat
 gives a symmetry of the starts. Requiring just that symmetry lets
 the corresponding calls differ. This calculation rules out **any**
 nonidentity renaming of the bells acting on the set of six starts
@@ -58,7 +58,7 @@ exactly once up to the last change. If `g` is one-to-one and
 The proof for an odd collection with all blocks longer than seven
 sixes is stronger than the statement for a peal. It does not count
 the number of ways of attaining minimum block counts, nor prove
-the numbers in the table in [joining.md](../../joining.md).
+the numbers in the table in [joining.md](../../notes/round-blocks/joining.md).
 
 ## Reproduction
 

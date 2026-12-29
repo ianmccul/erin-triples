@@ -9,6 +9,7 @@
 /complib-mcp/
 /.visuals/
 /1702.02623v2.pdf
+/erin-bobs.pdf
 /kinds60.txt
 .env
 .env.*
@@ -36,4 +37,4 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.log
-!/design-pairs.log
+!/data/design-pairs.log

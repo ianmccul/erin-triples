@@ -1,7 +1,7 @@
 # The hand proofs in Lean 4
 
-[Illustrated explanation](../which-way-round.pdf) ·
-[How singles affect the argument](../singles-and-parts.md) ·
+[Illustrated explanation](../pdf/which-way-round.pdf) ·
+[How singles affect the argument](../notes/exact-parts/singles-and-parts.md) ·
 [The theorem statements](Conclusion.lean)
 
 With just plains and bobs, one true round extent of Erin Triples
@@ -121,5 +121,5 @@ procedures. Small finite checks use ordinary kernel reduction.
 
 The Lean files do not assert that every bobs-only extent is impossible.
 The [three-part search](https://arxiv.org/pdf/1702.02623#page=11)
-and the [separate-block calculation](../singles-and-parts.md#a-part-that-comes-round)
+and the [separate-block calculation](../notes/exact-parts/singles-and-parts.md#a-part-that-comes-round)
 are computational results outside these proofs.

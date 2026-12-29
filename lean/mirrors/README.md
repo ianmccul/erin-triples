@@ -4,7 +4,7 @@
 of a bobs-only 5,040 even when we read it backwards. The result allows
 the calls at corresponding points to differ. It accompanies the
 [forward result](../joins/README.md) and the
-[explanation for ringers](../../joining.md#if-we-read-the-ringing-backwards).
+[explanation for ringers](../../notes/round-blocks/joining.md#if-we-read-the-ringing-backwards).
 
 The five internal changes of an ordinary six send $abcdefg$ to
 $acbedgf$. Thus a reversal followed by a change of bell names $g$
@@ -59,7 +59,7 @@ The first row need not be rounds.
 The argument excludes any **odd** number of complementary round
 blocks with reflected starts in the even convention. There is no
 minimum block length here. The sharper result of
-[at least twenty blocks for the triple interchange](../../mirror-blocks.md)
+[at least twenty blocks for the triple interchange](../../notes/round-blocks/mirror-blocks.md)
 is a separate calculation.
 
 ## Reproduction

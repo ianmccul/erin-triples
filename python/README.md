@@ -1,0 +1,34 @@
+# Python checks and searches
+
+[Erin Triples](../README.md) · [C++ programs](../cpp/README.md) · [Lean proofs](../lean/README.md)
+
+Use Python 3.10 or later and keep assertions enabled. Run the commands
+in the notes from the repository root. For example, to check the two
+linked callings, the 393 and the examples with forty singles, run
+
+~~~sh
+python3 -B python/peal_392.py
+python3 -B python/two_cuts.py
+python3 -B python/check_393.py
+python3 -B python/pentagon_census.py
+python3 -B python/pentagon_cuts.py
+~~~
+
+These checks use the standard library. [The public row comparison](../notes/pentagon/pentagon-census.md#check-the-figures)
+takes an optional folder of downloaded data.
+
+| Start with | What it checks |
+| --- | --- |
+| [peal_392.py](peal_392.py) | The open 391 and the round 392, row by row |
+| [open_5039.py](open_5039.py) | Other open extents |
+| [check_393.py](check_393.py) | The 5,002 and the lower bound on Weeks’s design |
+| [saddleton_pair.py](saddleton_pair.py) | The rearrangement into two open extents |
+| [count_patterns.py](count_patterns.py) | The 34 tables from [Claude’s catalogue](../README.md#reproduction) |
+| [count_peals.py](count_peals.py) | The [two-single enumeration](../two-singles.md), with C++ |
+
+The programs share imports, so leave them together in this directory.
+The supplied examples are in [callings](../callings/README.md) and
+[data](../data/README.md). For an interactive Python session, start
+`PYTHONPATH=python python3` from the root. Some of the larger
+searches use additional libraries or a compiled solver. See the
+[notes by subject](../contents.md) for the commands and assumptions.

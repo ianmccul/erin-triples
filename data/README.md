@@ -1,0 +1,23 @@
+# Tables and search results
+
+[Erin Triples](../README.md) · [Plain-text callings](../callings/README.md) · [Checkers](../python/README.md)
+
+A `.tsv` is a table with tabs between columns. GitHub can display it
+directly. Download the raw file to preserve blank cells in a calling.
+In the tables below the numbers of changes and the numbers of bobs
+are separate quantities.
+
+| Question | Data | Explanation |
+| --- | --- | --- |
+| Which compositions share Wren’s pentagon? | [Complib census](pentagon-census.tsv) · [Passage positions](pentagon-positions.tsv) | [How the rows were compared](../notes/pentagon/pentagon-census.md) |
+| What does cutting all twenty passages cost? | [Four callings](pentagon-cuts.tsv) | [The 40-single minimum](../notes/pentagon/pentagon-cuts.md) |
+| How many peals with two singles? | [Counts](peals-by-bobs.tsv) · [Minimum callings](peals-392-393.tsv) · [Complib examples](two-singles-complib.tsv) | [Two singles](../two-singles.md) |
+| What do the 34 patterns record? | [Groups of kinds](count-patterns.tsv) · [All 840 counts](first-four-counts.tsv) | [Counting the first four](../notes/overview/count-patterns.md) |
+| How do the 5,039s vary? | [Twenty starts](5039-twenty.tsv) · [Counts](5039-twenty-counts.tsv) · [Q-sets](5039-qsets.tsv) | [The open extent](../notes/overview/open-extent.md) |
+| Which moves are fixed in a 5,002? | [Common passages](5002-common.tsv) · [Twenty starts](5002-twenty.tsv) · [Omissions](5002-omission-lists.tsv) | [Weeks’s design](../notes/missing-rows/shared-passages.md) |
+| Where is the 393 grid? | [Far calls](5002-393-complib.tsv) | [Entry and checks](../notes/overview/weeks-5002.md) |
+
+The other files include certificates, weights, witnesses and search
+totals. The [individual notes](../contents.md) give commands for reading
+them. A `.xz` file is compressed. Leave it compressed when using the
+supplied programs unless the note specifies otherwise.

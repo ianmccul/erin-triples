@@ -1,0 +1,137 @@
+# If the halves of a 5,002 differed just once
+
+Compare decisions 1–417 with 418–834. Include the opening plain
+or bob as decision 1. Start at rounds and finish `3.1.3`.
+
+**If the halves differ just once, both `13` and `31` must occur
+exactly 19 times in fourths and fifths immediately before the
+decisions.** In [Weeks's 5,002](../overview/weeks-5002.md) the figures are
+20 and 19. The [other 393](../../callings/5002-reversed.txt) also has 20 and 19.
+
+So a calling just one letter from repeated halves would have to
+miss a **different set of rows** from either of those. In fact
+it must ring at least 12 of Weeks's 38 omissions. The test
+leaves 92 of the 184 candidate lists. Existence remains open.
+
+The number of differences has the parity of the number of bobs.
+Since [exact agreement is impossible](../missing-rows/rotate-calls.md), at
+Weeks's omissions or their reverse there must be at least two
+differences, **at least three with 393 bobs**, whatever the starts
+and joint counts. With the [additional restriction on the
+counts](repeat-distance.md), the exact minimum is 74 over all
+bob counts.
+
+## Two bells on opposite sides of the page
+
+Write one half above the other. Before each letter write the
+positions of the seven bells. One disagreement would force two
+of 4, 5, 6, 7 to **exchange their places all the way down**.
+That means that if the upper row has one of them leading, the
+lower row has the other leading, and likewise for all places.
+
+First see what that would say about the missing rows. Name
+a group by the order `defg` at the back before a decision.
+The [description of the missing groups](../other-designs/near-extent.md#5002)
+uses the following names for the four high bells.
+
+* One bell $t$ lies in the back pair of all six missing labels.
+  Each of $u,v,k$ is there just once. The one wholly high label
+  starts $uk$ and ends in $v,t$ in some order.
+* The labels with $u$ or $k$ in the back pair have them in the
+  **same** place. The label with $v$ there has it in the other
+  place. The active first pairs include $2v,v2,uk$.
+
+Erase all but the two exchanging bells in the back four places.
+Every resulting display occurs equally often with those bells
+interchanged. This holds for the complete set of 840 labels and
+for the 834 used, so also for the six missing labels.
+
+The only possible high pair is therefore $u,k$. We need a label
+starting $ku$ to match the one starting $uk$. That leaves just
+$13$ and $31$ as the remaining first pairs by the balance rules.
+Each pair occurs 20 times in the complete set, so we use each 19
+times. For example Weeks misses the label `7546` but has no missing
+label starting `57`, so this exchange could not work.
+
+## Why there has to be such a pair
+
+Temporarily put `1.3` after the final rounds, making the steps
+uniform. The row goes from `1234567` to $T=$ `3124567`, cycling
+1, 2, 3 and fixing the high bells.
+
+Let $g$ be the renaming taking the first row to the one 417
+decisions later. It takes each upper row to the corresponding
+lower one until the differing decision. From then on the
+renaming is $h$, say. Include the rows reached by the last
+letter in this comparison, so $hg=T$, even if it is the last
+letter that differs. Products act right to left.
+
+A plain and a bob from the same row, both followed by `3.1.3.1.3`,
+differ by cycling just three bells. Thus $g^{-1}h$ and its
+conjugate $hg^{-1}=Tg^{-2}$ are 3-cycles. In particular **$g^2$
+is the product of $T$ and a 3-cycle**, in the appropriate order.
+
+At most one high bell can be fixed by $g$. A fixed high bell is
+also fixed by $h=Tg^{-1}$ and so occurs in fourths an even number
+of times. Of the 120 labels with any one bell in fourths, exactly
+one is missing unless the bell is $t$. Thus $g$ moves at least
+three high bells. Any transposition of two high bells in $g$ also
+occurs in $h$.
+
+Here are all possibilities for the even permutation $g$.
+
+* The identity is excluded. With two transpositions we must have
+  a high pair since at least three high bells move.
+* If $g^2$ is a product of two disjoint transpositions, $g$ has
+  a 4-cycle and a transposition. Two 3-cycles making two
+  transpositions share two letters, so their union consists of
+  1, 2, 3 and one high bell. This is the support of the 4-cycle.
+  The transposition exchanges two high bells.
+* A 5-cycle is impossible. The two 3-cycles would share one
+  letter, so the 5-cycle would move just two high bells.
+  A 7-cycle cannot be obtained at all.
+* If $g^2$ is a single 3-cycle, it involves at most one high
+  bell, since 3-cycles sharing only one letter give a 5-cycle
+  and disjoint ones move six bells. Thus $g$ must also have two
+  transpositions. At least three high bells are available outside
+  its 3-cycle, and both transpositions together use all four
+  remaining bells.
+* If $g^2$ consists of two disjoint 3-cycles, one is $T$. Then
+  $g,h$ act within the group of order nine generated by those
+  cycles. Every orbit on labels has odd size at most nine.
+  The used labels in each orbit must come in pairs, so each
+  orbit needs at least one omission. Six omissions cannot suffice.
+
+This proves the assertion without a computer.
+
+## Counting the possibilities
+
+The [checker](../../python/half_short.py) enumerates the 2,520 even $g$ with
+$h=Tg^{-1}$. There are 274 with $g^{-1}h$ a 3-cycle. Two repeat
+the starting label halfway. For each other $g$ and omission list,
+require the halfway label to be present and each orbit under $g,h$
+to have an even number of used labels.
+
+| Orders of $g,h$ | Pairs of permutations | Including choices of list |
+| --- | ---: | ---: |
+| 2, 4 | 36 | 276 |
+| 4, 2 | 36 | 276 |
+| 4, 4 | 36 | 276 |
+| 6, 6 | 36 | 552 |
+| All | 144 | 1,380 |
+
+Among the 92 remaining lists, 74 have just the two forced
+omissions in common with Weeks, 16 have eight, one has 20
+and one has 26. This gives the bound of 12 rows recovered.
+
+There are 60 cases if we allow even renaming of the high bells
+and reversal, recording the possible initial rows separately.
+In reversing, swap the bells within the two pairs of each label
+and rename `3215476` to rounds. Invert the two maps and exchange
+their order, then apply the same renaming to them by conjugation.
+These operations preserve the test. The first letter compared in
+one direction is the last in the other.
+
+~~~sh
+python3 -B python/half_short.py
+~~~

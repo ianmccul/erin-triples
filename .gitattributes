@@ -1,6 +1,6 @@
 # The blank cells at the right of a calling grid are significant.
 *.tsv text eol=lf whitespace=-blank-at-eol
-5002-393-complib.html text eol=lf whitespace=-blank-at-eol
+callings/5002-393-complib.html text eol=lf whitespace=-blank-at-eol
 *.sh text eol=lf
 *.zip binary
 *.xz binary

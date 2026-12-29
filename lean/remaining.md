@@ -2,7 +2,7 @@
 
 [The hand proofs](README.md) exclude a number of parts divisible
 by two, five or seven. This [additional Lean proof](Remaining.lean)
-takes the next step. The [hand proofs package](../hand-proofs.zip)
+takes the next step. The [hand proofs package](../downloads/hand-proofs.zip)
 contains the original nine Lean modules distributed on 28 December.
 
 **Imagine any exact repeat in a bobs-only extent of Erin Triples.**
@@ -47,13 +47,13 @@ changed. The function `standard3` sends the seven labels to
 The proof uses the same `AllRows`, `Erin` and `RepeatedExtent`
 definitions as the two hand proofs.
 
-The [enumeration of starts](../start-symmetry.md#the-three-part-case)
+The [enumeration of starts](../notes/exact-parts/start-symmetry.md#the-three-part-case)
 is a separate calculation for this relabelling. It allows even starts.
 For this particular permutation the two moving triples can be
 interchanged by the odd permutation `(14)(25)(36)`. It commutes with
 the part end, so either parity of first row is covered by the calculation.
 The calculation rules out a single circuit. The formal theorem above
-does not assume that calculation. [Why three parts fail](../three-parts.pdf)
+does not assume that calculation. [Why three parts fail](../pdf/three-parts.pdf)
 describes the last test. A [further development](three/README.md)
 connects this theorem to a checked search.
 
@@ -65,5 +65,5 @@ sh lean/check-remaining.sh
 ~~~
 
 This compiles and replays the nine modules in the original package and
-the new one. The [original check log](../which-way-round-checks.txt)
+the new one. The [original check log](../data/which-way-round-checks.txt)
 identifies the distributed version by its checksum.

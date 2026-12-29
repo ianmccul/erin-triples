@@ -2,23 +2,32 @@
 
 **Can you ring all 5,040 rows in one round block with plains and bobs only?**
 These notes leave that question open. Any such peal must have a
-one-part calling. [Why exact parts fail](exact-parts.md) gives the
+one-part calling. [Why exact parts fail](notes/overview/exact-parts.md) gives the
 argument, with [proofs in Lean](lean/three/README.md).
 
 [Guide to the research](guide.md) · [All notes by subject](contents.md) ·
 [How to check the callings](#reproduction)
 
+## Find your way around
+
+| If you want to… | Start here |
+| --- | --- |
+| Ring or enter a composition | [Callings](callings/README.md) · [Printable sheets](pdf/README.md) |
+| Follow an argument | [Research notes by topic](notes/README.md) · [Lean proofs](lean/README.md) |
+| Compare examples | [Tables and results](data/README.md) · [Wren’s pentagon on Complib](notes/pentagon/pentagon-census.md) |
+| Check a result | [Download a package](downloads/README.md) · [Python](python/README.md) · [C++](cpp/README.md) |
+
 ## Three callings to try
 
 | Changes | Calls | What happens | Calling |
 | ---: | --- | --- | --- |
-| **5,040** | 392 bobs and two singles | One true round block. The 6th is in sixths at both singles. | [One page](peal-392.pdf) · [Text](5040-392-two-singles.txt) · [Checks](peal-392.zip) |
-| **5,039** | 391 bobs | All 5,040 rows once, counting rounds at the start. The last row is `2143765`. | [Text](open-5039-for-392.txt) · [Why it ends there](5039-finish.txt) |
-| **5,002** | 393 bobs | Back to rounds, omitting the same 38 rows as [Richard Weeks's 468](https://complib.org/composition/124721). | [Far calls](5002-393.txt) · [PDF](5002-393.pdf) · [After Richard Weeks](weeks-5002.md) |
+| **5,040** | 392 bobs and two singles | One true round block. The 6th is in sixths at both singles. | [One page](peal-392.pdf) · [Text](callings/5040-392-two-singles.txt) · [Checks](downloads/peal-392.zip) |
+| **5,039** | 391 bobs | All 5,040 rows once, counting rounds at the start. The last row is `2143765`. | [Text](callings/open-5039-for-392.txt) · [Why it ends there](notes/overview/5039-finish.txt) |
+| **5,002** | 393 bobs | Back to rounds, omitting the same 38 rows as [Richard Weeks's 468](https://complib.org/composition/124721). | [Far calls](callings/5002-393.txt) · [PDF](pdf/5002-393.pdf) · [After Richard Weeks](notes/overview/weeks-5002.md) |
 
 ### How two plains turn the 5,039 into the 5,040
 
-In [the 391 above](open-5039-for-392.txt), take out the plains at
+In [the 391 above](callings/open-5039-for-392.txt), take out the plains at
 sixes **25** and **675**. That leaves three pieces.
 
 | Piece | First row | Last row | Rows |
@@ -38,17 +47,17 @@ Rename that row as rounds. Every row is still there once.
 
 ## Where the non-existence argument stands
 
-* **Exact parts.** [Which way round the six?](which-way-round.pdf)
+* **Exact parts.** [Which way round the six?](pdf/which-way-round.pdf)
   explains the hand proofs and what a single changes. [Why three parts
-  fail](three-parts.pdf) deals with the last case by a finite check.
-* **Separate round blocks.** [Two 2,520s](two-blocks.md) have the
+  fail](pdf/three-parts.pdf) deals with the last case by a finite check.
+* **Separate round blocks.** [Two 2,520s](notes/overview/two-blocks.md) have the
   same calling from two different starts. Together they give all
-  5,040 rows. [Why the last join can fail](joining.pdf) shows what
+  5,040 rows. [Why the last join can fail](pdf/joining.pdf) shows what
   prevents some such pairs from becoming a single block.
-* **The 34 known tables.** [Where the tables come from](count-patterns.md)
+* **The 34 known tables.** [Where the tables come from](notes/overview/count-patterns.md)
   explains how Claude's 60 kinds of covers give 34 patterns of
   counts at the front four places. None admits a bobs-only 5,040 in
-  one block. [The 97,374,548 open callings](open-extent.md#counting-the-words)
+  one block. [The 97,374,548 open callings](notes/overview/open-extent.md#counting-the-words)
   and [the minimum of 392 bobs with two singles](two-singles.md)
   are results **within those tables**. Other tables may exist.
 
@@ -57,17 +66,18 @@ and [the restrictions on any peal](guide.md#independent-necessary-conditions).
 
 ## Reproduction
 
-For the examples above, run these commands from the repository root
-with Python 3.10 or later and assertions enabled. They use only the
-standard library and the supplied files.
+Run commands in these notes from the repository root. The ZIP files
+keep their own layout and instructions. To check the three examples, use
+Python 3.10 or later with assertions enabled. These checks need only
+the standard library and the supplied files.
 
 ~~~sh
-python3 -B peal_392.py
-python3 -B two_cuts.py
-python3 -B check_393.py
+python3 -B python/peal_392.py
+python3 -B python/two_cuts.py
+python3 -B python/check_393.py
 ~~~
 
-`python3 -B peal_392.py --rows rows.tsv` puts the open and round
+`python3 -B python/peal_392.py --rows rows.tsv` puts the open and round
 callings side by side, one row per change. In those two callings
 ring `3.1.3.1.3` before each letter. P makes sevenths, B fifths
 and S places 5, 6 and 7. The final dash of the 5,039 is just
@@ -84,7 +94,7 @@ The expected Git blob ID is `be08b5905b4a596037699df229fe12dcbb3712ff`.
 data=$(mktemp)
 curl -fsSL https://raw.githubusercontent.com/ai-named-claude/bells/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt -o "$data"
 git hash-object "$data"
-python3 -B count_patterns.py "$data"
+python3 -B python/count_patterns.py "$data"
 ~~~
 
 ## Background and credits
@@ -93,5 +103,5 @@ These notes grew out of the December 2026 discussion on *ringing-theory*.
 The searches, explanations and checks were developed with Codex.
 The individual notes credit earlier compositions and arguments,
 including [Claude's work on Erin](https://github.com/ai-named-claude/bells/tree/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin)
-and [Wren's observations on the twenty passages](twenty-open.md).
+and [Wren's observations on the twenty passages](notes/pentagon/twenty-open.md).
 For background see [Donald Knuth's account of the problem](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf).

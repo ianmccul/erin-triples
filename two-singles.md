@@ -1,6 +1,6 @@
 # A round 5,040 of Erin Triples with 392 bobs and two singles
 
-[One-page calling](peal-392.pdf) · [All 840 letters](5040-392-two-singles.txt) · [Open 391](open-5039-for-392.txt) · [Small checking package](peal-392.zip)
+[One-page calling](peal-392.pdf) · [All 840 letters](callings/5040-392-two-singles.txt) · [Open 391](callings/open-5039-for-392.txt) · [Small checking package](downloads/peal-392.zip)
 
 **Two plains in a 5,039 give way to a bob and two singles.** In this
 peal the 6th is in sixths at both singles. There are 394 calls in all.
@@ -9,7 +9,7 @@ has 393 bobs and two singles, with the 6th in sevenths at both singles.
 
 ## The three pieces
 
-Take [this particular 391](open-5039-for-392.txt) and cut at the
+Take [this particular 391](callings/open-5039-for-392.txt) and cut at the
 plains at sixes 25 and 675. The pieces include the rows at both ends.
 
 | Piece | First row | Last row | Rows | Bobs |
@@ -39,7 +39,7 @@ The three pieces have 24, 649 and 164 internal letters. Together they
 use every row once. In the peal the first single takes `2143765` to
 `1234765` at change 3,900. The new bob takes `1234675` to `2143657`
 at change 4,890. The second single takes `2143567` to rounds at 5,040.
-[Check from the letters](peal_392.py).
+[Check from the letters](python/peal_392.py).
 
 ## Which 391s work?
 
@@ -55,13 +55,13 @@ If the second comes first, the middle piece runs from `2143675`
 to `1234657`. The bob closes that piece on its own. The two singles
 join the outside pieces into a second round block.
 
-The [earlier 391](open-5039-391.txt) illustrates the second case.
+The [earlier 391](callings/open-5039-391.txt) illustrates the second case.
 Its plains come at 59 and 344 in the wrong order. The bob gives
 a separate 1,710, leaving 3,330 with the singles. The [391 on
-the handout](open-5039-for-392.txt) is pair 123, join `L52/9`, in
-[the list of joins](four-joins.tsv).
+the handout](callings/open-5039-for-392.txt) is pair 123, join `L52/9`, in
+[the list of joins](data/four-joins.tsv).
 
-[Trying this on all 1,520 known 391s](two_cuts.py) gives 180 with
+[Trying this on all 1,520 known 391s](python/two_cuts.py) gives 180 with
 the plains in the right order, 820 with them reversed and 520 with
 neither plain at a six-end. Here a calling and its reverse count
 separately. The 180 give 90 distinct peals up to renaming, rotation
@@ -70,7 +70,7 @@ and reversal. Each was checked against the list below.
 ## What is known about the minimum?
 
 **With exactly two ordinary singles, 392 is the minimum number of bobs
-on the [34 known tables](count-patterns.md).** Each table records how
+on the [34 known tables](notes/overview/count-patterns.md).** Each table records how
 often each ordered front four occurs when the sixes are read from their
 even ends. The only one producing a peal with two singles is the
 table of Claude's kind 6, the same as for the known 5,039s. We have
@@ -87,9 +87,9 @@ number of bobs increases by threes in each nonempty line.
 | Sevenths | 393 to 474 | 4,431,282 | 400 |
 | Total | | 10,023,942 | |
 
-[Counts by bobs and fully bobbed Q-sets](peals-by-bobs.tsv) ·
-[All 110 and 400 minimum callings](peals-392-393.tsv) ·
-[Programs and checks](two-singles.zip)
+[Counts by bobs and fully bobbed Q-sets](data/peals-by-bobs.tsv) ·
+[All 110 and 400 minimum callings](data/peals-392-393.tsv) ·
+[Programs and checks](downloads/two-singles.zip)
 
 There are **90** peals at 392 that undo to a 391 by the construction
 above. Restoring all four ordinary calls gives a 192 and a 4,848,
@@ -99,6 +99,10 @@ and a 1,290. No single 5,039 results from undoing either join on
 its own in these twenty.
 
 ## The public examples
+
+[Wren’s pentagon](notes/pentagon/pentagon-census.md) gives another comparison.
+All the two-single peals counted here retain nineteen of the twenty
+passages. [How the singles cut the twentieth](notes/pentagon/pentagon-cuts.md)
 
 In the public Complib search on 29 December 2026 UTC there were
 89 entries with the exact title *5040 Erin Triples*. Reading the rows
@@ -121,8 +125,8 @@ Johnson's 393 is number 191 in the list of minimum callings, counting
 from one after the heading. Start reading his letters just after
 the single at change 5,035. The other single is now at six 808.
 
-[Comparison by change number](two-singles-complib.tsv) ·
-[Check the public rows](complib_singles.py)
+[Comparison by change number](data/two-singles-complib.tsv) ·
+[Check the public rows](python/complib_singles.py)
 
 ## Why these 34 tables reduce to one
 
@@ -136,9 +140,9 @@ even ends, the other two odd ends. Removing the singles gives two
 paths. Read them both from even to odd.
 
 At each of the two singles the fronts are of the form `abcd` and
-`badc`. The [back-three argument](singles-mod3.md) shows that the
+`badc`. The [back-three argument](notes/singles/singles-mod3.md) shows that the
 same three bells are at the back at both singles, with two of them
-interchanged. And the [count of bells in thirds](fifths.md#undoing-the-singles)
+interchanged. And the [count of bells in thirds](notes/overview/fifths.md#undoing-the-singles)
 shows that on any of the 34 tables the two singles have the very
 same pair of fronts. This step matters. A general new table need
 not have that property.
@@ -157,8 +161,8 @@ what the two provisional connections are.
 F is a bookkeeping device only. The actual peal rings two ordinary
 singles. The provisional connections close the paths into one or
 two circuits. For P and B these circuits are already ordinary
-round blocks. The [verified minima of the 60 kinds](two-blocks.md#why-the-count-covers-all-34-patterns)
-therefore leave only kind 6. [Fifths](fifths.md) fails even there.
+round blocks. The [verified minima of the 60 kinds](notes/overview/two-blocks.md#why-the-count-covers-all-34-patterns)
+therefore leave only kind 6. [Fifths](notes/overview/fifths.md) fails even there.
 
 ### Why F only costs one more cut per front
 
@@ -173,7 +177,7 @@ changes the number of circuits by exactly one.
 
 If neither F is at a singleton joint, we have restored an ordinary
 cover in at most four blocks. This leaves just kinds 6 and 21. The
-[full census](two-blocks.md#why-the-count-covers-all-34-patterns)
+[full census](notes/overview/two-blocks.md#why-the-count-covers-all-34-patterns)
 checks all fillings of each table, including ones far from the example
 that gave the table its name.
 
@@ -193,14 +197,14 @@ once. Across one representative of each of the 34 tables, there are
 a singleton. Of these, 5,302 have the four ends individually available
 in the local choices.
 
-In the [seventy groups](count-patterns.md), keep just choices that
+In the [seventy groups](notes/overview/count-patterns.md), keep just choices that
 include the stipulated ends. At every remaining singleton insist
 that the source and target match legally. At an affected double,
 once the two stipulated ends are removed, insist on a legal match
 of the other two. Repeatedly remove a choice if another group has
 no compatible choice. We can also try a choice provisionally and
 remove it if that empties any list. In all 5,302 cases some list
-empties. Thus this exception gives no peal. [Code](singles_tables.py)
+empties. Thus this exception gives no peal. [Code](python/singles_tables.py)
 
 ## The five cases on kind 6
 
@@ -211,7 +215,7 @@ all starts are compulsory. Require all the remaining ends at those
 two joints to be matched with plains or bobs.
 
 There are 100 possible placements. The 20 symmetries of the table
-take them into five sets of 20. In the [check](count_peals.py) all
+take them into five sets of 20. In the [check](python/count_peals.py) all
 the images are constructed explicitly. We show one representative
 of each. Each entry in the two middle columns gives the two rows
 connected by a single. The names in the table are those of the
@@ -227,7 +231,7 @@ open 391 used on this page.
 
 Cases 1 and 3 always leave a separate 30 of five bobs. In cases 4
 and 5 the singles undo to two plains. The price of the least
-two-block cover on this table is [393 bobs](qsets.md#why-nine-and-why-391).
+two-block cover on this table is [393 bobs](notes/pentagon/qsets.md#why-nine-and-why-391).
 The following argument deals with case 2.
 
 ### Why 392 is the minimum in case 2
@@ -265,7 +269,7 @@ singles. **The saving is one bob.**
 Together the lower bound is **360 + 27 + 6 − 1 = 392**. The
 [one-page example](peal-392.pdf) attains it. The checks of the
 two halves and the 192s are in `lower_bound` in
-[count_peals.py](count_peals.py).
+[count_peals.py](python/count_peals.py).
 
 ### How the count was made
 
@@ -276,7 +280,7 @@ Follow all the forced calls, recording which free decision or loose
 end is reached next. Discard any case with a separate forced circuit.
 
 Try all choices of plain or bob on the remaining Q-sets. The
-[enumerator](count_peals.cpp) omits settings that would immediately
+[enumerator](cpp/count_peals.cpp) omits settings that would immediately
 close a circuit of one or two free decisions. From the two even
 ends at the singles follow both paths. They form one peal exactly
 when they use every six, since the two even ends are joined by
@@ -302,10 +306,10 @@ then the count on kind 6. The latter also rings the 510 callings in
 the two minimum lists individually.
 
 ~~~sh
-python3 -B peal_392.py --rows rows.tsv
-python3 -B two_cuts.py
-g++ -O3 -std=c++20 count_peals.cpp -o peals
-python3 -B count_peals.py --solver ./peals
+python3 -B python/peal_392.py --rows rows.tsv
+python3 -B python/two_cuts.py
+g++ -O3 -std=c++20 cpp/count_peals.cpp -o peals
+python3 -B python/count_peals.py --solver ./peals
 ~~~
 
 The 34-table test needs the original 60 examples. The checker
@@ -313,7 +317,7 @@ verifies the pinned file's SHA-256 digest.
 
 ~~~sh
 curl -fsSL https://raw.githubusercontent.com/ai-named-claude/bells/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt -o kinds60.txt
-python3 -B singles_tables.py kinds60.txt --solver ./peals
+python3 -B python/singles_tables.py kinds60.txt --solver ./peals
 ~~~
 
 For the optional comparison obtain the numbered pages of the
@@ -321,5 +325,5 @@ For the optional comparison obtain the numbered pages of the
 as `q1.json`, `q2.json` and so on, in a separate folder. In the
 same folder put the public rows of the exact-title matches, for
 example [66636rows.json](https://api.complib.org/composition/66636/rows).
-Run `python3 -B complib_singles.py FOLDER`. Use `--rescan` if the
+Run `python3 -B python/complib_singles.py FOLDER`. Use `--rescan` if the
 public list has changed.

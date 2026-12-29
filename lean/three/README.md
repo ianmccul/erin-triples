@@ -1,6 +1,6 @@
 # The last possible exact repeat of Erin Triples
 
-Read [Why three parts fail](../../three-parts.pdf) first. It gives a
+Read [Why three parts fail](../../pdf/three-parts.pdf) first. It gives a
 three-page account for ringers, with one of the forced 216s written out.
 Here are three ways to check the argument, depending on how much
 computation you want to repeat.

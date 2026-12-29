@@ -1,0 +1,16 @@
+# The twenty passages and the 192s
+
+[Erin Triples](../../README.md) · [Notes by subject](../../contents.md) · [Guide](../../guide.md) · [All topics](../README.md)
+
+Recognising the twenty passages in the sixes and the calling.
+
+- [The twenty passages in 5,039 of Erin Triples](twenty-open.md) · [PDF](../../pdf/twenty-open.pdf) · [ZIP](../../downloads/twenty-open.zip)
+- [Six bobs give back Wren's pentagon](six-bobs.md) · [PDF](../../pdf/six-bobs.pdf) · [ZIP](../../downloads/check-394.zip)
+- [Ten of Philip Saddleton's groups](back-three.md) · [PDF](../../pdf/back-three.pdf) · [ZIP](../../downloads/back-three.zip)
+- [From twenty blocks to 391 bobs](qsets.md) · [PDF](../../pdf/qsets.pdf) · [ZIP](../../downloads/check-394.zip)
+- [Where the twenty passages can come from](sixty-plains.md) · [PDF](../../pdf/sixty-plains.pdf) · [ZIP](../../downloads/sixty-plains.zip)
+- [Twenty full Q-sets and the two tables they allow](twenty-fronts.md)
+- [Five ways of pairing the bells round the 7th](sixth-place.md) · [PDF](../../pdf/sixth-place.pdf) · [ZIP](../../downloads/sixth-place.zip)
+- [How close is a 5,039 to a round 5,002?](decision-sets.md) · [PDF](../../pdf/decision-sets.pdf) · [ZIP](../../downloads/decision-sets.zip)
+- [Where does Wren’s pentagon turn up on Complib?](pentagon-census.md)
+- [How many singles break all twenty passages?](pentagon-cuts.md)
