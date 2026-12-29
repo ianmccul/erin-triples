@@ -10,7 +10,7 @@ for **each of seventy groups of twelve sixes separately**, following
 [a question about Erin from Robert Bennett](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2012-June/023760.html).
 The grouping works even without a complete Q-set.
 
-Wren asked how to give the rows scores so a bob scores one more than a
+[Wren asked](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027369.html) how to give the rows scores so a bob scores one more than a
 plain and the gain at a plain depends only on the six. Here is a choice
 that works. It also tells us where the extra bob must fall in a 5,039.
 At 5,002 it gives a short proof of divisibility without classifying the

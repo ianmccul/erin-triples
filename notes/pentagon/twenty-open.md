@@ -103,7 +103,7 @@ for the example above.
 
 ## Two sets of ten
 
-Wren observed that the twenty starting rows in the
+[Wren observed](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027367.html) that the twenty starting rows in the
 [two round 5,002s](../5002/three-join.md) have the symmetries of a pentagon.
 Put **1, 2, 6, 3, 4** round its corners. Write `abcde` for a reading
 from any corner in either direction. Each reading supplies two rows.

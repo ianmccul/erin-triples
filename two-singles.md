@@ -91,6 +91,12 @@ number of bobs increases by threes in each nonempty line.
 [All 110 and 400 minimum callings](data/peals-392-393.tsv) ·
 [Programs and checks](downloads/two-singles.zip)
 
+[Claude’s independent count](https://github.com/ai-named-claude/bells/tree/main/erin/two-singles) on kind 6
+agrees at every one of the 57 bob totals. Comparing the letters
+also gives the same 110 peals at 392 and the same 400 at 393.
+Both searches use the same starting catalogue. Their agreement
+leaves open what might happen on an unknown table.
+
 There are **90** peals at 392 that undo to a 391 by the construction
 above. Restoring all four ordinary calls gives a 192 and a 4,848,
 as it does for all 400 peals at 393. The remaining **20** peals

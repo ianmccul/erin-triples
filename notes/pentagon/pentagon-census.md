@@ -1,5 +1,6 @@
 # Where does Wren’s pentagon turn up on Complib?
 
+[Wren’s original observation](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027367.html) ·
 [Every entry](../../data/pentagon-census.tsv) · [Where the passages start](../../data/pentagon-positions.tsv) ·
 [Recheck the rows](../../python/pentagon_census.py)
 

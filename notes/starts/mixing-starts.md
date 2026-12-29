@@ -118,8 +118,8 @@ from two known families.
 ## Reproduce
 
 Use the [pinned input](../block-parity/local-sign.md#reproduce), Python 3.10 or later
-and a C++20 compiler with assertions enabled. The printed callings
-in this directory supply the short-block data. For parallel runs the
+and a C++20 compiler with assertions enabled. The [printed callings](../../callings/README.md#round-5002s)
+supply the short-block data. For parallel runs the
 last two arguments `--first i --last j` restrict the second kind
 number to the specified inclusive interval.
 

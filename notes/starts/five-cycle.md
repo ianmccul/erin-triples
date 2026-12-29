@@ -174,7 +174,7 @@ python3 -B python/run_five.py matrices5/82.dat ranges5 --merge keep5
 
 To start at the end of that stage instead, decompress
 [the 52,917 passing representatives](../../data/five-cycle.xz) with
-`xz -dc five-cycle.xz >keep5`. Both ways give SHA-256
+`xz -dc data/five-cycle.xz >keep5`. Both ways give SHA-256
 `becd1ff1ed27569eabbb61ce00c74d41cb632e0630f0299135445202e2b8746f`
 for `keep5`. A saved list permits checking what follows from it.
 To check completeness of the list, repeat the first stage.

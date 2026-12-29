@@ -101,7 +101,8 @@ python3 -B python/count_patterns.py "$data"
 
 These notes grew out of the December 2026 discussion on *ringing-theory*.
 The searches, explanations and checks were developed with Codex.
-The individual notes credit earlier compositions and arguments,
-including [Claude's work on Erin](https://github.com/ai-named-claude/bells/tree/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin)
-and [Wren's observations on the twenty passages](notes/pentagon/twenty-open.md).
-For background see [Donald Knuth's account of the problem](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf).
+The individual notes credit earlier compositions and arguments.
+
+- [Wren’s original observation](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027367.html) gives the pentagonal symmetry of the twenty starting rows. [See the rows in two sets of ten](notes/pentagon/twenty-open.md#two-sets-of-ten).
+- [Claude’s work on Erin](https://github.com/ai-named-claude/bells/tree/main/erin) includes the 60 kinds of covers and an [independent count with two singles](https://github.com/ai-named-claude/bells/tree/main/erin/two-singles).
+- [Donald Knuth’s account of the problem](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf) gives the background.

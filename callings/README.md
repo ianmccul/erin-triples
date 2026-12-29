@@ -19,6 +19,7 @@ each letter. P makes sevenths, B fifths and S places 5, 6 and 7.
 | [350](5040-350-forty-singles.txt) | 40 | [Change four of those sixes](../notes/pentagon/pentagon-cuts.md) |
 
 [All 510 callings at the two minima](../data/peals-392-393.tsv) ·
+[Examples with four, six and forty singles](../data/pentagon-cuts.tsv) ·
 [Which Complib peals share the design?](../notes/pentagon/pentagon-census.md)
 
 ## Open 5,039s
@@ -32,19 +33,61 @@ the five internal changes for the last dash. Expect `2143765`.
 
 ## Round 5,002s
 
-These begin with a decision at rounds. Follow the start and finish
-instructions printed with each calling.
+The usual start has a decision at rounds. Some examples move it by
+one, two or three changes. Follow the instructions on each sheet.
 
 - [393 after Richard Weeks](5002-393.txt) · [Complib grid](../data/5002-393-complib.tsv) · [Note for the entry](5002-393-note.txt)
 - [Another 393](5002-second-393.txt) · [The reverse direction](5002-reversed.txt) · [Which rows are omitted?](../notes/missing-rows/different-5002.md)
 - [393](5002-shared-393.txt) and [447](5002-shared-447.txt) differing at every changeable link · [Comparison](../notes/missing-rows/shared-passages.md)
-- [From two 2,520s](../notes/5002/splice-5002.md) · [From three blocks](../notes/5002/three-join.md) · [Other ways of joining](../notes/5002/README.md)
+- [Seven examples as strings of P and B](5002-openings.txt), including Richard Weeks’s original 468
+
+### Following Richard Weeks
+
+The [course-end comparison](../notes/5002/course-prefix.md) gives the
+fewest bobs needed when retaining a specified opening. The files below
+give the full calling with end rows.
+
+| What the calling retains | Bobs |
+| --- | --- |
+| The end of course 25 | [393](5002-course25-393.txt) |
+| First 101 decisions | [414](5002-weeks-414.txt) |
+| First 104 decisions | [417](5002-weeks-417.txt) |
+| First 122 decisions | [423](5002-weeks-423.txt) |
+| First 301 decisions | [456](5002-weeks-456.txt) |
+| First 397 decisions | [465](5002-weeks-465.txt) |
+
+### Changing the start or the omissions
+
+- Move the first plain to [change 2](5002-earlier.txt), [change 3](5002-two-earlier.txt) or [change 4](round-5002.txt). [Compare the omissions](../notes/missing-rows/omission-lists.md).
+- Recover 36 rows with [393](5002-other-393.txt) or [468](5002-other-468.txt) bobs. [How to tell the two sets apart](../notes/missing-rows/opening-calls.md).
+- Move 46 bobs in a 420 from [A](5002-420-a.txt) to [B](5002-420-b.txt). [Three possible middles](5002-46.txt) · [Two other pairs](5002-passages.txt) · [Why 46](../notes/missing-rows/move46.md).
+- Keep the same 38 omissions and [move 16 bobs in a 396](5002-pair-396.txt). [The two Q-sets](../notes/round-blocks/two-switches.md).
+
+### Making a 5,002 from other callings
+
+| Starting material | Letters | Explanation |
+| --- | --- | --- |
+| Two halves | [405](5002-halves-405.txt) · [423](5002-halves-423.txt) | [Joining two 2,520s](../notes/5002/splice-5002.md) |
+| Five-part blocks of 1,260 and 3,780 | [462](5002-five-462.txt) · [Reverse](5002-five-462-reversed.txt) | [The joins](../notes/5002/splice-5002.md) |
+| [Three blocks](three-blocks.txt) and [two sources](two-sources.txt) | [393](5002-393.txt) · [462](5002-sources-462.txt) · [Thirteen joins](source-joins.txt) | [Two identical 1,080s](../notes/5002/three-join.md) |
+| An open 5,039 | [393](5002-match-393.txt) | [Matching decisions](../notes/pentagon/decision-sets.md) |
+| Saddleton’s 10,080 | [462](5002-from-xy-462.txt) · [465](5002-from-xy-465.txt) | [Following XY](../notes/5002/from-xy.md) |
 
 ## Two extents and separate blocks
 
 - [10,080 with 789 bobs](10080-789.txt) · [Reverse](10080-789-reverse.txt) · [10,004](10004-786.txt)
 - [Saddleton’s 10,080 rearranged](10080-reordered.txt) · [Two open extents](10080-two-paths.txt)
-- [Two complementary round blocks](two-covers.txt) · [Four starting rows](four-starts.txt) · [A 4,716 and two 162s](4716-418.txt)
+- [Two complementary round blocks](two-covers.txt) · [Four starting rows](four-starts.txt) · [A 4,716 and two 162s](4716-418.txt) · [Why fifths needs three blocks](../fifths.md)
 
-For the distinction between a cover and a single round block, see
-[the separate blocks and joins](../notes/round-blocks/README.md).
+The following files contain blocks or shorter pieces. Some examples
+need more than one starting row. The linked notes give the instructions.
+
+| Letters | Explanation |
+| --- | --- |
+| [Six choices of each half](six-halves.txt) | [Different ways to divide the rows](../notes/round-blocks/row-partitions.md) |
+| [Five-part pairs](five-part-pairs.txt) | [Two periods](../notes/round-blocks/two-periods.md) |
+| [Examples with two repeats](suffix-examples.txt) | [Symmetry of the rows](../notes/round-blocks/suffix-symmetry.md) |
+| [Reversed callings](reverse-calls.txt) | [Runs](../notes/repetition/reverse-runs.md) · [Halves](../notes/round-blocks/reverse-halves.md) |
+| [Four blocks](sixty-plains.txt) · [Sources](sixty-sources.txt) | [Sixty plains and the twenty passages](../notes/pentagon/sixty-plains.md) |
+| [Two other covers of 5,002](other-designs.txt) · [Full covers used to make them](mark-seeds.txt) | [Other designs](../notes/5002/other-designs.md) |
+| [5,004 in 39 blocks](odd-5004.txt) | [The five-pair sign](../notes/other-designs/near-sign.md) |

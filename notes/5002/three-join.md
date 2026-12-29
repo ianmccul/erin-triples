@@ -1,6 +1,7 @@
 # One 2,842 and the same 1,080 twice
 
 [Four-page note with the letters and joins](../../pdf/three-join.pdf) ·
+[Letters for the separate blocks](../../callings/three-blocks.txt) ·
 [The 393](../../callings/5002-393.txt) · [The 462](../../callings/5002-sources-462.txt) ·
 [Complib grid for the 462](../../data/5002-sources-462.tsv) ·
 [Callings and checks](../../downloads/three-join.zip)

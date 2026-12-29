@@ -220,7 +220,7 @@ orbit-counting lemma now gives $(42,140+10)/10=4,215$.
 
 ## The same 840 starts for 312, 314 and 316
 
-Wren observed that the same starts can serve for each possible place
+[Wren observed](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027375.html) that the same starts can serve for each possible place
 of the fixed bell. Here is an example using kind 19 that needs no
 catalogue. Take each of the following five blocks under the 24 even
 renamings fixing 7 and permuting the **pairs** `14`, `23` and `56` as
