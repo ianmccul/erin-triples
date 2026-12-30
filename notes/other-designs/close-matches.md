@@ -11,7 +11,7 @@ or a [five-cycle](../starts/five-cycle.md) of the bells changes at most
 twelve marks, that forces Weeks's design or its reverse for a
 single round 5,002.
 
-Count the first four bells just before each decision and mark an
+Count the first four bells just before each calling position and mark an
 order if its count is odd. Use the usual start at rounds and finish
 with `3.1.3`. A close match means that a permutation of the names
 changes at most twelve of the 840 marks. An odd permutation must

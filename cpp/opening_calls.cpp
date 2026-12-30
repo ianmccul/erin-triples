@@ -65,7 +65,7 @@ struct Reference {
 Reference references[2];
 int start, dest[n][2], call[n], contracted[60][2], next_free[60], total;
 
-// A course of fourteen decisions has a 14-bit code. A generation
+// A course of fourteen calling positions has a 14-bit code. A generation
 // number means only the 59 full courses seen in this word are counted.
 // Count the last course of eight as one further type.
 struct Choice {
@@ -121,7 +121,7 @@ struct Split {
     }
 };
 
-// Replay the decisions on the individual rows, independently of the
+// Replay the calls on the individual rows, independently of the
 // enumeration by switches. See the four possible joins in splice-5002.md.
 // The two with a closing plain have their first calls at 1734652 (bob)
 // and 1734526 (plain) respectively. Check which of these is present.

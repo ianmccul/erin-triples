@@ -201,7 +201,7 @@ def main():
         p.error('Specify a name from 5002-openings.txt and a length between 1 and 834')
     own = refs[a.name]
     if a.free and (a.name != '468' or not 165 <= a.length < 834):
-        p.error('For --free keep 165 to 833 decisions of Weeks')
+        p.error('For --free keep 165 to 833 calling positions of Weeks')
     words = census(own[:a.length], None if a.free else refs['468'])
     assert own in words
     if a.name == '468':

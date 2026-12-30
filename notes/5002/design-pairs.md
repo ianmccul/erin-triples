@@ -10,7 +10,7 @@ the same underlying design.
 Use the following test of that statement. Put rounds immediately
 before the first plain or bob, with `3.1.3` at the end. Count
 the occurrences of each order of the first four bells just before
-each of the 834 decisions. Keep also the 38 omitted rows. Do the
+each of the 834 calling positions. Keep also the 38 omitted rows. Do the
 same in the opposite direction by reading the letters in reverse.
 
 Every single round block found so far has the counts and omissions

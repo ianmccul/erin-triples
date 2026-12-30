@@ -1,7 +1,7 @@
 """Check two 5,002 covers, their minimum numbers of blocks and the failed restoration.
 
 Uses Python 3.10 or later with other-designs.txt and mark-seeds.txt.
-Keep assertions enabled. The callings start with a decision.
+Keep assertions enabled. The callings start with a call.
 """
 from collections import Counter, defaultdict
 from itertools import permutations, product
@@ -457,7 +457,7 @@ def restore(c):
 
 
 def full_cover(records):
-    """Ring all rows of a full cover with a decision at change one."""
+    """Ring all rows of a full cover with a calling position at change one."""
     seen=set()
     counts=Counter()
     for start,w in records:
@@ -483,8 +483,8 @@ def odd_three(common):
     assert set(parents)=={'X','Y'} and [len(parents[k]) for k in 'XY']==[50,50]
     X=full_cover(parents['X'])
     Y=full_cover(parents['Y'])
-    # Reverse each actual block at the first decision and swap 2 and 6.
-    # The starting row in reverse is the old row just after that decision.
+    # Reverse each actual block at the first call and swap 2 and 6.
+    # The starting row in reverse is the old row just after that call.
     t=str.maketrans('26','62')
     Z=full_cover([(change(r,'7' if w[0]=='P' else '5').translate(t),w[0]+w[:0:-1])
                   for r,w in parents['Y']])

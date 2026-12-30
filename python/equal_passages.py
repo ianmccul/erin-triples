@@ -23,7 +23,7 @@ def examples():
         fields = {}
         for section in parts[6*i+1:6*i+6]:
             row, *lines = section.splitlines()
-            name, size, _, bobs, _ = row.rsplit(maxsplit=4)
+            name, size, _, _, bobs, _ = row.rsplit(maxsplit=5)
             w = ''.join(''.join(lines).split())
             assert (len(w), w.count('B')) == (int(size), int(bobs))
             fields[name.strip()] = w

@@ -20,7 +20,7 @@ one, the bob at the join.
 The five corners of Wren's pentagon are `1 2 6 3 4` in order. The
 other two bells are 5 and 7. On renaming the starting row to
 rounds, rename these bells too. In the 424-call 5,039 for instance
-they become **4 and 6**. At 5,002 we start with the first decision
+they become **4 and 6**. At 5,002 we start with the first calling position
 at rounds. In this direction the short group is at the end.
 
 ## The odd bob in the 394
@@ -48,14 +48,14 @@ three orders. In the 393-call 5,002 each of the thirty orders occurs
 [Saddleton's groups of twelve](../singles/bob-clock.md#exactly-where-the-extra-bob-is)
 are usually named by the bells in fourths, sixths and sevenths at
 the start of a six, taken in cyclic order. At the row before the
-decision the same three bells are in fifths, sevenths and sixths.
+calling position the same three bells are in fifths, sevenths and sixths.
 Thus a group can equally well be named by the **reverse** cyclic
 order of the last three bells before the call. We use that order
 throughout the table.
 
 There are ten groups containing 5 and 7, two for each remaining
 bell. Allow the gap at the end of a 5,039 as one of the 840
-decisions. For a given first four in order, up to three rows are
+calling positions. For a given first four in order, up to three rows are
 possible just before the call. The last three bells come in the
 three cyclic orders. If all three calls are bobs we count one
 fully bobbed Q-set.
@@ -151,9 +151,9 @@ last change would give such a 5,039.
 
 ### Checking the converse
 
-Rename so that the rows before decisions are even. The names of
+Rename so that the rows before calling positions are even. The names of
 the two remaining bells can be assigned in either order to obtain
-this parity. The 840 decisions have distinct ordered back fours.
+this parity. The 840 calling positions have distinct ordered back fours.
 The [weight argument](qsets.md#the-twenty-exits) shows that even
 at the gap the usual front must be respected.
 
@@ -203,14 +203,14 @@ and share `bd`, impossible in that collection. If `g` is 7, read
 the internal changes backwards and use the pairings at the other
 end of the six. They are `ab ce df` and `de ab cf`, sharing `ab`.
 At 5,002 the pre-call rows with 7 in sevenths are a subset of those
-in the longer family. The last decision before the short finish is
+in the longer family. The last calling position before the short finish is
 forced plain, so no double bob is lost across the short group.
 
 Conversely there are forty runs of four bobs in the twenty Us
 before the join. Each keeps its ordered pair at the back, giving
 three BBs. The list of forty pairs contains every ordered pair
 on 1 to 6 once, and those containing 5 twice. At most one of
-the 300 internal decisions of the Us is altered by the join. Even
+the 300 internal calls of the Us is altered by the join. Even
 deleting one letter of a run of four leaves two consecutive bobs
 on one side of the cut. All thirty pairs still occur.
 

@@ -1,6 +1,6 @@
-"""How many actual decisions of a 5,002 can be kept in each known 5,039?
+"""How many actual calls of a 5,002 can be kept in each known 5,039?
 
-We count one match for a row immediately before a decision and the
+We count one match for a row immediately before a calling position and the
 letter made from it, after ONE common renaming. Order is free.
 See decision-sets.md and decision_score.cpp.
 """
@@ -305,7 +305,7 @@ def restore(s,t,cut):
 
 
 def score_individually(rows,w,loss,pats,jobs,qs,perms):
-    """Compare actual decisions. No distance transform or gap prices."""
+    """Compare actual calls. No distance transform or gap prices."""
     letters=dict(zip(rows,w))
     goal=834-loss
     move_goal=834-min(16,loss if loss!=15 else 16)
@@ -446,7 +446,7 @@ def audit(report,raw,details,write):
     hist={int(t.split()[0]):int(t.split()[-1]) for t in lines[1:-1]}
     assert set(hist)==set(range(391,479,3))
     assert all(sum(bobs[i,b] for i in totals)==n for b,n in hist.items())
-    print('Best decisions',sorted(totals.items(),reverse=True))
+    print('Best calling positions',sorted(totals.items(),reverse=True))
     print('Best changes',sorted((b,sum(joint[x,b] for x in totals)) for b in {q for x,q in joint}))
     table(totals,bobs,'Bobs',write,'decision-counts.tsv')
     table(totals,joint,'Best changes',write,'decision-steps.tsv')

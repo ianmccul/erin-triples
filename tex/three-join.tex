@@ -75,7 +75,7 @@ range. The three new plains occupy the gaps between the pieces.
 \begin{center}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}rl@{\qquad}r@{}}
-\lab{Decisions}&\lab{Read}&\lab{Letters}\\ \midrule
+\lab{Calling positions}&\lab{Read}&\lab{Letters}\\ \midrule
 1--443 & $X$ 1--443 &443\\
 444 & \p &1\\
 445--623 & $Y$ 2--180 &179\\
@@ -121,7 +121,7 @@ with a bob and once with a plain.
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}rrlll@{}}
-\lab{Decision}&\lab{Change}&\lab{Before the call}&\lab{Following a bob}&\lab{Following a plain}\\\midrule
+\lab{Calling position}&\lab{Change}&\lab{Before the call}&\lab{Following a bob}&\lab{Following a plain}\\\midrule
 444 &2,659 &\row{6321745}&\row{3167245} &\key{\row{3164257}}\\
 624 &3,739 &\row{6321457}&\row{3164257} &\key{\row{3165274}}\\
 804 &4,819 &\row{6321574}&\row{3165274} &\key{\row{3167245}}\\ \bottomrule
@@ -143,7 +143,7 @@ start of each but omitting its repeat. They give one round block with
 \sub{Is this a different design?}
 It is another construction of the printed 393. The 38 rows left
 out and the counts of all 840 orders of the front four at the
-decisions agree with
+calling positions agree with
 \href{https://complib.org/composition/124721}{Richard Weeks's 468}.
 It remains open whether another design gives a single round 5,002.
 \newpage
@@ -189,7 +189,7 @@ is a single 5,002 with $157+154+154-3=\text{\key{462}}$ bobs.
 \begin{center}
 \large $U$ 1--160\enspace \p\enspace $V$ 2--141, $V$\enspace \p\enspace $W$ 2--141, $W$\enspace \p\enspace $U$ 162--270
 \end{center}
-The three plains are decisions 161, 443 and 725. Follow the
+The three plains are calling positions 161, 443 and 725. Follow the
 instructions at the foot of page 1.
 
 \sub{Thirteen possible joins}
@@ -204,7 +204,7 @@ All thirteen leave out precisely the 38 rows of Weeks's 5,002.
 \newpage
 
 \kicker{WHERE THE SECOND CALLING COMES FROM}{TWO FULL COVERS}
-\heading{Borrowing 831 of the 834 decisions}
+\heading{Borrowing 831 of the 834 calls}
 Take two complete sets of the 5,040 rows, each in several round
 blocks. The first, A, has 50 blocks. The second, B, has 28. They
 are based on kinds 4 and 5 of
@@ -215,7 +215,7 @@ Neither is the family used in the two-block construction of Weeks's
 \sub{A recipe for the 462 on page 3}
 The file \texttt{two-sources.txt} gives a head and calling for
 each block. In each line below take the indicated number of
-successive plain or bob decisions, starting at the specified letter.
+successive calls, starting at the specified letter.
 Wrap to letter 1 as needed. At each change of source the head must
 already be the printed row. There is no renaming. The three
 highlighted plains are the only steps which occur in neither source.
@@ -253,8 +253,8 @@ highlighted plains are the only steps which occur in neither source.
 \end{tabular}
 \end{center}
 
-The recipe takes \key{454 decisions from A} and \key{377 from B}.
-Some steps occur in both sources. Decision 834 is the last plain,
+The recipe takes \key{454 calls from A} and \key{377 from B}.
+Some steps occur in both sources. Calling position 834 is the last plain,
 followed by \texttt{3.1.3}. The accompanying \texttt{three\_blocks.py}
 checks the two full covers, both constructions, and each of the
 thirteen possible joins directly from the place notation.

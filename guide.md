@@ -63,7 +63,7 @@ exactly 32. [Look up a row](data/5002-row-check.tsv) · [Callings and checks](do
 [A second 393 with 31 different courses](callings/5002-second-393.txt) also
 recovers 36 of Weeks's omissions. It takes a different route after
 423 letters of the reversed calling. [Which 38 were left out?](notes/missing-rows/opening-calls.md)
-shows how the fifth decision settles it within these two families.
+shows how the fifth calling position settles it within these two families.
 Changing [up to 44 letters](notes/other-designs/letter-distance.md) of either the printed
 393 or Weeks's original never gives another true round 5,002, even
 allowing any omissions or total number of bobs.
@@ -141,13 +141,13 @@ of the four reference callings can give a third list of omissions.
 [Keep the first seven courses of Weeks](pdf/course-prefix.pdf) and there
 are **21,218 true finishes**, all missing exactly the same 38 rows.
 [414 bobs](callings/5002-weeks-414.txt) is the minimum with this opening.
-Keep 302 decisions and there are just two finishes, with 465 and 468 bobs.
+Keep 302 calling positions and there are just two finishes, with 465 and 468 bobs.
 [How to count them](notes/5002/course-prefix.md) · [Checking package](downloads/course-prefix.zip)
 
 [Move 46 bobs, recover 36 rows](pdf/move46.pdf) puts [two 420s](callings/5002-46.txt)
 side by side. With both ends fixed there are just three possible middles,
 the same three on either side. [Two 414s](callings/5002-passages.txt) keep 614
-consecutive decisions. [Scope of the records](notes/missing-rows/move46.md) ·
+consecutive calling positions. [Scope of the records](notes/missing-rows/move46.md) ·
 [Callings and checks](downloads/move46.zip)
 
 [Can we cut the calling elsewhere?](pdf/rotate-calls.pdf) proves that
@@ -330,7 +330,7 @@ and order free.
 strips shared by the 391 and 394. [The same 250 pairs](data/four-joins.tsv)
 of a 192 and a 4,848 supply all 1,520 known 391s and all 1,000
 394s with twenty intact passages. Every known 5,039 shares at least
-**818 of the 834 decisions** with some round 5,002, allowing one
+**818 of the 834 calling positions** with some round 5,002, allowing one
 renaming. Match the same plain or bob at the same row, in any
 order. [Why 833 is the limit](notes/pentagon/decision-sets.md#why-833-is-the-most-possible) ·
 [Example 393](callings/5002-match-393.txt) · [Compare the rows](data/decision-rows.tsv) ·

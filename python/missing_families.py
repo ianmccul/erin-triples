@@ -1,6 +1,6 @@
 """Compare literal omissions and equivalence under changes of names.
 
-Use the usual start immediately before a decision. Include the 160 tables
+Use the usual start immediately before a calling position. Include the 160 tables
 checked so far as well as all 184 lists allowed by the omission equations.
 """
 from collections import Counter

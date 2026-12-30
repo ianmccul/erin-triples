@@ -47,7 +47,7 @@ Rows missing in both
 ## The six that decides it
 
 The following rule starts from **any** true bobs-only 5,002 with
-the first decision at change one. Pages 3 and 4 of the
+the first calling position at change one. Pages 3 and 4 of the
 [note](../../pdf/music-5002.pdf) give a hand proof.
 
 Just one wholly missing group has 1, 2 and 3 at the front in
@@ -148,7 +148,7 @@ fewer than ten times give the whole list. [All four cases](odd-places.md)
 
 ## Reproduce the tables
 
-The [program](../../python/music_5002.py) verifies the 834 decisions and rings
+The [program](../../python/music_5002.py) verifies the 834 calling positions and rings
 each example from rounds. It checks that the 5,002 changes reach
 5,002 different rows ending at rounds, then compares the direct
 music count with subtraction from the extent. The optional Weeks

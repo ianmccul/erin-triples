@@ -98,7 +98,7 @@ ac = 1.4.8.11.12
 ad = 2.4.7.12.13
 ae = 3.5 (8)
 
-One letter per call position, in the same order as above.
+One letter per calling position, in the same order as above.
 P is 7. B is 5. Ring 3.1.3.1.3 between letters, then 3.1.3 after the last.
 
 PBPBBBBPBP BPBBBBPPPB BBBPBPBPBB BBPBPBPPBP BPBPPPBPPB PPPPBBPPPP

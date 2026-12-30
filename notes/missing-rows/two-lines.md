@@ -30,7 +30,7 @@ printed 393 makes fifths at these 58 bobs.
 This list alone identifies **both the calling and the bell** among
 all [2,670,882 callings with Weeks's counts and omissions](../overview/weeks-5002.md)
 and all their [reverses](different-5002.md). Use the usual start
-with the first call position at the first change and finish `3.1.3`.
+with the first calling position at the first change and finish `3.1.3`.
 
 We do not have to tell the checker the total number of bobs, the
 number of intervening plains, or which way we are reading the
@@ -45,7 +45,7 @@ effective.
 | All 834 positions, including plains | 15, 20, 25, 30, 43, 56, 69, 74, 91, 96 |
 
 The second version can be read off the treble's line alone. At a
-call position a bell stays in fifths only when there is a bob.
+calling position a bell stays in fifths only when there is a bob.
 Thus two different callings in this collection must give **all
 seven bells different work**. For the first version the ringer
 also needs to hear and count the bobs.

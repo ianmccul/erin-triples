@@ -125,7 +125,7 @@ on each side respectively.
 
 Use a little-endian machine and allow at least 300 MB of temporary disk
 space. The binary has 14 little-endian 64-bit words per calling.
-Decision 1 is the low bit and a set bit means a bob. Retain assertions.
+Calling position 1 is the low bit and a set bit means a bob. Retain assertions.
 The dump program enumerates the family. Reading the log checks
 the 406 supplied records by ringing their witnesses. It does not
 repeat the many trillions of comparisons.

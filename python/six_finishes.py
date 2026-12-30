@@ -19,7 +19,7 @@ PN = dict(P='7', B='5', S='567')
 WEIGHTS = (3, 2, 4, 1, 0, 0, 0)
 RESULTS = {'2143657': 'P', '2143576': 'B', '2143567': 'S',
            '2143765': '-', '2143675': '-', '2143756': '-'}
-# Number all decisions from one. The columns give the reversal point,
+# Number all calling positions from one. The columns give the reversal point,
 # the first block length in sixes, its closing call and the two cut
 # positions for singles, both numbered in the original full word.
 PLANS = {

@@ -1,7 +1,7 @@
 """Andrew Johnson's 23087, its four blocks and a two-single variant.
 
 Source for the column entries https://complib.org/composition/23087
-Number the decisions from 1, beginning with the change at rounds.
+Number the calling positions from 1, beginning with the change at rounds.
 Run with Python 3.10+. See fifths.md.
 """
 from collections import Counter
@@ -27,7 +27,7 @@ def johnson():
     """Replay the printed peal in the published bell names."""
     word = PART * 10
     assert Counter(word) == {'P': 420, 'B': 390, 'S': 30}
-    # Rounds is immediately before the first decision. Move one
+    # Rounds is immediately before the first calling position. Move one
     # change forward to start a whole six and ring the first call last.
     start = change(BELLS, CALL[word[0]])
     out = list(ring(start, word[1:]+word[:1]))

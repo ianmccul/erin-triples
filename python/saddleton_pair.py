@@ -23,7 +23,7 @@ STEM = {
     'U':'PBBBBPBPBPBBBBP',
     'V':'PPBBPBPBPBBBBPBPBPBBBBPBPBPPBBPBPPPPBBBBP',
 }
-# Last decision indexed by the present unit and the next.
+# Last call indexed by the present unit and the next.
 JOINS = {'CU':'B', 'CV':'P', 'UC':'B', 'UU':'P', 'VC':'P', 'VV':'B'}
 PLANS = [
     'VVVVVCVCUU CVVCUUCVCU UCVCUCUUCU  UUCUUCVCUU CVCUUCVCVV VVVCVCUUCV',
@@ -47,7 +47,7 @@ def notation(word):
 
 
 def entrance(p, t):
-    """First row, immediately after the decision closing the preceding unit."""
+    """First row, immediately after the call closing the preceding unit."""
     a,b,c,d,e = p
     return a+c+b+e+{'C':d+'76', 'U':'6'+d+'7', 'V':'76'+d}[t]
 
@@ -119,7 +119,7 @@ def check_pentagon():
 
 def original(bodies, source):
     w,r=full(ORIGINAL)
-    # The published start immediately precedes the first decision.
+    # The published start immediately precedes the first calling position.
     r=rotate(r,5)
     assert r[0]==r[5040]==R and w.count('B')==930
     assert (w+w).index(w,1)==1680
@@ -193,7 +193,7 @@ def possibilities():
 
 def passage_order(seq,p):
     # Each unit in the 60-term circuit is unique when labelled by its
-    # ten possible positions, type and actual decision at the exit.
+    # ten possible positions, type and actual call at the exit.
     return [(v,JOINS[t+u]) for v,t,u in zip(names(seq,p),seq,seq[1:]+seq[:1])]
 
 
@@ -368,7 +368,7 @@ def far(word):
 
 def callings():
     w,r=full(PLANS[0])
-    # Rounds immediately before a decision, with the other rounds at 6108.
+    # Rounds immediately before a calling position, with the other rounds at 6108.
     assert [i for i,x in enumerate(r) if x==R]==[1265,5237]
     printed=rotate(w,(5237-5)//6)
     a=rotate(r,5237)
@@ -378,9 +378,9 @@ def callings():
            'Rearrangement of Philip A B Saddleton’s 10,080 (Complib 44142)',
            'Version I. Rounds at changes 6108 and 10080.',
            'The two open extents start after changes 4843 and 9883, reading cyclically.',
-           'Decision 1 is the first change. P makes 7 and B makes 5.',
-           'Ring 3.1.3.1.3 after every decision, including the last.',
-           '', 'No.  End row    Decisions       Bob positions']
+           'Calling position 1 is the first change. P makes 7 and B makes 5.',
+           'Ring 3.1.3.1.3 after every calling position, including the last.',
+           '', 'No.  End row    Calls           Bob positions']
     grid=['\t'.join(map(str,range(1,15)))]
     for i in range(120):
         word=printed[i*14:i*14+14]
@@ -393,7 +393,7 @@ def callings():
 
 def open_text():
     lines=['Two open extents from Philip A B Saddleton’s 10,080 (Complib 44142)',
-           'Each line of letters starts just after a decision.',
+           'Each line of letters starts just after a calling position.',
            'For each P ring 3.1.3.1.3.7 and for each B ring 3.1.3.1.3.5.',
            'After the 839 letters ring 3.1.3.1.3 to complete 5039 changes.',
            'The separate join is a single 7 for P or a single 5 for B.',
@@ -407,7 +407,7 @@ def open_text():
             start=j*6
             bridge=w[j+839]
             lines+=['',f'{r[start]} to {r[start+5039]} with {s.count("B")} bobs',
-                    'First decision on each line, then groups of 14 letters']
+                    'First calling position on each line, then groups of 14 letters']
             for off in range(0,839,84):
                 lines.append(f'{off+1:3}  '+' '.join(s[i:i+14] for i in range(off,off+84,14)))
             lines.append(f'Join by {bridge} to {r[(start+5040)%10080]}.')

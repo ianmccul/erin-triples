@@ -45,7 +45,7 @@ joining on to the next piece. Bob counts here **exclude** that join.
 The numbers name the pieces and the letters are single changes.
 P makes sevenths, B makes fifths. Version II reverses the order of
 the three pieces in each half. Ring every piece forwards. The six
-joining decisions change over, so the old move from each end row
+joining calls change over, so the old move from each end row
 still occurs once each way. Both versions give **466 and 463 bobs**
 in the two open extents. The extra bob at one of the joins brings
 the total to 930.
@@ -56,7 +56,7 @@ and relabelled to start at rounds ends at `2143765`. A plain would give
 `1234675`, a bob `1234756`. Neither closes the extent by itself.
 
 The [printed 10,080](../../callings/10080-reordered.txt) rotates version I to start
-at rounds just before a decision. Rounds recurs at 6,108 and 10,080.
+at rounds just before a calling position. Rounds recurs at 6,108 and 10,080.
 The openings in that print are after changes 4,843 and 9,883. Continue
 through the end and back to the beginning as necessary.
 
@@ -65,26 +65,26 @@ through the end and back to the beginning as necessary.
 In [Philip Earis’s account of the peal rung on 13 August 2005](https://lists.ringingworld.co.uk/pipermail/ringing-theory_bellringers.org/2005-August/013685.html)
 the calling is `(XY)⁵ (YX)⁵`. X takes 58 sixes and Y takes 110.
 The first part ends are `4512367` and `3451267` respectively. Each
-half comes round in five parts. The complete 1,680 decisions are
+half comes round in five parts. The complete 1,680 calling positions are
 one-part.
 
 Separate the common and differing stretches into three units. To
 avoid confusion with the six pieces above, C, U and V below are
-**unit types**. Each unit starts immediately after a decision and
+**unit types**. Each unit starts immediately after a calling position and
 finishes just before its exit. Ring `3.1.3.1.3`, then the first
-decision shown, another `3.1.3.1.3`, and so on, ending with
-`3.1.3.1.3`. The single decision at the exit depends on what follows.
+call shown, another `3.1.3.1.3`, and so on, ending with
+`3.1.3.1.3`. The single call at the exit depends on what follows.
 
-| Type | Rows | Internal decisions | P leads to | B leads to |
+| Type | Rows | Internal calls | P leads to | B leads to |
 |---|---:|---|:---:|:---:|
 | C | 156 | `PBPBBPPBPBBBBPPPPBPBBPPBP` | V | U |
 | U | 96 | `PBBBBPBPBPBBBBP` | U | C |
 | V | 252 | `PPBBPBPBPBBBBPBPBPBBBBPBPBPPBBPBPPPPBBBBP` | C | V |
 
-**X is CUU, Y is CVV**, both going on to C. The last decision of
-X is therefore B and of Y is P. Count the actual decisions when
+**X is CUU, Y is CVV**, both going on to C. The last call of
+X is therefore B and of Y is P. Count the actual calls when
 looking for X or Y. For example a CVV followed by a further V would
-have the wrong last decision for Y.
+have the wrong last call for Y.
 
 Here is the entire new composition in that notation. Use the table
 of exits within each piece and the specified single changes between
@@ -100,9 +100,9 @@ the pieces.
 | 4,344 | `VCUUCVCUUCVCVVVVVCVCUUCV` |
 
 In the 3,084 read `CV · CUU · CVV · CUU · CVCUUCVC`. The middle
-three groups give the intact **XYX**, 226 decisions or 1,356
-changes. Number decisions from the start of the 466-bob passage.
-It occupies decisions 279–504 in I and 185–410 in II. Both have
+three groups give the intact **XYX**, 226 calling positions or 1,356
+changes. Number calling positions from the start of the 466-bob passage.
+It occupies calling positions 279–504 in I and 185–410 in II. Both have
 four Xs in each open extent. Neither 1,680-letter word has a
 shorter period or a reflection, even allowing a rotation.
 
@@ -184,7 +184,7 @@ In particular 1 must differ from each of 2, 4, 6 and 8. And 8
 must differ from each of 1, 3, 5 and 7. That forces alternation
 at the first eight positions. V visits the five odd positions in
 a cycle. If all five were bob, that would be a separate 1,260.
-This fixes the ninth decision, too.
+This fixes the ninth call, too.
 
 ```
 Position       1 2 3 4 5 6 7 8 9
@@ -211,9 +211,9 @@ different on allowing reversal.
 
 ## Moving as little of the original as possible
 
-The 60 decisions at unit exits are distinguishable by their ordered
+The 60 calling positions at unit exits are distinguishable by their ordered
 pairs of rows. Each occurs just once. In version I with H at `12345`,
-twenty have a different next such decision in circular order. Each
+twenty have a different next such calling position in circular order. Each
 of those twenty disjoint gaps must contain a cut. Taking whole
 units does it in exactly twenty as the [cut list](../../data/10080-cuts.tsv)
 shows. Number units 1–60 in `(CUUCVV)⁵(CVVCUU)⁵`, with unit 1
@@ -248,7 +248,7 @@ changes are `7 (31313 5)⁴ 31313 7`.
 [Pullin’s 10,080](https://complib.org/composition/63805) has at
 most 4,176 distinct rows in any 5,040 consecutive rows.
 
-Compare the 840 rows immediately after a decision in an open
+Compare the 840 rows immediately after a calling position in an open
 extent, including the starting row. Allow every renaming and
 both directions, requiring identical counts for every first
 four. The best agreement with Saddleton’s 840 six starts is

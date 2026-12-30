@@ -17,7 +17,7 @@ counting any contribution twice.
 
 Use [the reduction to a path](path-bound.md#a-path-on-834-sixes).
 Replace the short group at rounds by the whole six starting at
-`3124567` with the same decision. Its successor is unchanged.
+`3124567` with the same call. Its successor is unchanged.
 There is now a path of 834 different suffixes from `3124567` to
 rounds. Its number $B$ of bobs is a [multiple of three](../other-designs/near-extent.md).
 The six missing suffixes form a set $M$ in a list of 184.

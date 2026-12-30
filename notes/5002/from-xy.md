@@ -10,7 +10,7 @@ by sending `1234567` to `1642357`. Almost every pair of consecutive
 rows in [Richard Weeks’s 5,002](https://complib.org/composition/124721)
 then occurs, in that order, in the 10,080. The two exceptions are
 
-| From | Decision | To |
+| From | Call | To |
 |---|:---:|---|
 | `1734652` | Bob | `7143625` |
 | `2351746` | Plain | `3215476` |
@@ -61,13 +61,13 @@ Start with the names in the 10,080. Use the ten positions below. For
 `abcde` the starts of C, U and V are `acbed76`, `acbe6d7` and
 `acbe76d` respectively. These units have 156, 96 and 252 rows.
 
-| Unit | Internal decisions | Position reached | P leads to | B leads to |
+| Unit | Internal calls | Position reached | P leads to | B leads to |
 |---|---|---|:---:|:---:|
 | C | `PBPBBPPBPBBBBPPPPBPBBPPBP` | `edcba` | V | U |
 | U | `PBBBBPBPBPBBBBP` | `baedc` | U | C |
 | V | `PPBBPBPBPBBBBPBPBPBBBBPBPBPPBBPBPPPPBBBBP` | `eabcd` | C | V |
 
-Each unit begins just after a decision. Ring `3.1.3.1.3` before every
+Each unit begins just after a calling position. Ring `3.1.3.1.3` before every
 letter and once more at the end. P makes sevenths and B makes fifths.
 Use the setting at the position **reached** for the exit. The original
 peal is `(XY)⁵ (YX)⁵` with X = CUU and Y = CVV. See
@@ -96,10 +96,10 @@ of this note. For B, rename `1234567` to `3517246` and make these moves.
 | C at 1 | `1234567` | 26 | `3615742` | `2143657` by a plain |
 | V at H | `6351724` | 12 | `2143657` | `3615742` by a bob |
 
-Ring from rounds with a decision at change one. Ring `3.1.3.1.3` between
-successive decisions and `3.1.3` after the last. This is the convention
+Ring from rounds with a calling position at change one. Ring `3.1.3.1.3` between
+successive calling positions and `3.1.3` after the last. This is the convention
 for the [table of 160](../../data/5002-closest.tsv). Each has 834 letters. The
-internal decisions after the exchanges include 447 bobs. Each B setting
+internal calls after the exchanges include 447 bobs. Each B setting
 adds three.
 
 | Number of bobs | 462 | 465 | 468 | 471 | 474 |
@@ -144,7 +144,7 @@ As a further check, the program tries all 1,024 settings in both cases.
 ## Why no closer imitation is possible
 
 Number the rows of an ordinary six 0 to 5. Row 0 immediately follows
-a decision. The next five changes are `3.1.3.1.3`. Every row of the
+a calling position. The next five changes are `3.1.3.1.3`. Every row of the
 10,080 occurs twice at a single position. This follows from the
 partition by the thirty units.
 
@@ -165,11 +165,11 @@ its position in the old peal.
 * If the parities disagree, the five interior changes of a whole six
   all differ. So starts must be at old positions 0, 2 or 4.
 * A whole six starting at 2 or 4 loses both its incoming and outgoing
-  decisions and the interior move crossing old position 5. These are
+  calls and the interior move crossing old position 5. These are
   three different moves. A four-row group starting at 4 does the same.
 * Thus all whole sixes start at 0. The four-row group starts at 2
   in A or 0 in B. All its interior changes agree with the original.
-  The decision **entering** it in A or **leaving** it in B is new.
+  The call **entering** it in A or **leaving** it in B is new.
 
 Keep every old move used in the candidate. At the ten positions
 complete any unmatched unit exits to entrances at that position,
@@ -185,10 +185,10 @@ retained row. This divides the 38 omissions into **at most two gaps**,
 allowing a gap of length zero. The new moves connect the ends either
 directly or with the destinations exchanged.
 
-The gap at the exceptional decision omits $m=2,8,14,20,26,32$ or $38$
+The gap at the exceptional calling position omits $m=2,8,14,20,26,32$ or $38$
 rows. In A work backwards from old position 2 to 5. In B work forwards
 from 3 to 0. Either way the distance is $m+1$ changes. No such gap can
-be crossed directly by a single decision. The following small enumeration
+be crossed directly by a single call. The following small enumeration
 checks this and the possible exchanges. P and B are their own inverses.
 
 1. Try the 840 possible rows at the specified old position. From each
@@ -207,7 +207,7 @@ checks this and the possible exchanges. P and B are their own inverses.
 All ten answers in each case give the same graph when renamed to the
 specified start. In both cases the gaps are internal to units, so the
 third connections introduced for the check disappear. The lengths
-are always 26 and 12. The two decisions displayed in each case are
+are always 26 and 12. The two calls displayed in each case are
 both absent from the peal. This proves the limit of 5,000 and leaves
 just the two sets of ten settings already examined.
 

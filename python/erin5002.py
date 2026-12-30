@@ -284,7 +284,7 @@ def main():
         assert definition['length'] == 5002 and definition['callDefaultSpecifier'] == 'far'
         assert read_grid(t)[1] == definition['calling'].replace('-', '–')
         assert [r[0] for r in actual['rows'][1:]] == ring(paths[0])[0]
-        print('Complib 175562 matches all 834 decisions and every row.', file=sys.stderr)
+        print('Complib 175562 matches all 834 calling positions and every row.', file=sys.stderr)
     print('40 callings with 393 bobs. All 5,002 rows checked for each.', file=sys.stderr)
     sys.stdout.write('\n'.join(paths)+'\n' if args.all else t)
 

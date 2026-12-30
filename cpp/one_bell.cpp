@@ -215,6 +215,6 @@ int main() {
     for (int i = 0; i < 512; ++i) take_graph(i);
     assert(serial == expected);
     cout << serial << " callings, " << nmin << " to " << nmax << " fifths per bell\n";
-    check(by_position, "call position");
+    check(by_position, "calling position");
     check(by_bob, "bob number");
 }

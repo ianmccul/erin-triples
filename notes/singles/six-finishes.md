@@ -29,7 +29,7 @@ of a bobs-only 5,040.
 
 Add a trial plain. Divide the original rows into 840 groups, each
 consisting of the start of a six and the five rows before the next
-decision. In each group the front three and the pair in fourths and
+calling position. In each group the front three and the pair in fourths and
 fifths keep their membership.
 
 A given bell occurs 720 times in each place. Among the 840 starts,
@@ -61,7 +61,7 @@ means the final five changes alone.
    Change 3,191 is `1234765`. The plain at letter 532 took us to
    `2143675`. A single takes us to the old last row `2143765`. Now
    read the last 1,848 rows in reverse order. This works because
-   each decision is self-inverse and `3.1.3.1.3` is a palindrome.
+   each call is self-inverse and `3.1.3.1.3` is a palindrome.
 3. Reverse the 839 letters of step 2, then add the dash, for
    **`2143756`**. This reverses the path with the bells renamed to
    start at rounds. The new last row is the inverse of `2143675`.

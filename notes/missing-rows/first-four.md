@@ -13,18 +13,18 @@ Each line lists six orders. Add the six counts together.
 | `1234 2314 3124` and `3561 5631 6351` | Exactly the omissions of the [reversed 393](../../callings/5002-reversed.txt) |
 
 Each implication works both ways, whatever the number of bobs.
-The first test gives four ticks at decisions 261, 354, 454 and 583 in
+The first test gives four ticks at calling positions 261, 354, 454 and 583 in
 the [printed 393](../../callings/5002-393.txt). The other test gives four at 1, 29,
 91 and 353 in its reverse. Start at rounds, take the first reading
 immediately, ring `7` or `5` and take the remaining readings just before
-each decision. There are 834 readings in all. The finish is `3.1.3`.
+each calling position. There are 834 readings in all. The finish is `3.1.3`.
 [Compare the 38 individual rows](../../data/5002-missing.tsv).
 
 ## Why two groups of three?
 
 Write `[123]7` for the first three orders in the first test. Brackets
 group the rotations of a triple, keeping its direction. Each row before
-a decision is even. Its last four places name its six. With `[123]7`
+a calling position is even. Its last four places name its six. With `[123]7`
 in front, exactly three labels would complete an even row, namely
 `7465 7546 7654`. A true 5,002 visits each label at most once.
 
@@ -96,7 +96,7 @@ It does not detect every larger error or identify the mistaken position.
 For every changed mark $abcd$ toggle the two ordered triples $abc$ and
 $bda$. Every triple must be toggled an even number of times. Indeed,
 reading backwards from the row $abcdefg$ gives $caeb$ in front at
-the previous decision, with $abc$ in places 2, 4, 1. The exceptional
+the previous calling position, with $abc$ in places 2, 4, 1. The exceptional
 step at rounds gives the same correction in both callings.
 
 To impose both sheets and the ordered triples, group the 840 marks by
@@ -144,7 +144,7 @@ even 52 changes give [no different list](../other-designs/near-distance.md#chang
 Use Python 3.10 or newer with assertions enabled. The first command
 checks the elementary bounds, both examples, and the short tests.
 The files of observations may be in any order. A seven-digit row is
-also accepted. Use only rows immediately before decisions.
+also accepted. Use only rows immediately before calling positions.
 
 ~~~sh
 python3 -B python/first_four.py

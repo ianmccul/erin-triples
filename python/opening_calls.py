@@ -274,7 +274,7 @@ def main():
     assert len(allowed) == 15 and set(table) == allowed
     print("First courses in the two directions", len({w for w,v in allowed}), len({v for w,v in allowed}))
     print("Possible combinations",len(allowed))
-    print("Distinguishing call positions",*fixed)
+    print("Distinguishing calling positions",*fixed)
     second(refs,base)
     examples = other(refs,base)
     costs,lengths = summary()

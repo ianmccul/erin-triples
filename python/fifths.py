@@ -113,7 +113,7 @@ def verify(name, blocks, sizes, bobs, tails, output=None, show=False):
 
 
 def cut(a, b, i, j):
-    """Two bobs out, two singles in. Count decisions from one."""
+    """Two bobs out, two singles in. Count calling positions from one."""
     (head, left), (other, right) = a, b
     assert left[i-1] == right[j-1] == 'B'
     before, after = [], []
@@ -177,7 +177,7 @@ def generate():
     assert len(group) == 24
     result = []
     for (start, w), n in zip(FIVE, [24, 24, 12, 8, 8], strict=True):
-        # Cyclically equal blocks have precisely the same decisions.
+        # Cyclically equal blocks have precisely the same calls.
         seen = set()
         for g in group:
             x = start.translate(g)

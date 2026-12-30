@@ -1,7 +1,7 @@
 """Twenty full Q-sets in a pentagon force the known 5,039.
 
 Python 3.10+ with python-sat. Work on the 840 even rows just before
-decisions, counting the final row too. Use no list of previous designs.
+calling positions, counting the final row too. Use no list of previous designs.
 See twenty-fronts.md. Run with assertions enabled.
 """
 import argparse

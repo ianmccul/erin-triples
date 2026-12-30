@@ -18,7 +18,7 @@ three bells at the two singles.
 
 The singles in the first two examples are changes 4,843 and 5,035,
 and 2,517 and 5,037 respectively, in the rows as printed by Complib.
-The last example begins at a six boundary. The singles are decisions
+The last example begins at a six boundary. The singles are at calling positions
 58 and 687. All three examples happen to use the bells 4, 6 and 7 at
 the singles. They show the three remainders **across the two methods**.
 
@@ -33,8 +33,8 @@ would require a new table.
 
 ## Count both ends of each six
 
-Count the six start and the row just before the decision. These are
-the two ends of a six. The decision pairs an end of one six with an
+Count the six start and the row just before the calling position. These are
+the two ends of a six. The call pairs an end of one six with an
 end of the next. We may start anywhere round the block.
 
 **Every ordered back three occurs eight times at these ends.**
@@ -110,7 +110,7 @@ weight the six box equations by the [score](bob-clock.md) $s(xyz)$,
 the position of $x$ numbered from zero in the cycle starting with the
 least bell. At a bob the two scores sum to 0 modulo three, at a plain
 to 2 and at a single to $-s(xyz)$. Their total is zero. There are
-24 decisions on each set, giving
+24 calling positions on each set, giving
 
 $$
               B\equiv\sum_{\text{singles }xyz}(s(xyz)-1)\pmod3.
@@ -139,12 +139,12 @@ counts each cyclic order separately in the bobs-only case.
 
 Number the 839 letters of the [424](../../callings/erin-5039-callings.txt) from
 one. Read the following ranges inclusively. Insert the six individual
-decisions as shown. Ignore the dash.
+calls as shown. Ignore the dash.
 
     P   305–360   S   303 down to 1   B   419 down to 362
     B   546 down to 421   B   839 down to 702   S   548–700
 
-Start at rounds. Each decision is preceded by `3.1.3.1.3`. The
+Start at rounds. Each calling position is preceded by `3.1.3.1.3`. The
 [complete calling](../../callings/5040-425-two-singles.txt) has 425 bobs, 413 plains
 and two singles. At halfway the row is `1236547`. It comes round at
 5,040. This is distinct from the [round 5,002](../../callings/5002-393.txt), which

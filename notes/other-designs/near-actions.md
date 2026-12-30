@@ -17,9 +17,9 @@ shows that no change of names can preserve every mark.
 
 ## Where to look
 
-Count the first four bells immediately before each decision.
+Count the first four bells immediately before each calling position.
 The usual start gives the first reading, `1234` at rounds.
-After the last decision finish with `3.1.3`. There are 834
+After the last calling position finish with `3.1.3`. There are 834
 readings. For each of the 840 orders of four bells mark it if
 it occurs an odd number of times. On [Weeks's design](../overview/weeks-5002.md)
 344 orders occur once and 20 occur three times, giving 364 marks.
@@ -70,7 +70,7 @@ of the box each time it is touched.
 | $[abc]d$ | $[bda]c$ | $abc$ and $bda$ |
 
 To see the rule, go backwards from $abcdefg$ immediately before
-a decision. At the next reading in that direction the first four
+a calling position. At the next reading in that direction the first four
 bells are $caeb$ under either call. That reading therefore contributes
 $[cab]e$ on the second sheet and $abc$ as its second ordered triple.
 The one exceptional step backwards across rounds gives `2351`

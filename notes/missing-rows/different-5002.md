@@ -37,7 +37,7 @@ letters. Finish `3.1.3`.
 Together with Weeks, this gives **5,038 distinct rows**. The two
 left out by both are `1325476` and `3124567`.
 
-**Why these two?** In any 5,002 with a call position at change one,
+**Why these two?** In any 5,002 with a calling position at change one,
 the last three changes must be `3.1.3`. Read back from rounds.
 The final piece, completed in imagination by `1.3`, is
 
@@ -117,7 +117,7 @@ above applies or each entry of 0 becomes 6 and each 2 becomes 8.
 
 ## Recognising the missing set from just two rows
 
-Take **any** true bobs-only 5,002 with a call position at the first
+Take **any** true bobs-only 5,002 with a calling position at the first
 change and the usual end. The [rules on whole omitted sixes](../other-designs/near-extent.md)
 give the following test.
 
@@ -143,9 +143,9 @@ They do not identify the calling. Each of the 184 candidates has
 at least one such identifying pair of sixes.
 
 We can also identify the omitted rows [by counting the crossings
-at the back](../../pdf/back-calls.pdf) at the 834 decisions. For example, if
+at the back](../../pdf/back-calls.pdf) at the 834 calling positions. For example, if
 7 moves out over 4 there 21 times and `53` occurs 19 times in fourths
-and fifths immediately before a decision, the omissions must be
+and fifths immediately before a calling position, the omissions must be
 Weeks's. [All 184 lists and how to test them](back-calls.md)
 
 The 184 lists fall into **exactly 92 classes under all possible

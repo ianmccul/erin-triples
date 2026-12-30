@@ -13,7 +13,7 @@ def pair():
     pieces = {}
     for section in source.read_text().strip().split("\n\n")[2:]:
         info, *lines = section.splitlines()
-        name, n, _, k, _ = info.rsplit(maxsplit=4)
+        name, n, _, _, k, _ = info.rsplit(maxsplit=5)
         w = "".join("".join(lines).split())
         assert set(w) == set("PB") and len(w) == int(n) and w.count("B") == int(k)
         pieces[name.strip()] = w
@@ -51,7 +51,7 @@ def exchange(x, y):
     assert [v.index(u[i-1])+1 for i in marks] == [388, 789, 696, 567, 481, 429]
     for i, r in enumerate(u):
         assert step(r, x[i]) == (u[i+1] if i < 833 else "3124567")
-    # Cut after each changed decision. Reverse the order of the
+    # Cut after each changed call. Reverse the order of the
     # intervening pieces, preserving all their internal changes.
     strips = [u[i:j] for i, j in zip(marks, marks[1:])]
     assert v[388:789] == sum(reversed(strips), [])

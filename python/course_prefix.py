@@ -1,6 +1,6 @@
 """Must a bobs-only 5,002 with this opening have the same omissions?
 
-Start at rounds with a decision at change 1. Use one of the openings
+Start at rounds with a calling position at change 1. Use one of the openings
 in 5002-openings.txt or the opening of Weeks (468). No optimisation
 flags. Python 3.10+, plus python-sat for --solve and --controls.
 See course-prefix.md.
@@ -354,7 +354,7 @@ def run(w, encoding, control, solve, path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--name', default='468')
-    p.add_argument('--length', type=int, default=98, help='number of decisions to fix')
+    p.add_argument('--length', type=int, default=98, help='number of calling positions to fix')
     p.add_argument('--encoding', choices=('calls', 'joints', 'counts', 'both', 'all'), default='calls')
     p.add_argument('--solve', help='PySAT solver, for example kissat404')
     p.add_argument('--dimacs', type=Path)

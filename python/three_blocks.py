@@ -160,7 +160,7 @@ def verify():
     additions = [(i+1, r, c) for i, (r, c) in enumerate(zip(a[::6], w, strict=True))
                  if (r, c) not in contacts]
     assert [i for i, _, _ in additions] == [443, 725, 834]
-    print('831 borrowed decisions. New links', additions)
+    print('831 borrowed calling positions. New links', additions)
 
 
 if __name__ == '__main__':

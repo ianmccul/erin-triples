@@ -38,14 +38,14 @@ false or identical to one of its parents.** This holds at any row
 and in either order.
 
 There is an even more flexible test. Write down all the rows
-immediately before decisions, plains included, in four callings.
+immediately before calling positions, plains included, in four callings.
 
 * Weeks and the [printed 393](../../callings/5002-393.txt) give a set $A$ of 870 rows.
 * Their two reverses give a set $B$ of 870 rows.
 * There are 378 in common, making 1,362 different rows in all.
 
 Consider any true 5,002 which uses only these 1,362 rows before
-its decisions. **It must stay wholly within one of the two families.**
+its calling positions. **It must stay wholly within one of the two families.**
 We can choose any order, use either call from any row, change the
 number of bobs and try any set of omissions. This still gives only
 the two familiar lists and a minimum of 393 bobs. In particular
@@ -76,7 +76,7 @@ The calculation needs no branching. Exactly two lists survive.
 
 In each case the remaining 36 undecided labels have two choices
 apiece. The counts are forced too. Name each joint by the front
-four before a decision. The row `abcdefg` uses joint `abcd` on
+four before a calling position. The row `abcdefg` uses joint `abcd` on
 exit and `caeb` on entry, since the moves from that preceding
 front are the only ways of getting here. For the entry to rounds
 apply the rule to `3124567`. Every joint must have equal entry
@@ -97,9 +97,9 @@ union and its reverse are precisely $A$ and $B$.
 ## Why a single splice can only copy a parent
 
 Suppose a splice is true. Take the meeting point just before a
-decision. This costs nothing. Between any earlier meeting in a six
-and the next decision, all the changes are prescribed. A meeting
-after the last decision already has an identical finish.
+calling position. This costs nothing. Between any earlier meeting in a six
+and the next calling position, all the changes are prescribed. A meeting
+after the last calling position already has an identical finish.
 
 The new composition belongs wholly to one family. The part borrowed
 from the other must therefore have **every pre-call row in the
@@ -116,7 +116,7 @@ PBPBBBB     PPPBPP     PPPBBBBPPPP
 ~~~
 
 The three strings need not extend to compositions. The important
-point is that a common piece is at most eleven decisions long.
+point is that a common piece is at most eleven calling positions long.
 For each of these strings and each shorter prefix, try **all**
 strings of that length, allowing even repeated rows and using all
 2,520 even rows. Only the very same string takes us to the same
@@ -140,7 +140,7 @@ and checks the [calling](../../callings/5002-course25-393.txt) and
 
 The total of 2,670,882 in each direction can be checked separately
 with a C++17 compiler. Each of the 512 choices of rows makes a
-set of 834 decisions. Mark the 60 that belong to the twenty free
+set of 834 calling positions. Mark the 60 that belong to the twenty free
 Q-sets. Follow each fixed stretch between them and reject any case
 with a separate circuit wholly inside the fixed stretches. The
 [program](../../cpp/both_ways.cpp) tries all settings of the twenty switches

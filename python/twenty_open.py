@@ -157,7 +157,7 @@ def examples():
 
 def family(data):
     # Relabel the odd six starts to even ones, and choose all the mixed
-    # decisions plain. This gives one full collection of circuits.
+    # calls plain. This gives one full collection of circuits.
     a={};starts=set()
     for rows in check_pentagon().values():
         v=[x.translate(SWAP) for x in rows[::6]]
@@ -213,7 +213,7 @@ def passages(case):
     for m in range(1024):
         chosen,forced=setting(case,m)
         assert all(forced.get(x)==y for x,(h,j,y) in internal.items())
-    print('All 300 internal decisions forced in each of the 1,024 settings.')
+    print('All 300 internal calls forced in each of the 1,024 settings.')
     return internal
 
 

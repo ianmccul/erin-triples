@@ -51,7 +51,7 @@ def selected():
 
 
 class Rules:
-    """A start variable refers here to the row just before the decision."""
+    """A start variable refers here to the row just before the calling position."""
     def __init__(self):
         self.available = []
         self.events = [[] for _ in range(2521)]

@@ -47,7 +47,7 @@ $$
                V=b_{123}+b_{456}-b_{132}-b_{465}\pmod3.
 $$
 
-It uses just 16 call positions, or four totals. The formula above
+It uses just 16 calling positions, or four totals. The formula above
 works with the joint counts alone. In particular the two expressions
 agree modulo three whenever the starts and calls are invariant under
 $g$. No connectivity assumption is needed.

@@ -34,7 +34,7 @@ possible new design.
 Use the [short group at rounds](near-extent.md). Count each
 ordinary six in the direction `3.1.3.1.3` then plain or bob. This
 puts the 834 rows being compared at the positions just before
-decisions in the usual printed calling, traversed in reverse order.
+calling positions in the usual printed calling, traversed in reverse order.
 The label of the six at `abcdefg` is `defg`. There are three possible
 even starts at every label. Set aside the six omitted labels and
 `4567`. Call these seven the holes.

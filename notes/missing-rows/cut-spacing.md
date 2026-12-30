@@ -5,7 +5,7 @@ of the short group fixed at the close. Ten or eleven other cuts must
 [come round](rotate-calls.md). How many could be true?
 
 **At most seven cuts could be true, including the original.**
-Two true cuts must be at least **36 decisions apart** in either
+Two true cuts must be at least **36 calling positions apart** in either
 direction. If both callings start and end with a plain they must
 be **more than seven courses apart**. A course here means 14 letters.
 
@@ -145,17 +145,17 @@ gave such a nonempty passage.
 ### Add up eight gaps
 
 Choose eight true cuts if there are that many. If there is one
-gap with $a=1$, the other seven need at least 118 decisions each.
+gap with $a=1$, the other seven need at least 118 calling positions each.
 The total is then at least $7\cdot118+36=862$. If there are two
 gaps with $a=2$, the remaining six each need at least 118
-decisions and at most one of the two shorter gaps can cost less
+calling positions and at most one of the two shorter gaps can cost less
 than 96. So even in this case we need
 
 $$
                    6\cdot118+36+96=840
 $$
 
-decisions. There are only 834. This proves the bound of seven.
+calling positions. There are only 834. This proves the bound of seven.
 
 ## A shorter calculation giving eight
 

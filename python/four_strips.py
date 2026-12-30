@@ -1,7 +1,7 @@
 """Rearrange the printed 391 into the printed 394. Standard library only.
 
 Run in the directory with the two 5,039s and 5002-match-393.txt.
-Compare decisions, full sets of rows, and individual changes directly.
+Compare calling positions, full sets of rows, and individual changes directly.
 """
 from pathlib import Path
 
@@ -54,7 +54,7 @@ def main():
     for word,rows,c,d in [(a,p,821,4989),(b,q,824,4992)]:
         match=set(zip(r[0:-1:6],w))&set(zip(rows[5::6],word))
         assert (len(match),len(moves(r)&moves(rows)))==(c,d)
-        print(word.count('B'),'bobs,',c,'common decisions,',d,'common changes with the 393.')
+        print(word.count('B'),'bobs,',c,'common calling positions,',d,'common changes with the 393.')
 
 
 if __name__=='__main__':

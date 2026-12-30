@@ -84,7 +84,7 @@ To regenerate the grid from the local transcription run
 Python 3.10 or later and the public files below are needed. The
 first two files supply the original and its check. The program reads
 the last two only after finding the 40 callings. It compares all 834
-decisions and every row of the selected calling with 175562.
+calling positions and every row of the selected calling with 175562.
 
 ~~~sh
 tmp=$(mktemp -d)
@@ -324,7 +324,7 @@ processed earlier. Subtract its own cost to get the table entry.
 ## Turning the first example into Weeks's, or back
 
 Read the 423-bob example backwards to align it with Weeks. Of the
-834 successive call positions, 467 agree. Much more matches when
+834 successive calling positions, 467 agree. Much more matches when
 we compare the changes from the same row. In the same direction,
 **4,919 of the 5,002 rows lead to the same next row**.
 

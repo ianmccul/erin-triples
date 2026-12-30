@@ -20,7 +20,7 @@ to eight. Any two would have to be at least 36 letters apart.
 
 ## Which operation?
 
-Count all 834 decisions, including the opening plain in
+Count all 834 calling positions, including the opening plain in
 [Weeks's calling](https://complib.org/composition/124721). Rotate the
 letters, then ring the new order from rounds with `7` for P, `5` for B,
 `3.1.3.1.3` between letters and `3.1.3` to finish. Either first letter

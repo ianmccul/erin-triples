@@ -59,7 +59,7 @@ one that gives the known open extents.
 ## A 5,039 from the four lines
 
 Start with the long version. At a six starting `abcdefg`, either
-decision gives the same next front four, `caeb`. Change to plains
+call gives the same next front four, `caeb`. Change to plains
 the **three bobs that send 1326 to the front**.
 
 | Six start | With a bob | Now with a plain |

@@ -21,9 +21,9 @@ catalogue of compositions nor a SAT solver.
 
 ## Reducing the choices
 
-Temporarily put `1.3` after the final rounds so every decision is
-followed by `3.1.3.1.3`. The decisions run from rounds to `3124567`.
-Count the row just before each decision. All 2,520 even rows are
+Temporarily put `1.3` after the final rounds so every calling position is
+followed by `3.1.3.1.3`. The calling positions run from rounds to `3124567`.
+Count the row just before each calling position. All 2,520 even rows are
 available to try. Keep one bit per row saying whether we use it.
 For each of the [184 lists of omitted labels](../other-designs/near-extent.md#the-possible-lists)
 do the following.
@@ -78,7 +78,7 @@ from rounds gives a finish exactly when all 834 rows are visited
 before returning to rounds. A second circuit would leave part of
 the extent unreachable.
 
-The following totals are for the indicated numbers of decisions
+The following totals are for the indicated numbers of calling positions
 kept from Weeks, including plains. Each line is an independent
 search through all 184 lists. The only list surviving in each is
 `1726 2467 3126 4265 5326 7546`. All surviving sets of rows have
@@ -94,9 +94,9 @@ the same first-four counts, which are checked after the search.
 | 165 | 15 | 8 | 10 | 8,192 | 400 | 438 |
 | 302 | 1 | 1 | 4 | 16 | 2 | 465 |
 
-The 98-decision search made 42,286,255,926 trials within those
+The search with 98 calling positions made 42,286,255,926 trials within those
 nodes. In the separate search on the opening of the 393, 112
-decisions take 2,040,061 nodes and 2,594,733,816 trials. There
+calling positions take 2,040,061 nodes and 2,594,733,816 trials. There
 are 128 sets of rows and 14 free Q-sets on each. All 2,097,152
 settings are tried. The greatest number of bobs among the
 single circuits for that opening is 450, attained twice.
@@ -109,7 +109,7 @@ The 11,150 callings with the other opening give
 The 5,182 after eight courses of Weeks give
 `9b87cecc40a966b8b670e92092d616435efbeae51114277591567b21ab4b116c`.
 The counts for Weeks agree with the [table](../../data/weeks-choices.tsv)
-from decision 98 on. The last line
+from calling position 98 on. The last line
 also has a [short direct argument](../../pdf/course-prefix.pdf#page=2).
 
 ## Reproduce
@@ -145,7 +145,7 @@ executable. Give all the resulting files together to the Python
 check. The second argument of the executable, if supplied, sets the
 probe limit. Its default is 1,000.
 
-At 834 decisions each of the seven supplied callings gives one
+At 834 calling positions each of the seven supplied callings gives one
 set of rows and exactly one circuit. The controls use the same
 two programs.
 

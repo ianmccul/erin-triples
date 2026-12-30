@@ -198,6 +198,6 @@ if __name__=='__main__':
     p.add_argument('--compare',action='store_true',help='also read Weeks from 5002-openings.txt')
     args=p.parse_args()
     solutions=solve(args.all)
-    print(len(LISTS),'lists,',42 if args.all else 1,'rules,',len(solutions),'sets of decisions')
+    print(len(LISTS),'lists,',42 if args.all else 1,'rules,',len(solutions),'sets of calling positions')
     if args.compare:
         compare(solutions)

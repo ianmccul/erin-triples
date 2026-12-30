@@ -9,9 +9,9 @@ where anything can change. There are **5,550 pairs** of callings that
 differ at all 186. The two members always have 840 bobs between them.
 
 This uses the [usual start and Weeks's direction](../overview/weeks-5002.md).
-Begin with a decision at change 1 from rounds, ring `3.1.3.1.3`
-between decisions and `3.1.3` after the last one. There are 834
-decisions. Reverse the letters first if the calling goes the other
+Begin with a calling position at change 1 from rounds, ring `3.1.3.1.3`
+between calling positions and `3.1.3` after the last one. There are 834
+calling positions. Reverse the letters first if the calling goes the other
 way. These results concern the known single round blocks. No
 assumption about all possible designs is needed for the
 [converse](#seven-rows-from-each-passage).
@@ -59,7 +59,7 @@ front four just after a plain or bob.
 
 At twenty other joints three sources meet three destinations.
 Each such Q-set allows three plains or three bobs. The remaining
-decisions are forced once the starts are chosen.
+calls are forced once the starts are chosen.
 
 Begin with the cheapest starts and all twenty Q-sets plain.
 There are 363 bobs, in several blocks. Write down the successor
@@ -166,16 +166,16 @@ For example, from `1236547` mark
 
     1325674   2173546   1325746   5432167   4256371   3764215   6321457
 
-If all 140 marked rows occur just before decisions in ordinary
+If all 140 marked rows occur just before calling positions in ordinary
 sixes, under one consistent change of bell names, **the design
 must be Weeks's in one direction or the other**. This does not
 prescribe the order of these rows, the calls at them, any other
-starts, or the missing rows. The decision at rounds after the
+starts, or the missing rows. The calling position at rounds after the
 short group cannot be used for a mark.
 
 The [finite check](../../python/twenty_5002.py) takes about ten seconds on
 one current CPU. It works with even rows immediately **before**
-decisions. The same convention is used in the [opening test](../5002/course-prefix.md).
+calling positions. The same convention is used in the [opening test](../5002/course-prefix.md).
 
 1. Generate the twenty heads from `1236547` and `1364257`. Take
    all five powers of the renaming `2641537`, with or without

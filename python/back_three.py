@@ -121,7 +121,7 @@ def check_rows(s,t,counts,groups,short):
         assert len(blocks[q])=={'FNFN':3,'NFNF':2,'FNNF':1}.get(shape(q),0)
 
     # No three consecutive pre-call rows linked by two bobs have 7
-    # at the back. The last decision before the short finish is checked separately.
+    # at the back. The last calling position before the short finish is checked separately.
     if short:
         assert [(r,c) for r in u for c in 'PB' if next_pre(r,c)=='3124567'
                 ]==[('2351746','P')]

@@ -288,12 +288,12 @@ two halves and the 192s are in `lower_bound` in
 For each representative try all 1,024 choices of starts. Apart from
 the affected joints every call is forced except at a full Q-set.
 That leaves twenty full Q-sets in case 2, nineteen in cases 4 and 5.
-Follow all the forced calls, recording which free decision or loose
+Follow all the forced calls, recording which free calling position or loose
 end is reached next. Discard any case with a separate forced circuit.
 
 Try all choices of plain or bob on the remaining Q-sets. The
 [enumerator](cpp/count_peals.cpp) omits settings that would immediately
-close a circuit of one or two free decisions. From the two even
+close a circuit of one or two free calling positions. From the two even
 ends at the singles follow both paths. They form one peal exactly
 when they use every six, since the two even ends are joined by
 one single and the two odd ends by the other. There is no further

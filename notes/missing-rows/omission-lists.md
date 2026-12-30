@@ -2,7 +2,7 @@
 
 For a single round block, **one pattern up to bell names, two
 actual lists**. This describes the examples found so far. Use the
-usual start at rounds with a decision at change one, and finish
+usual start at rounds with a calling position at change one, and finish
 `3.1.3`. Each list contains 38 rows.
 
 * [Weeks's 468](https://complib.org/composition/124721) and the

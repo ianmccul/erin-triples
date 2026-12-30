@@ -1,11 +1,11 @@
 # If the halves of a 5,002 differed just once
 
-Compare decisions 1–417 with 418–834. Include the opening plain
-or bob as decision 1. Start at rounds and finish `3.1.3`.
+Compare calling positions 1–417 with 418–834. Include the opening plain
+or bob as calling position 1. Start at rounds and finish `3.1.3`.
 
 **If the halves differ just once, both `13` and `31` must occur
 exactly 19 times in fourths and fifths immediately before the
-decisions.** In [Weeks's 5,002](../overview/weeks-5002.md) the figures are
+calling positions.** In [Weeks's 5,002](../overview/weeks-5002.md) the figures are
 20 and 19. The [other 393](../../callings/5002-reversed.txt) also has 20 and 19.
 
 So a calling just one letter from repeated halves would have to
@@ -30,7 +30,7 @@ That means that if the upper row has one of them leading, the
 lower row has the other leading, and likewise for all places.
 
 First see what that would say about the missing rows. Name
-a group by the order `defg` at the back before a decision.
+a group by the order `defg` at the back before a calling position.
 The [description of the missing groups](../other-designs/near-extent.md#5002)
 uses the following names for the four high bells.
 
@@ -60,8 +60,8 @@ uniform. The row goes from `1234567` to $T=$ `3124567`, cycling
 1, 2, 3 and fixing the high bells.
 
 Let $g$ be the renaming taking the first row to the one 417
-decisions later. It takes each upper row to the corresponding
-lower one until the differing decision. From then on the
+calling positions later. It takes each upper row to the corresponding
+lower one until the differing calling position. From then on the
 renaming is $h$, say. Include the rows reached by the last
 letter in this comparison, so $hg=T$, even if it is the last
 letter that differs. Products act right to left.

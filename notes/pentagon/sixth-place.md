@@ -48,7 +48,7 @@ in sixths and count the different pairings of the other six bells.
   eight pairings for every bell**. Simply leave out its last change
   after starting at a six boundary. The test also applies at the
   other end of each six by reading the peal backwards.
-* **5,002.** Begin with a decision at rounds and end with `3.1.3`.
+* **5,002.** Begin with a calling position at rounds and end with `3.1.3`.
   If any bell gives seven or fewer pairings, a single round block
   has [Richard Weeks's design](../overview/weeks-5002.md) or its reverse. In
   the original direction the 7th gives five. With the letters
@@ -67,12 +67,12 @@ At a six start the ordered back four is `defg`. The row before the
 call has back four `edgf`. Three alternate rows of the six agree
 on `defg` and exhaust all rows of their parity with this back four.
 The 840 six starts therefore use each back four exactly once. So do
-the rows before the decisions, counting the gap.
+the rows before the calling positions, counting the gap.
 
 Hold a bell in sixths. Any two other bells occur together in fifths
 and sevenths **eight times**, in either order with four choices for
 fourths. At 5,002 there are six missing back fours and the short
-group still has its back four at the decision. Even if we lose six
+group still has its back four at the calling position. Even if we lose six
 of those eight occurrences there are two left. This covers all
 fifteen pairs of the six other bells. Each pairing supplies just
 three pairs.
@@ -184,14 +184,14 @@ prescribed subset. The tests use a SAT solver.
 
 In the usual position the short group starts at `3215476`. Three
 internal changes bring up rounds. Two more, if rung, would give
-`3124567`. Thus the decision made at rounds is entered as though
+`3124567`. Thus the call made at rounds is entered as though
 we were approaching `3124567` and is left at rounds. No ordinary
-six may arrive at rounds at a decision by the full five internal
+six may arrive at rounds at a calling position by the full five internal
 changes. The [balance rules for 5,002](../other-designs/near-extent.md#5002) leave
 184 possible lists of six absent back fours.
 
 The first check works directly with even pre-call rows. The two
-possibilities from `abcdefg` to the next decision, doing a whole
+possibilities from `abcdefg` to the next calling position, doing a whole
 six, are `bdafcge` and `bdaecfg` after a plain or bob respectively. Apply the
 short-group correction above. For each back four use one possible
 row, or none when it is absent. At each front require a legal

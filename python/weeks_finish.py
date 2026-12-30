@@ -1,7 +1,7 @@
-"""A short check on the last 532 decisions of Weeks's 5,002.
+"""A short check on the last 532 calling positions of Weeks's 5,002.
 
-Keep just the first 302 decisions. No SAT solver or catalogue of full
-covers. Use --earlier to check that 165 decisions already force the
+Keep just the first 302 calling positions. No SAT solver or catalogue of full
+covers. Use --earlier to check that 165 calling positions already force the
 omissions. See course-prefix.md.
 """
 import argparse
@@ -95,7 +95,7 @@ def alternatives(w):
     taken = {r[3:] for r, c in prefix(w+'P')}
     assert len(taken) == len(w)+1
     possible = [m for m in LISTS if taken.isdisjoint(m)]
-    print('Decisions', len(w), 'lists before propagation', len(possible))
+    print('Calling positions', len(w), 'lists before propagation', len(possible))
     survived = {}
     for m in possible:
         result = reduce(w, m)
@@ -170,10 +170,10 @@ def main():
         p.error('Use assertions')
     w = examples()['468']
     other = test_table(w)
-    print('First 302 force the next 95 decisions. Two completions, 468 and 465 bobs.')
+    print('First 302 force the next 95 calling positions. Two completions, 468 and 465 bobs.')
     body = text_calling(other, ring(ordered(other))).replace('393 bobs', '465 bobs')
     body = body.replace('Begin with a plain',
-                        "Keep the first 397 decisions of Richard Weeks's 468-bob calling.\nBegin with a plain")
+                        "Keep the first 397 calling positions of Richard Weeks's 468-bob calling.\nBegin with a plain")
     for name, data in [('5002-weeks-465.txt', body), ('5002-weeks-465.tsv', tsv(other))]:
         if a.write:
             (HERE / ('callings' if name.endswith('.txt') else 'data') / name).write_text(data)

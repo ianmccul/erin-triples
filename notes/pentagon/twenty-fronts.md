@@ -6,7 +6,7 @@
 
 **Take a true 5,039 of Erin Triples with plains and bobs only, starting
 at a six boundary.** Look at all 840 rows immediately before the
-decisions, counting the last row too. Choose five bells and put them
+calling positions, counting the last row too. Choose five bells and put them
 round a pentagon. For each choice of four of the five, two bells are
 near the missing corner and two are far.
 
@@ -66,7 +66,7 @@ the two callings.
 Work with the rows before the calls. Rename the five bells to
 `12634` in their chosen order. Name the two outside bells 5 and 7
 in whichever order makes the pre-call rows even. Since all sixes
-run `3.1.3.1.3` before the decision, reading backwards from these
+run `3.1.3.1.3` before the calling position, reading backwards from these
 rows gives 840 six starts. Their back fours occur once each, as
 the three even rows of a six with a given back four exhaust all the
 even rows with that back four.

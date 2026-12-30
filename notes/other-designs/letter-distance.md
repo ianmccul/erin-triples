@@ -1,7 +1,7 @@
 # Small edits to a 5,002
 
 Take either [Richard Weeks's calling with 468 bobs](https://complib.org/composition/124721)
-or the [printed 393](../../callings/5002-393.txt). Keep the call positions, the start
+or the [printed 393](../../callings/5002-393.txt). Keep the calling positions, the start
 and the finish. Change any **one to 44** of the 834 letters from plain
 to bob or bob to plain. **No such change gives another true round
 5,002.** In particular, moving at most 22 bobs cannot change the

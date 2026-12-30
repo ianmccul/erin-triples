@@ -31,7 +31,7 @@ s(567)=0,\qquad s(675)=1,\qquad s(756)=2.
 $$
 
 Give a row the score of its last three bells. Read a six from just
-after one decision to just after the next.
+after one calling position to just after the next.
 
 | Start | Internal changes | Plain | Bob |
 |---|---|---|---|
@@ -64,7 +64,7 @@ For a true bobs-only 5,039 from rounds at a six boundary, counting
 initial rounds among the distinct rows, add a trial plain. The 840
 starts still use every back four once. The [finish argument](../overview/5039-finish.txt)
 puts `1234` at the front of the trial row. Its score gives the bob
-count $b$ of the 839 actual decisions.
+count $b$ of the 839 actual calls.
 
 | $b$ modulo three | Row after 5,039 | After the trial plain | To come round |
 |---:|---|---|---|
@@ -116,7 +116,7 @@ to the known design of the 5,039 and to Weeks's 5,002s.
 This argument allows an unknown design and an unknown list of omissions.
 The [end fragments of the block](../other-designs/near-extent.md#the-two-ends-of-the-block)
 give 833 whole sixes and one short group with four rows. There are six
-unused back fours. At each of the 834 decisions we lose $d$ from the
+unused back fours. At each of the 834 calling positions we lose $d$ from the
 front four and gain $e$, even at the short group.
 
 Choose a bell $t$ absent from fourths on the six omitted labels. There
@@ -155,7 +155,7 @@ omissions too. A single label without $t$ would need $dfg$ and $efg$
 to be rotations of one another, despite $d$ and $e$ being different.
 
 In [Weeks’s calling](https://complib.org/composition/124721) and the
-[393 and 462](../../pdf/three-join.pdf), read from immediately after a decision,
+[393 and 462](../../pdf/three-join.pdf), read from immediately after a calling position,
 the omitted back fours are `1362 2456 3562 4276 5764 7162`. Here $t$
 is 6. The first group in the proof starts at `3215476`, goes through
 rounds and ends with the opening plain. Its start is odd. Converting

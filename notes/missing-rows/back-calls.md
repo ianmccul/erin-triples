@@ -4,7 +4,7 @@ For the usual start in bobs-only Erin Triples we can recover all
 38 omissions using just six tallies. [Read the four-page proof](../../pdf/back-calls.pdf)
 or [download the note, program and tables](../../downloads/back-calls.zip).
 
-Look at each of the 834 decisions, including the opening plain.
+Look at each of the 834 calling positions, including the opening plain.
 Count only crossings within the back three at that change.
 A plain exchanges the bells in fifths and sixths. A bob exchanges
 the bells in sixths and sevenths.
@@ -15,13 +15,13 @@ the bells in sixths and sevenths.
 | 2 exchanging with 5 | 41 | 40 |
 | 2 exchanging with 6 | 37 | 39 |
 | 2 exchanging with 7 | 39 | 37 |
-| 2 in sixths before the decision | 117 | 120 |
-| `13` minus `31` in fourths and fifths before the decision | +1 | +1 |
+| 2 in sixths before the calling position | 117 | 120 |
+| `13` minus `31` in fourths and fifths before the calling position | +1 | +1 |
 
 In any true round 5,002 at this starting point the first four
 numbers are **37, 39, 40 and 41 in some order**. Against the
 treble and third the second always scores 40 each. The bell it
-meets 37 times is the one that makes a place at **120 decisions**.
+meets 37 times is the one that makes a place at **120 calling positions**.
 The others each make one at 119. In particular the sixth in the
 printed 393 makes sevenths at 59 plains and fifths at 61 bobs.
 
@@ -36,8 +36,8 @@ would be exceptions.
 
 Count the crossing in the direction indicated, with the first bell
 moving out and the second moving in. Count the ordered pair in
-fourths and fifths immediately before each decision. All 834
-decisions count, including plains.
+fourths and fifths immediately before each calling position. All 834
+calling positions count, including plains.
 
 | Crossings at the back | Fourths and fifths | Forced omissions |
 | --- | --- | --- |
@@ -59,10 +59,10 @@ omissions](different-5002.md). The existence of an inequivalent
 list remains open.
 
 To see why the crossing counts can be predicted, let the last four
-bells immediately before a decision be $defg$. Write down $ef$
+bells immediately before a calling position be $defg$. Write down $ef$
 and $fg$. Cross out the pair that actually exchanges. The unused
 pair is precisely the pair in fourths and sixths before the next
-decision, in that order. This holds across rounds as well. Thus an
+calling position, in that order. This holds across rounds as well. Thus an
 ordered pair's total is its number of occurrences as $ef$ plus its
 number as $fg$ minus its number as $df$. The full set of 840
 labels would contribute 20. Subtract the contributions of the six

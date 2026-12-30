@@ -116,8 +116,8 @@ require any symmetry of the starts.
 
 The same computation also tests a 5,002 with the six omitted
 back fours of Weeks, up to renaming and reversal. Call this list
-W. Count the first four bells before each decision, starting with
-a decision at rounds and finishing `3.1.3`. A close match changes
+W. Count the first four bells before each calling position, starting with
+a calling position at rounds and finishing `3.1.3`. A close match changes
 at most twelve marks.
 
 [Six corrections](../other-designs/close-matches.md#why-a-group-appears)

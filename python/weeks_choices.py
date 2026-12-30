@@ -59,7 +59,7 @@ def outputs(path):
     exact, keep = read(path)
     hist = Counter()
     table = ['From\tThrough\tCallings\tMinimum\tAt minimum\tMaximum\tAt maximum']
-    best = ['Bobs\tCommon start\tAt minimum\tTypes\tDifferent decisions\tCalling']
+    best = ['Bobs\tCommon start\tAt minimum\tTypes\tDifferent calling positions\tCalling']
     costs = ['Common start\t'+'\t'.join(map(str, range(393, 475, 3)))]
     top = 500
     for same in sorted(exact, reverse=True):
@@ -113,11 +113,11 @@ def verify(data):
         assert Counter(r[:4] for r, _ in prefix(w)) == TABLE
         if b in FILES:
             stem = '5002-weeks-'+str(b)
-            note = f"Keep the first {end} decisions of Richard Weeks's 468-bob calling."
+            note = f"Keep the first {end} calling positions of Richard Weeks's 468-bob calling."
             proof = text_calling(w, rows_rung).replace('393 bobs', f'{b} bobs')
             printed[stem+'.txt'] = proof.replace('Begin with a plain', note+'\nBegin with a plain')
             printed[stem+'.tsv'] = tsv(w)
-            print(b, 'bobs, first', end, 'decisions,', typ, 'course callings')
+            print(b, 'bobs, first', end, 'calling positions,', typ, 'course callings')
     assert not schedules
     return printed
 

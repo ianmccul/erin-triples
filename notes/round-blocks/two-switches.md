@@ -12,10 +12,10 @@ and recovers 36 of the missing rows.
 
 ## Change just two Q-sets
 
-Look at the row immediately **before** each decision. With either
+Look at the row immediately **before** each calling position. With either
 calling we see exactly the same 834 rows, in a different order.
-Here are the only six rows at which we make a different decision.
-Count the opening plain as decision 1.
+Here are the only six rows at which the call differs.
+Count the opening plain as calling position 1.
 
 | Row | Position in A | Call in A | Position in B | Call in B |
 | --- | ---: | :---: | ---: | :---: |
@@ -35,7 +35,7 @@ successors of the three rows in the order shown are `1324657`,
 `1324657` and `1325674`.
 
 To see why this still comes round in one block, cut after
-each of these six decisions. The five pieces between them
+each of these six calling positions. The five pieces between them
 fit in the opposite order. Each piece goes **forwards**, with
 only its last letter changed.
 
@@ -48,12 +48,12 @@ only its last letter changed.
 | 749–789 | 389–429 | 41 |
 
 There is a surprise when we compare the two callings *by position*.
-They agree throughout decisions **427 to 750**, although the actual
+They agree throughout calling positions **427 to 750**, although the actual
 pieces are in opposite order. They ring the same 1,944 changes
 starting at `7154326` and `7251463` respectively. Renaming `1234567`
 to `2641537` takes every row of the first passage to the corresponding
 row of the second. The calling comes back together at `4617235`
-before decision 790.
+before calling position 790.
 
 | Letters | Bobs in A | Bobs in B | Different letters |
 | --- | ---: | ---: | ---: |
@@ -72,7 +72,7 @@ Five have 396 bobs, three have 393. All miss Weeks's 38 rows.
 
 Here is a small calculation using the [same method as for the
 420s](../missing-rows/move46.md). Fix just the first 387 and last 45 letters. The
-402 decisions still to be made take us from `2163745` to `4617235`.
+402 calls still to be made take us from `2163745` to `4617235`.
 Count both endpoints when listing the 403 rows we need.
 
 * The known rows at the two ends, including the endpoints of the

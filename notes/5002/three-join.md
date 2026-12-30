@@ -14,11 +14,11 @@ and `2163457`. These three blocks have no row in common. Find the one
 bob in each with `6321` at the front. Make three plains in their place.
 The result is the printed calling, with $218+89+89-3=393$ bobs.
 
-Here is why the join works, starting with that 5,002. The decisions
+Here is why the join works, starting with that 5,002. The calling positions
 are numbered from one. Read at every plain or bob, including the
 plain from rounds.
 
-| Decision | Change | Before | Next decision with a bob | Next decision with a plain |
+| Calling position | Change | Before | Next calling position with a bob | Next calling position with a plain |
 | ---: | ---: | --- | --- | --- |
 | 444 | 2,659 | `6321745` | `3167245` | `3164257` |
 | 624 | 3,739 | `6321457` | `3164257` | `3165274` |
@@ -53,29 +53,29 @@ They are settings of kinds 4 and 5 in
 [Claude's catalogue](https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt).
 The construction can be checked with the explicit sources alone.
 
-In the separate blocks **833 of the 834 decisions** can be taken
+In the separate blocks **833 of the 834 calling positions** can be taken
 directly from those two sources. This means the same actual row
 before the call and the same call. The only new link is the plain
 from `2351746` with the short finish. After joining at `1243`,
-831 decisions can still be borrowed. The [recipe](../../data/source-passages.tsv)
+831 calling positions can still be borrowed. The [recipe](../../data/source-passages.tsv)
 takes 454 from A and 377 from B in 46 passages. A passage may run
 through the head of its source block. Make three extra plains as
 follows.
 
-| Decision | Change | From |
+| Calling position | Change | From |
 | ---: | ---: | --- |
 | 443 | 2,653 | `1243576` |
 | 725 | 4,345 | `1243765` |
 | 834 | 4,999 | `2351746` |
 
-The plain at decision 161, which completes the join at `1243`, was
-already available in B. Decision 834 is common to the joined and
+The plain at calling position 161, which completes the join at `1243`, was
+already available in B. Calling position 834 is common to the joined and
 separate versions.
 
 Both constructions have **the same design as
 [Richard Weeks's original](https://complib.org/composition/124721)**
 when we compare the 38 missing rows and the 840 counts of the
-orders of the front four bells at decisions. A different construction
+orders of the front four bells at calling positions. A different construction
 has given us a way to understand the same table. The question of
 a single round 5,002 on any other table, apart from reversal, is open.
 
@@ -89,27 +89,27 @@ have the same twenty passages. [Check directly from pages 1 and 3](../../python/
 ## Can we borrow even more?
 
 With these two sources, in this labelling, at most 831 of the 834
-decisions can be borrowed for a single true 5,002. **Exactly thirteen**
+calling positions can be borrowed for a single true 5,002. **Exactly thirteen**
 callings achieve this, the thirteen above. This conclusion allows
 all the ordinary starts, all the calls and all the omissions to change.
-It even allows taking different decisions separately from the two
+It even allows taking different calling positions separately from the two
 sources.
 
-For the upper bound use the [direct encoding of decisions](course-prefix.md).
-Each possible decision has an indicator. At every occupied label
+For the upper bound use the [direct encoding of calls](course-prefix.md).
+Each possible call has an indicator. At every occupied label
 use exactly one of the three rows. Require exactly one incoming
 and one outgoing arrow at each selected row, with the correction
 at rounds. Try all 184 lists of omissions. Exclude isolated plain
 courses and closed groups of five bobs, each too short to be the
 one block. Allow other separate blocks at this stage.
 
-Count one for any decision whose pair of row and letter is absent
+Count one for any calling position whose pair of row and letter is absent
 from both sources. Bound the sum using a sequential counter. For
 each solution, ring every block out in full, record the result
-and exclude that exact set of decisions before solving again.
+and exclude that exact set of calls before solving again.
 The auxiliary variables do not affect the recorded calling.
 
-| Decisions from neither source | One block | Separate blocks after the two short-cycle exclusions |
+| Calling positions from neither source | One block | Separate blocks after the two short-cycle exclusions |
 | ---: | ---: | ---: |
 | 0 | 0 | 0 |
 | 1 | 0 | 1 |
@@ -119,7 +119,7 @@ The auxiliary variables do not affect the recorded calling.
 | 5 | 87 | 126 |
 | 6 | 0 | 0 |
 
-Of the 87 with five new decisions, 75 have 459 bobs and 12 have
+Of the 87 with five new calling positions, 75 have 459 bobs and 12 have
 468. The enumeration used CaDiCaL via Python-SAT. It has no
 separate proof certificate. The concrete constructions have a
 direct check without a solver.
@@ -150,7 +150,7 @@ up to direction. The two 1,692s on page 3 account for all thirteen
 joins with that length and a period of 141 letters.
 
 For this count the program uses each of the 512 possible sets of
-decision rows. Only sixty decisions, in twenty triples, can vary
+rows at calling positions. Only sixty calls, in twenty triples, can vary
 for a fixed set. Follow the fixed stretches from one of these sixty
 to the next. If some fixed circuit is missed there cannot be one
 block. Otherwise try the $2^{20}$ choices of the triples, checking
@@ -165,7 +165,7 @@ one witness for each class.
 
 ## Can we keep just one of the whole blocks?
 
-Keep only the 180 rows before the decisions in one of the two
+Keep only the 180 rows before the calling positions in one of the two
 1,080s. Require that these are all used as ordinary starts.
 They can occur in **any order**, with **either call** at each.
 The rest of the 5,002 is free. Permit all renamings and either
@@ -206,7 +206,7 @@ python3 -B python/three_blocks.py
 python3 -B python/source_passages.py
 ~~~
 
-The optional test of borrowing the most decisions requires Python-SAT.
+The optional test of borrowing the most calling positions requires Python-SAT.
 The second run includes all the smaller cases.
 
 ~~~sh

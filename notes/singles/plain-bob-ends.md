@@ -6,12 +6,12 @@
 
 **A single non-closing finish is quite natural with an ordinary bob.**
 Here is a comparison with [Erin, with and without ordinary singles](six-finishes.md). Keep the same 13 changes of Plain Bob
-Triples between decisions throughout. Just changing the set of permitted
+Triples between calling positions throughout. Just changing the set of permitted
 lead ends can take us from **one** non-closing finish to **714**.
 
 Start at rounds at a lead head. Count rounds among the 5,040 distinct
-rows. Stop just before the last decision. The numbers below count
-distinct last rows. An end is non-closing if no permitted final decision
+rows. Stop just before the last calling position. The numbers below count
+distinct last rows. An end is non-closing if no permitted final call
 takes it to rounds.
 
 | Lead ends allowed | Possible last rows | Would close | Non-closing |
@@ -33,7 +33,7 @@ This argument works whenever the treble leads just at the beginning
 and end of each lead and both choices leave it leading.
 
 Take all 720 rows with the treble leading. Pair each lead end with the
-following lead head. The 359 actual decisions leave just two rows
+following lead head. The 359 actual calls leave just two rows
 unpaired, rounds and the last row. Now pair the same 720 rows a second
 way by applying a plain to each. This pairs them all, since a change
 is its own inverse and moves at least two bells.
@@ -41,7 +41,7 @@ is its own inverse and moves at least two bells.
 **Start at rounds and follow the two sorts of pairs alternately.**
 The only other loose end is the last row of the 5,039. Thus it must be
 reachable by a plain followed by some number of pairs of the form
-“actual decision, plain”. We can follow actual decisions either way.
+“actual call, plain”. We can follow actual calls either way.
 
 With only plains and bobs each pair does nothing or rotates the three
 bells in places 2, 3 and 4. Starting with a plain from rounds gives
@@ -63,7 +63,7 @@ can be non-closing. In the [table of pairs](../../data/two-lead-ends.tsv) the
 pair `127` and `12345` attains four.
 
 **Erin is a principle.** There is no fixed hunt bell to mark the
-decisions this way. The [short proof for Erin](../overview/5039-finish.txt)
+calling positions this way. The [short proof for Erin](../overview/5039-finish.txt)
 uses the distribution of bells over the sixes to recover the first
 four places. It gives a similarly tight restriction by a different
 route. The end `2143765` therefore cannot tell us whether two
@@ -95,14 +95,14 @@ finish they use none.
 | Odd finishes | 3 | 9 | 27 | 80 | 108 | 99 | 33 |
 
 These numbers include the ends that would come round. **Just one
-occurrence of C** among the 359 decisions, with no singles, opens
+occurrence of C** among the 359 calling positions, with no singles, opens
 up nine fresh ends. For example the calling ending `1362745` has
 its only C at lead 14.
 
 To prove the minimum for each row, follow the alternating pairs as
-before. From `1243657` try every step consisting of a decision
+before. From `1243657` try every step consisting of a call
 followed by a plain. Count one for a C and zero otherwise. Keep the
-least cost to each row. No step uses an actual decision twice along
+least cost to each row. No step uses an actual call twice along
 the path between the loose ends, so this is a lower bound. A true
 calling attaining each bound proves equality. The checker calculates
 all the bounds and rings every calling separately.
@@ -118,7 +118,7 @@ leave the treble leading and make at least one swap. Plain hunt `1`
 would repeat the start of that very lead, so omit it. There are 11
 other individual changes and 55 unordered pairs. For the treble-leading
 rows, the 13 internal changes together act as `1`. With 47 pairs
-these links and the two decisions cannot even reach all 720 such rows
+these links and the two calls cannot even reach all 720 such rows
 from rounds. With the other eight pairs every finish permitted by the
 pairing argument is realised in the table. A and B in **that table**
 refer to its first and second place-notation columns.

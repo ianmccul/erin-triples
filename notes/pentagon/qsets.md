@@ -76,7 +76,7 @@ B    caebdfg
 F    caebfgd
 ~~~
 
-Just before the decision the row is `acbedgf`. Thus the pre-call
+Just before the calling position the row is `acbedgf`. Thus the pre-call
 front `acbe` and the next six's front `caeb` name exactly the same
 group. Use either convention throughout a check.
 

@@ -33,7 +33,7 @@ the five internal changes for the last dash. Expect `2143765`.
 
 ## Round 5,002s
 
-The usual start has a decision at rounds. Some examples move it by
+The usual start has a calling position at rounds. Some examples move it by
 one, two or three changes. Follow the instructions on each sheet.
 
 - [393 after Richard Weeks](5002-393.txt) · [Complib 175562](https://complib.org/composition/175562) · [Complib grid](../data/5002-393-complib.tsv) · [Note for the entry](5002-393-note.txt)
@@ -50,11 +50,11 @@ give the full calling with end rows.
 | What the calling retains | Bobs |
 | --- | --- |
 | The end of course 25 | [393](5002-course25-393.txt) |
-| First 101 decisions | [414](5002-weeks-414.txt) |
-| First 104 decisions | [417](5002-weeks-417.txt) |
-| First 122 decisions | [423](5002-weeks-423.txt) |
-| First 301 decisions | [456](5002-weeks-456.txt) |
-| First 397 decisions | [465](5002-weeks-465.txt) |
+| First 101 calling positions | [414](5002-weeks-414.txt) |
+| First 104 calling positions | [417](5002-weeks-417.txt) |
+| First 122 calling positions | [423](5002-weeks-423.txt) |
+| First 301 calling positions | [456](5002-weeks-456.txt) |
+| First 397 calling positions | [465](5002-weeks-465.txt) |
 
 ### Changing the start or the omissions
 
@@ -70,7 +70,7 @@ give the full calling with end rows.
 | Two halves | [405](5002-halves-405.txt) · [423](5002-halves-423.txt) | [Joining two 2,520s](../notes/5002/splice-5002.md) |
 | Five-part blocks of 1,260 and 3,780 | [462](5002-five-462.txt) · [Reverse](5002-five-462-reversed.txt) | [The joins](../notes/5002/splice-5002.md) |
 | [Three blocks](three-blocks.txt) and [two sources](two-sources.txt) | [393](5002-393.txt) · [462](5002-sources-462.txt) · [Thirteen joins](source-joins.txt) | [Two identical 1,080s](../notes/5002/three-join.md) |
-| An open 5,039 | [393](5002-match-393.txt) | [Matching decisions](../notes/pentagon/decision-sets.md) |
+| An open 5,039 | [393](5002-match-393.txt) | [Matching calling positions](../notes/pentagon/decision-sets.md) |
 | Saddleton’s 10,080 | [462](5002-from-xy-462.txt) · [465](5002-from-xy-465.txt) | [Following XY](../notes/5002/from-xy.md) |
 
 ## Two extents and separate blocks

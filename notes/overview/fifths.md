@@ -100,7 +100,7 @@ C    BBBPPPBBPB BPBBPPPBBB PBPPPBP
 | `1635274` | C | 162 | 14 | |
 
 The bobs at 204 and 283 are those in the little table above,
-in reverse order. After the join the singles are decisions 204
+in reverse order. After the join the singles are at calling positions 204
 and 597 of the 4,716. This block has 390 bobs and 394 plains.
 The 162s supply the other 28 bobs and 26 plains.
 

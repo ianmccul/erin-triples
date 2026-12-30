@@ -21,7 +21,7 @@ def sections():
     out = {}
     for section in blocks:
         info, *lines = section.splitlines()
-        name, n, _, k, _ = info.rsplit(maxsplit=4)
+        name, n, _, _, k, _ = info.rsplit(maxsplit=5)
         name = name.strip()
         w = ''.join(''.join(lines).split())
         assert set(w) == {'P', 'B'} and len(w) == int(n) and w.count('B') == int(k)

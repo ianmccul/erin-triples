@@ -5,7 +5,7 @@
 
 Take any of the **97,374,548 known bobs-only 5,039s**. After one
 renaming, you can find a round 5,002 agreeing with it on at least
-**818 of the 834 decisions**. Count a match only when exactly the
+**818 of the 834 calling positions**. Count a match only when exactly the
 same row is followed by the same plain or bob. The order can change.
 
 You can also find a round 5,002 with at least **4,986 of its 5,002
@@ -14,7 +14,7 @@ followed by the same next row. The choice of 5,002 can depend on
 which question you ask.
 
 Both bounds are sharp. For **66** of the 5,039s the most possible
-is 818 decisions. For **156** the most possible is 4,986 changes.
+is 818 calling positions. For **156** the most possible is 4,986 changes.
 These maxima allow any true round 5,002 at the usual starting point,
 including a possible undiscovered design. On the 5,039 side the
 question of other designs [remains open](../overview/open-extent.md).
@@ -24,7 +24,7 @@ question of other designs [remains open](../overview/open-extent.md).
 Take [the 391](../../callings/open-5039-391.txt) from `5126374` and
 [the 394](../../callings/open-5039-394.txt) from `6314527`. P makes sevenths
 and B makes fifths. Begin with `3.1.3.1.3`, repeat it between
-successive letters and finish with it. Number the decisions from 1.
+successive letters and finish with it. Number the calling positions from 1.
 The printed 391 has plains at 25, 32 and 787. Leave them out to
 get four strings of letters.
 
@@ -166,36 +166,36 @@ put `3.1.3.1.3` between letters and finish with `3.1.3`. The
 | 391 | 832 | 821 | 4,989 |
 | 394 | 832 | 824 | 4,992 |
 
-For the first number count only rows at which a decision is made.
+For the first number count only rows at which a call is made.
 Both open callings have the same 840 rows immediately before
-decisions if we include the final row at which the decision is
+calling positions if we include the final row at which the call is
 missing. Of the 834 rows of the 393, only its opening `3645271`
 is absent. In the 391 the gap is at `1562473`, in the 394 at
-`3641725`. Both are decisions of the 393. This accounts for
+`3641725`. Both occur at calling positions of the 393. This accounts for
 $834-1-1=832$.
 
 [The full comparison](../../data/decision-rows.tsv) gives the positions and
 letters. Each line is a single row in the common bell names.
-A blank means that the row is missing at decisions, a dash the
+A blank means that the row is missing at calling positions, a dash the
 final gap. There are eleven different letters among the 832
 in the first comparison and eight in the second. The 393 attains
 the best possible values for all three columns in each comparison.
-For matching decisions the 394 has exactly one best choice of
+For matching calling positions the 394 has exactly one best choice of
 a 5,002 and its starting row. The 391 has two. All use 393 bobs.
 
 ## Why 833 is the most possible
 
-Suppose the first and last decisions of a round 5,002 both agree
-with the 5,039. The last decision followed by `3.1.3` brings up
+Suppose the first and last calling positions of a round 5,002 both agree
+with the 5,039. The last calling position followed by `3.1.3` brings up
 the opening row of the 5,002. These three changes are always present
-after a decision in the 5,039, even after its last one. So the
-opening row occurs four changes after that decision and also at
-another decision. The decisions are six changes apart and the
+after a calling position in the 5,039, even after its last one. So the
+opening row occurs four changes after that calling position and also at
+another calling position. The calling positions are six changes apart and the
 5,039 is true. This is impossible.
 
 Hence 833 is an upper bound in any design. To attain it one must
-omit the first or the last decision and keep all the others. From
-one matching decision the next pre-call row is determined by the
+omit the first or the last calling position and keep all the others. From
+one matching calling position the next pre-call row is determined by the
 letter and `3.1.3.1.3`. By truth the next match has to follow
 immediately. All 833 therefore come in a single run.
 
@@ -217,7 +217,7 @@ below finds exactly this number with 833 matches.
 ## Matching the rows alone
 
 The following table distinguishes two conventions. The first column
-allows the missing decision of the 5,039 to count as a position. The
+allows the missing call of the 5,039 to count as a position. The
 second counts just the 839 positions where a P or B is made. At this
 stage we disregard the letters.
 
@@ -264,7 +264,7 @@ of the 798 rows into the union and the others lose at least 171.
 In each of the ten there is one extra pre-call row, the new opening.
 The choice constrained is one of the other five. The only setting
 with neither a forward nor a reverse fit is the one with no open
-extent. To count actual decisions, subtract one if the final row is
+extent. To count actual calls, subtract one if the final row is
 in the short set and take the best fit over the available renamings.
 
 There is also a short route to excluding an unknown 5,002 from
@@ -279,12 +279,12 @@ the letters also suffices on its own.
 
 ### Which 5,002s have to be considered?
 
-Use common bell names in which the rows immediately before decisions
-are even. Renamings of the opposite parity cannot match decisions.
+Use common bell names in which the rows immediately before calling positions
+are even. Renamings of the opposite parity cannot match calling positions.
 Nor can they match internal changes. The place made by an internal
 change is fixed by the parity of the row before it.
 
-If a short calling agrees on at least 818 decisions it can have
+If a short calling agrees on at least 818 calling positions it can have
 at most 16 ordinary six starts outside the long family's union.
 Indeed a pre-call row specifies the start of its six by undoing
 `3.1.3.1.3`. For 4,986 common changes the same bound holds since
@@ -304,7 +304,7 @@ completeness for the 34 known patterns.
 ### Counting the letters
 
 The [first program](../../python/decision_sets.py) forms all the sets of rows.
-Group the sources of decisions by the order of their first four
+Group the sources of the calls by the order of their first four
 bells. The plains and bobs from these three sources lead to the
 same three potential destinations. Match the active sources to
 the active destinations. In these data each match is unique except
@@ -352,10 +352,10 @@ when that row is the same and four otherwise. In the short group
 
 only the internal change from `2314567` can be absent in the long
 six. This gives a cost independent of the Q-set choices. Add it
-to the number of lost decisions and minimise again. For the two
+to the number of lost calling positions and minimise again. For the two
 comparisons in the example, all 4,168 internal changes agree.
 
-[Counts by bobs](../../data/decision-counts.tsv) · [Best decisions against best
+[Counts by bobs](../../data/decision-counts.tsv) · [Best calling positions against best
 individual changes](../../data/decision-steps.tsv) · [88 examples](../../data/decision-extremes.tsv)
 
 The examples include all 66 callings at 818, the six at 819,

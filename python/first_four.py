@@ -158,7 +158,7 @@ def watch(groups):
 
 
 def table(tests):
-    lines = ['Groups\tTotal\tFirst four before a decision\tMissing sixes']
+    lines = ['Groups\tTotal\tFirst four before a calling position\tMissing sixes']
     for m, t in sorted(tests.items()):
         fields = [str(len(t)), str(2*len(t)), ' '.join(watch(t)), ' '.join(m)]
         lines.append('\t'.join(fields))
@@ -167,7 +167,7 @@ def table(tests):
 
 def demo():
     a, b = example()
-    print('First plain and next six decisions', *a[:7])
+    print('First plain and next six calling positions', *a[:7])
     for seq, m in ((a, WEEKS), (b, OTHER)):
         assert decode(seq) == {m: [()]}
         print('Omitted labels', *m)
@@ -345,7 +345,7 @@ def check_all(program):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     g = p.add_mutually_exclusive_group()
-    g.add_argument('--read', type=Path, help='first four bells at the decisions, in any order')
+    g.add_argument('--read', type=Path, help='first four bells at the calling positions, in any order')
     g.add_argument('--example', choices=['393', 'reverse'], help='write an example input')
     g.add_argument('--table', action='store_true', help='one short test for each of the 184 lists')
     g.add_argument('--all', type=Path, help='run the stronger test with compiled near_distance.cpp')

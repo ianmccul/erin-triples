@@ -20,7 +20,7 @@ only possibility for a single round 5,002.
 
 An ordinary six has a four-bell suffix and three possible starting
 rows. Work round the block in the direction of `3.1.3.1.3` and
-then a decision. Fix the starting row of the short group at rounds
+then a call. Fix the starting row of the short group at rounds
 for counting purposes. Read the first four bells of each starting
 row. Every 5,002 in [the earlier sample](../other-designs/near-mixtures.md) and
 both new examples admit the [same type of correction](../other-designs/near-distance.md).

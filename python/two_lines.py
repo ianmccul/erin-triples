@@ -36,7 +36,7 @@ def references():
 
 
 def phase_check():
-    """A different first call position changes every bell's work."""
+    """A different first calling position changes every bell's work."""
     # In each reference the first and last letters are plains. Compare
     # all four starts against the other three. Use both first letters
     # in the competing composition and only the common length of the

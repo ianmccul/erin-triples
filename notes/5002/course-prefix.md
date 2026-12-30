@@ -13,14 +13,14 @@ same 25th course end by different routes. [Exchanging finishes](../repetition/bo
 there makes both callings false.
 
 Start Erin Triples from rounds, plains and bobs only, with a
-decision at change one. The last changes are `3.1.3`. Count plains
-as well as bobs when numbering the decisions. The first seven courses
+calling position at change one. The last changes are `3.1.3`. Count plains
+as well as bobs when numbering the calling positions. The first seven courses
 are `a b c d e f g` in Weeks's notation. They end at `1756324` after
-588 changes, 98 decisions and 56 bobs. All 21,218 finishes continue
+588 changes, 98 calling positions and 56 bobs. All 21,218 finishes continue
 with a bob and two plains. The next position is the first place
 where they can differ.
 
-| Keep this many decisions | Last row of opening | True finishes | Least bobs | At minimum | Grid |
+| Keep this many calling positions | Last row of opening | True finishes | Least bobs | At minimum | Grid |
 | ---: | --- | ---: | ---: | ---: | --- |
 | 98 | `1756324` | 21,218 | [414](../../callings/5002-weeks-414.txt) | 25 | [TSV](../../data/5002-weeks-414.tsv) |
 | 102 | `2437651` | 10,474 | [417](../../callings/5002-weeks-417.txt) | 27 | [TSV](../../data/5002-weeks-417.tsv) |
@@ -38,14 +38,14 @@ and any total of bobs. For smaller openings the tables give counts
 within Weeks's [prescribed counts and omissions](../overview/weeks-5002.md#precisely-what-is-minimal).
 In particular 393 is a minimum under those restrictions. The
 [other 393](../../callings/5002-second-393.txt), which recovers 36 of Weeks's missing
-rows, departs from Weeks at the second decision.
+rows, departs from Weeks at the second calling position.
 
 ## Just two ways home
 
-Keep 302 decisions, through the eighth of course 22. The next **95**
+Keep 302 calling positions, through the eighth of course 22. The next **95**
 are forced. At `3641725` a bob gives Weeks's finish. A plain gives
 the alternative with 465 bobs. These are the only two ways home.
-Decision 302 matters. With one fewer fixed there is even a finish
+Calling position 302 matters. With one fewer fixed there is even a finish
 with 456 bobs.
 
 Use Weeks's numbering throughout. Write down his 834 letters, including
@@ -61,7 +61,7 @@ them is intact.
 
 ### Why only those two?
 
-Look at the row **before** each decision. These rows are even.
+Look at the row **before** each calling position. These rows are even.
 Their last four bells label the classes of six. Six classes are
 absent. Every other label has exactly one row, including `4567`,
 represented by rounds. There are three possible even rows per label.
@@ -108,7 +108,7 @@ Once that line is bobbed, plains on the third would shut off
 can be taken either way and the two routes above trace both
 circuits. The program also tests all sixteen settings.
 
-After only 165 decisions the same rules leave one of 54 lists,
+After only 165 calling positions the same rules leave one of 54 lists,
 with 822 rows required and 846 possible. Allowing all joint counts
 leaves eight sets of rows and ten free Q-sets on each. Of the
 8,192 settings exactly 400 are single circuits. This calculation
@@ -141,12 +141,12 @@ which would close too soon. Longer separate circuits may remain.
 Every true finish satisfies these conditions.
 
 Excluding Weeks's list leaves 76 candidates avoiding the 98 labels
-at the decisions. Requiring the arrival at `1756324` immediately
+at the calling positions. Requiring the arrival at `1756324` immediately
 eliminates two more. The first calculation includes those two and
 rules out all 76 together.
 
 **Could the counts change?** Now fix the missing list. Count each
-order of the first four bells just before the 834 decisions. These
+order of the first four bells just before the 834 calling positions. These
 give the same information as the usual counts at the starts of
 sixes, since `abcd` becomes `badc` after either call, including
 the call into the short group. If a count differs from Weeks's,
@@ -185,7 +185,7 @@ python3 -B python/count_finishes.py --length 98
 python3 -B python/course_prefix.py --encoding all
 ~~~
 
-The 98-decision enumeration above fixes Weeks's counts and omissions.
+The enumeration with 98 calling positions above fixes Weeks's counts and omissions.
 The [C++20 search with `n=98`](prefix-rows.md#reproduce) justifies
 those inputs independently. The following two SAT tests do that too. Use Python with `python-sat` available. The original
 runs used `python-sat` 1.9.dev27 with Kissat 4.0.4. Allow time

@@ -1,6 +1,6 @@
 // Join paths at the twenty Q-sets. No reductions by relabelling.
 // Input from decision_sets.py. Each compressed path ends at one
-// of the sixty rows at the free decisions.
+// of the sixty rows at the free calling positions.
 #ifdef NDEBUG
 #error Keep assertions enabled
 #endif
@@ -87,7 +87,7 @@ struct Search {
             return;
         }
         // Each potential cut names the source of the gap. If this
-        // decision and its partner lie on different circuits, crossing
+        // calling position and its partner lie on different circuits, crossing
         // their destinations joins the circuits into one open path.
         assert(first && first!=all);
         for (auto& c:cuts) {

@@ -1,13 +1,13 @@
 # Which 38 were left out?
 
-At the **fifth call position**, a bob means Weeks's set and a plain
+At the **fifth calling position**, a bob means Weeks's set and a plain
 means the other set. It is change 25, counting the first plain as
 position 1. This works within the **2,670,882 callings** at Weeks's
 counts and omissions and the same number with the letters read in
 reverse order. All start with a plain and finish `3.1.3`.
 There may be other families.
 
-| Call position | Change | Weeks's 38 absent | Other 38 absent |
+| Calling position | Change | Weeks's 38 absent | Other 38 absent |
 | ---: | ---: | --- | --- |
 | 5 | 25 | Bob | Plain |
 | 7 | 37 | Bob | Plain |
@@ -98,12 +98,12 @@ position can always distinguish the omissions.
 ## How many calls must be changed?
 
 Compare letters at the same positions, counting one difference for
-each changed decision. With equal totals of bobs, one bob moved
-changes two decisions. The following minima are over all callings
+each changed calling position. With equal totals of bobs, one bob moved
+changes two calling positions. The following minima are over all callings
 in the indicated direction at the stated counts and omissions.
 Exclude the reference itself. Each minimum is attained once.
 
-| Reference | Missing rows | Fewest changed decisions | Bobs in that calling | Fewest changed decisions at the same number of bobs |
+| Reference | Missing rows | Fewest changed calling positions | Bobs in that calling | Fewest changed calling positions at the same number of bobs |
 | --- | --- | ---: | ---: | ---: |
 | Printed 393 | Weeks | 133 | 396 | 138 |
 | Printed 393 | Other | 287 | 426 | 390 |

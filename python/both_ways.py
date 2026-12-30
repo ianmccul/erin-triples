@@ -1,6 +1,6 @@
 """Can we exchange finishes to change which rows a 5,002 leaves out?
 
-Use only the rows immediately before the 834 decisions in the two
+Use only the rows immediately before the 834 calling positions in the two
 reference callings and their reversals. All omissions and both arrows at
 each row are initially allowed. Python 3.10+, no SAT solver. See both-ways.md.
 """
@@ -129,7 +129,7 @@ def short_paths(common, backward):
             graph[u].append((b, v))
     assert all(len(links) == 2 for links in graph.values())
     # END is rounds followed by the two artificial changes. A true
-    # passage cannot use the label 4567 again at an interior decision.
+    # passage cannot use the label 4567 again at an interior calling position.
     active = [(start, '', {start[3:]})]
     all_words = Counter([start])
     ends, counts = [], []

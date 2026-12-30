@@ -1,6 +1,6 @@
-// Read 512 permutations of 834 decisions from both_ways.py.
-// Each gives two alternative maps. The first 60 decisions are
-// 20 triples of switches. The other 774 decisions are fixed.
+// Read 512 permutations of 834 calling positions from both_ways.py.
+// Each gives two alternative maps. The first 60 calling positions are
+// 20 triples of switches. The other 774 calling positions are fixed.
 // Count every setting, without pruning by bob count or by Q-set pair.
 #ifdef NDEBUG
 #error Compile with assertions enabled

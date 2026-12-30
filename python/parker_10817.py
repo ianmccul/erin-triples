@@ -8,8 +8,8 @@ from itertools import combinations, permutations
 
 from check_394 import BELLS, START, CALLING, nxt, parity, ring
 
-# The first decision is at rounds. Within a course there are seven
-# decisions. The first stands in column 1, the last in column 7.
+# The first calling position is at rounds. Within a course there are seven
+# calling positions. The first stands in column 1, the last in column 7.
 SINGLE = 'SPBBBBP'
 PLAIN = 'PPBBPPP'
 A = SINGLE + 'SPBBPPP'

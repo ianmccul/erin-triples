@@ -24,7 +24,7 @@ AT_POS = {'A': 2, 'B': 3}
 RENAME = {'A': '1642357', 'B': '3517246'}
 BRIDGE = {'A': BRIDGES, 'B': {R: '2143657', '6351724': '3615742'}}
 # Sort the 10 joints along the line from H, then give the corresponding
-# first four after the decision, reading BOTH families in Weeks's direction.
+# first four after the calling position, reading BOTH families in Weeks's direction.
 ORDER = {'A': list(range(10)), 'B': [(7-i)%10 for i in range(10)]}
 NEW = {'A': '1463 3421 2134 4162 6241 1236 3612 2643 4326 6314'.split(),
        'B': '4623 4261 6142 6413 1364 1632 3216 3124 2431 2346'.split()}
@@ -76,7 +76,7 @@ def tables(bodies, source):
         assert len(p) == 840
     for tree in forward, back:
         assert Counter(map(len, tree.values())) == {1: 5010, 3: 30}
-    # Every actual decision at a unit end occurs in the original.
+    # Every actual call at a unit end occurs in the original.
     old = arrows(source)
     assert all(old[b[-1], t] == 1 for b in bodies.values() for t in exits(b[-1]))
     return phase, forward, back

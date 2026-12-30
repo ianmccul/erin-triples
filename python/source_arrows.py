@@ -60,9 +60,9 @@ def search(limit, solver):
             if len(blocks) == 1:
                 assert blocks[0] not in words
                 words.add(blocks[0])
-            # This set of 834 decisions determines all the ringing.
+            # This set of 834 calls determines all the ringing.
             sat.add_clause([-i for i in sorted(chosen)])
-    print('By number of blocks, new decisions and bobs', sorted(summary.items()))
+    print('By number of blocks, new calling positions and bobs', sorted(summary.items()))
     print('Single round blocks', len(words))
     thirteen = {line.split()[1] for line in read('source-joins.txt')}
     assert {w for w in words if w.count('B') == 462} == thirteen

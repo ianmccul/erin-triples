@@ -12,9 +12,9 @@ occur. Every one requires an even number of round blocks. So the
 marks of a peal cannot have this symmetry, even with no symmetry
 assumed in the sixes or the calling.
 
-There is a related test for **5,002**. Start with a decision at
+There is a related test for **5,002**. Start with a calling position at
 rounds and finish with `3.1.3`. Use the front four just before each
-decision. If a five-cycle changes **at most twelve marks**, a true
+calling position. If a five-cycle changes **at most twelve marks**, a true
 single round block has Weeks's counts and omissions, in one direction
 or the other. No assumption is made about a list of known designs.
 

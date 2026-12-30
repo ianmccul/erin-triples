@@ -143,7 +143,7 @@ def pairing_profiles(write=False):
         assert last-absent=={x for x in s if x[6]=='7'}
 
     # Positions are changes already rung. The 5,039 includes the row
-    # immediately before the missing last decision.
+    # immediately before the missing last call.
     columns=['393','468','391','394','406','424','469']
     sheet=['Row\tPairs\t'+'\t'.join(columns)]
     for x in sorted(rows,key=lambda r: lookup['393'][r]):

@@ -17,15 +17,15 @@ The minimum numbers of blocks already distinguish all three.
 | B | 1,918 | Four 396s and twenty-five 60s | 5,002 | 30 |
 
 Ring each line in the [file](../../callings/other-designs.txt) from its own starting
-row. The first change is a decision, `P` for 7 or `B` for 5. Follow each
-decision with `3.1.3.1.3`. On the line from rounds only, finish with
-`3.1.3` after the last decision. All the 60s use `BBPBP` twice. The
+row. The first change is a call, `P` for 7 or `B` for 5. Follow each
+call with `3.1.3.1.3`. On the line from rounds only, finish with
+`3.1.3` after the last call. All the 60s use `BBPBP` twice. The
 396s use one 22-letter calling three times, forwards or backwards,
 with the starting point adjusted. The 42 is a plain course.
 
 ## The design and its six missing tallies
 
-Before every decision tally the first four bells in order. There are
+Before every calling position tally the first four bells in order. There are
 834 readings and 840 possible orders. The **design** here specifies
 these 840 counts and the six entirely missing groups, with rounds at
 the short group. It leaves the starting rows of the ordinary sixes
@@ -70,18 +70,18 @@ possible 5,002s.
 The [two starting examples](../../callings/mark-seeds.txt) are full covers X and Y
 of 5,040 rows, each in 50 blocks. They are kinds 2 and 27 from
 [Claude's collection](https://github.com/ai-named-claude/bells/blob/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/kinds60.txt),
-turned to the convention of a decision first. X keeps the names.
+turned to the convention of a call first. X keeps the names.
 For Y, swap 2 with 3 and 4 with 6.
 
 Make a third cover Z by taking **Y backwards with 2 and 6 exchanged**.
-Count the first four places before decisions. In each of X, Y and Z
+Count the first four places before calling positions. In each of X, Y and Z
 mark the orders whose count is odd. The numbers of marks are 360,
 480 and 480.
 
 Keep an order if **one or all three** of X, Y and Z mark it. This
 gives exactly the 408 marks of the restored table. Reversal is easy
 to check because the first four bells `abcd` become `badc` at either
-decision. Start at the other side of the decision and exchange the
+call. Start at the other side of the call and exchange the
 two names. The program rings the three covers in full before comparing
 all 840 entries.
 
@@ -98,7 +98,7 @@ is one of two using kinds 2, 27 and 27.
 ## Why 32 and 30 are exact
 
 Read backwards from a pre-call row `abcdefg`. Its label is `defg`.
-After the five internal changes and the decision, the two possible
+After the five internal changes and the call, the two possible
 rows are `caebgdf` and `caebdfg`. At rounds use three internal
 changes, giving `2351746` or `2351467`. Thus the next first four
 places are determined before choosing the call. Call the current

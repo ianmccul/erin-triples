@@ -299,7 +299,7 @@ def check_sources(g,heads,old,new,catalogue):
                 v = (v-a)|b
         assert v==catalogue[6].keys()
     # The same twenty heads seen in the known 5,039s come from the
-    # seventh decision of T, one head for each cycle of the turn.
+    # seventh calling position of T, one head for each cycle of the turn.
     sel = {x for x in heads if '4' in (x[2],x[4])}
     assert len(sel)==20
     assert all(len(set(t)&sel)==1 for t in circuits({x:place(x,MIDDLE) for x in heads}))

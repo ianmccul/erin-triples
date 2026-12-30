@@ -1,7 +1,7 @@
-"""Compare the rows immediately before decisions at 5,002 and 5,039.
+"""Compare the rows immediately before calling positions at 5,002 and 5,039.
 
 For 5,039 include the final row at the gap. Count its contribution
-separately for the check that uses only the 839 actual decisions.
+separately for the check that uses only the 839 actual calls.
 See decision-sets.md.
 """
 import argparse
@@ -32,8 +32,8 @@ def end(x):
 
 
 def reverse(s):
-    """At a decision in the other direction read the old row after the
-    decision. From the next pre-call row undo five internal changes, or
+    """At a calling position in the other direction read the old row after the
+    call. From the next pre-call row undo five internal changes, or
     just three at rounds, then rename 3215476 to rounds."""
     assert BELLS in s
     u=rename({end(x) for x in s if x!=BELLS},'3215476')|{BELLS}
@@ -266,7 +266,7 @@ def count(matches,gaps):
     assert all(t%10==0 for t in [*full.values(),*actual.values(),*table.values()])
     assert all(table[a,b]==table[b,a] for a,b in list(table))
     print('Full and actual',[(k,n//10) for k,n in sorted(actual.items())])
-    print('At actual decisions',[(k,sum(n for (i,t),n in actual.items() if t==k)//10)
+    print('At actual calls',[(k,sum(n for (i,t),n in actual.items() if t==k)//10)
                                 for k in range(832,835)])
     print('Forward placements',[(k,sum(n for (a,b),n in table.items() if a==k)//10)
                                 for k in range(0,11,2)])

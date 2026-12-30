@@ -1,7 +1,7 @@
 """Recover the missing rows in 5,002 of Erin Triples from small tallies.
 
 Python 3.10+, standard library. No search through 5,002s needed.
-The first decision is at change one. Positions are counted just before
+The first calling position is at change one. Positions are counted just before
 each plain or bob. Use --help for the definitions. See back-calls.pdf.
 """
 import argparse

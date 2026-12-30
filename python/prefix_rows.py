@@ -110,7 +110,7 @@ def main():
         p.error('Use Python with assertions enabled')
     refs = examples()
     if a.name not in refs or not 1 <= a.length <= 834:
-        p.error('Use an example from 5002-openings.txt and 1 to 834 decisions')
+        p.error('Use an example from 5002-openings.txt and 1 to 834 calling positions')
     ref = refs[a.name]
     if a.emit:
         emit(ref[:a.length])

@@ -84,7 +84,7 @@ and B respectively.
 * The old way from $b$ to the new entry into B takes $7-i$ calls.
   The new way from $a$ takes one. Check whether the endpoints agree.
 
-There are seven choices of $i$ and ten plain or bob decisions, giving
+There are seven choices of $i$ and a plain or bob at each of ten calling positions, giving
 7,168 small tests. These are **all** the matches.
 
 | $a$ | $b$ | Old A | Old B | A to B | B to A |
