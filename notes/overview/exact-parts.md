@@ -65,7 +65,7 @@ A six uses the changes `3.1.3.1.3` followed by `7` (plain) or `5` (bob).
 The three even rows of a six have the same ordered last four bells, with
 the front three rotating. These three choices of entry give the same set of
 six rows. Thus an extent visits each of the $7·6·5·4=840$ suffixes once.
-See [Knuth, pp. 2–3](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf#page=2).
+See [Knuth, pp. 2–3](https://cs.stanford.edu/~knuth/erin-bobs.pdf#page=2).
 
 | Starting row | Next start after a plain | Next start after a bob |
 | --- | --- | --- |

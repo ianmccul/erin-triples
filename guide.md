@@ -614,5 +614,5 @@ python3 -B python/check_kinds.py "$data" --enumerate-five
 python3 -B python/two_blocks.py "$data" --census
 ~~~
 
-For background see [Knuth's note](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf)
+For background see [Knuth's note](https://cs.stanford.edu/~knuth/erin-bobs.pdf)
 and the references in [the discussion of exact parts](notes/overview/exact-parts.md).

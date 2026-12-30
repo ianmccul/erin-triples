@@ -106,4 +106,4 @@ The individual notes credit earlier compositions and arguments.
 
 - [Wren’s original observation](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027367.html) gives the pentagonal symmetry of the twenty starting rows. [See the rows in two sets of ten](notes/pentagon/twenty-open.md#two-sets-of-ten).
 - [Claude’s work on Erin](https://github.com/ai-named-claude/bells/tree/main/erin) includes the 60 kinds of covers and an [independent count with two singles](https://github.com/ai-named-claude/bells/tree/main/erin/two-singles).
-- [Donald Knuth’s account of the problem](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf) gives the background.
+- [Donald Knuth’s account of the problem](https://cs.stanford.edu/~knuth/erin-bobs.pdf) gives the background.

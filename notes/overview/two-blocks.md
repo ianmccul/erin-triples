@@ -17,7 +17,7 @@ second block. It is not a change from the end of the first block.
 From rounds, repeating the word immediately rings the first 2,520 again.
 
 This is the type of solution called *Erin2* by Andrew Johnson.
-[Knuth, page 5](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf#page=5)
+[Knuth, page 5](https://cs.stanford.edu/~knuth/erin-bobs.pdf#page=5)
 discusses his half peal, the single-swap way to join it, and earlier
 work by Philip Saddleton. The [two-part argument](exact-parts.md#two-parts)
 explains why a circuit covering all 420 pairs of sixes has to close

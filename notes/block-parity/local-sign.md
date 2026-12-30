@@ -29,7 +29,7 @@ $$
 $$
 
 for a bob and a plain respectively. These follow from the notation
-`3.1.3.1.3` and then `5` or `7`. See also [Knuth, pp. 2–3](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf#page=2).
+`3.1.3.1.3` and then `5` or `7`. See also [Knuth, pp. 2–3](https://cs.stanford.edu/~knuth/erin-bobs.pdf#page=2).
 
 Let $\sigma$ be the successor permutation on suffixes. Its sign is
 $(-1)^{840-k}=(-1)^k$. Apply the auxiliary swap $J(uvwx)=vuwx$

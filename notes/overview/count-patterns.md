@@ -12,7 +12,7 @@ the very same numbers by counting the first four bells at six starts.
 In [June 2024](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2024-June/027324.html)
 Philip Saddleton asked how few round blocks could between them cover
 the extent with bobs only. He pointed to three compositions on Complib.
-In [April 2026](https://cs.stanford.edu/~knuth/papers/erin-bobs.pdf#page=3)
+In [April 2026](https://cs.stanford.edu/~knuth/erin-bobs.pdf#page=3)
 Don Knuth described the problem of finding a complete set of blocks
 as a first step towards the peal.
 
