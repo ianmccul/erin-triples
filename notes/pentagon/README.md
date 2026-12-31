@@ -17,6 +17,7 @@ Recognising the twenty passages in the sixes and the calling.
 - [What eight pairings tell us](eight-pairings.md) · [PDF](../../pdf/eight-pairings.pdf) · [ZIP](../../downloads/eight-pairings.zip)
 - [Sixty circles give all the eights](sixty-circles.md) · [One page](../../pdf/sixty-circles.pdf)
 - [Wren’s five or the other ten](five-or-ten.md) · [PDF](../../pdf/five-or-ten.pdf) · [ZIP](../../downloads/five-or-ten.zip)
+- [Where the 1,153 come from](pairing-drawings.md) · [Two pictures](../../pdf/pairing-drawings.pdf) · [Draw your own](../../downloads/pairing-drawings.zip)
 - [Four back fours give the mark](four-looks.md) · [One page](../../pdf/four-looks.pdf)
 - [Combining the eleven marks](combined-marks.md) · [Wren’s proof for three bells](../../pdf/three-bells.pdf) · [Checks](../../downloads/combined-marks.zip)
 - [The two ways round a corner](paired-directions.md) · [Drawings](../../pdf/paired-directions.pdf) · [Checks](../../downloads/paired-directions.zip)

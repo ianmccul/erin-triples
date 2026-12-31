@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Where the 1,153 come from}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/pairing-drawings.md}{Details and checks}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\usetikzlibrary{arrows.meta}
+\newcommand{\heading}[2]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{25}{29}\selectfont\bfseries #2\par}}
+\tikzset{point/.style={circle,fill=white,draw=ink,line width=.6pt,inner sep=.5pt,minimum size=7.4mm,font=\sffamily\bfseries},
+ blank/.style={line width=.55pt,draw=gray!55},
+ axis/.style={densely dashed,line width=.85pt,draw=rust!85},
+ edge/.style={draw=teal,line width=2.1pt},
+ go/.style={draw=cool,line width=1.75pt,-{Stealth[length=3mm,width=2.35mm]}}}
+\begin{document}\color{ink}
+\heading{1\enspace /\enspace THE OTHER TEN}{Where the 1,153 come from}
+Take a complete set of round blocks. At each of the 120 even six starts
+\row{abcde7g}, write the pairing \row{ac bd eg}. Suppose we get the ten
+pairings outside \site{notes/pentagon/five-or-ten.md}{Wren's five}. How many
+sets of \textbf{all 840 starts} stay the same when we swap 2 with 4 and
+3 with 6 together?
+
+\begin{center}
+\lab{THE FIVE MISSING PAIRINGS}\\[4pt]
+\row{15 24 36\qquad16 25 34\qquad13 26 45\qquad14 23 56\qquad12 35 46}
+\end{center}
+
+\textbf{On the known tables there are \key{1,153}.} We count sets of starts.
+We allow the joins to break the symmetry. We do not require one block.
+
+\begin{center}
+\begin{minipage}[t]{.465\linewidth}\centering
+\lab{TABLE 7\quad A BELL MARK}
+\par\smallskip
+\begin{tikzpicture}
+\useasboundingbox (-2.72,-2.08) rectangle (2.72,2.28);
+\foreach \i/\b in {0/1,1/2,2/6,3/3,4/4}
+ \coordinate (b\b) at ({90-72*\i}:1.92);
+\foreach \m/\n in {1/2,1/3,1/4,1/6,2/3,2/4,2/6,3/4,3/6,4/6}
+ \draw[blank] (b\m)--(b\n);
+\draw[axis] (0,-1.99)--(0,2.2);
+\draw[edge] (b2)--(b4) (b3)--(b6);
+\foreach \b in {1,2,3,4,6}\node[point] at (b\b) {\b};
+\end{tikzpicture}
+\par{\sffamily\small Two fixed lines and four pairs.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\linewidth}\centering
+\lab{TABLE 27\quad A PAIRING MARK}
+\par\smallskip
+\begin{tikzpicture}
+\useasboundingbox (-2.72,-2.08) rectangle (2.72,2.28);
+\coordinate (A) at (-1.48,1.46);
+\coordinate (B) at (1.48,1.46);
+\coordinate (C) at (-1.48,-1.26);
+\coordinate (D) at (1.48,-1.26);
+\draw[axis] (0,-1.99)--(0,2.2);
+\draw[blank] (A)--(D) (B)--(C);
+\draw[edge] (A)--(B) (C)--(D);
+\foreach \b in {A,B,C,D}\node[point] (\b x) at (\b) {\b};
+\draw[go] (Ax)--(Cx);
+\draw[go] (Bx)--(Dx);
+\end{tikzpicture}
+\par{\sffamily\small Two fixed lines, two pairs of lines}\\[-2pt]
+{\sffamily\small and six pairs of arrows.}
+\end{minipage}
+\end{center}
+
+\sub{Mark a bell}
+The only fixed marks are 1 and 5. Put the mark at the centre and
+draw any of the ten lines between the other five bells. The picture
+shows the case with 5 at the centre. Reflection fixes the lines
+\row{24} and \row{36} individually. The other eight go in pairs.
+Six independent choices give $2^6=64$ drawings per mark.
+
+\sub{Mark a pairing}
+Only \row{15 24 36} stays put. Call the other four pairings
+\begin{center}
+\row{A\;16 25 34\qquad B\;13 26 45\qquad C\;14 23 56\qquad D\;12 35 46}.
+\end{center}
+The swap interchanges A with B and C with D. Between two points
+we can choose a line and either or both arrows, independently.
+Of the six lines, AB and CD stay put. The rest go in two pairs.
+None of the twelve arrows stays put. This gives $2^{2+2+6}=1,024$.
+Table 30 uses the same mark but has no choices, giving one more.
+
+\begin{center}
+{\large\bfseries\color{teal} $64+64+1,024+1=1,153$ sets of starts}
+\end{center}
+
+The mark determines the 120 starts with 7 in sixths.
+The drawings give the choices on the \emph{other} 720.
+The table, mark and drawing together specify all 840 starts.
+
+\newpage
+\heading{2\enspace /\enspace THE DRAWINGS}{What does a line change?}
+Each line or arrow changes the starts of \textbf{four sixes} together.
+Take the line AB on table 27. The four back fours stay put.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\lab{Without AB}&\row{1753264\quad 1756432\quad 5173426\quad 5176243}\\
+\lab{With AB}&\row{5173264\quad 5176432\quad 1753426\quad 1756243}\\
+\end{tabular}
+\end{center}
+
+Make the four choices shown in the square on page 1, both horizontal
+lines and both downward arrows. The \site{data/table-27-starts.txt}{840 starts}
+give \site{data/table-27-blocks.tsv}{60 round blocks} covering all
+5,040 rows once. The \site{python/pairing_drawings.py}{checker} reads
+the five count columns, derives the exchanges, checks that all the choices
+are independent and makes the actual drawings into sets of starts.
+
+\sub{How many have a symmetry?}
+Keep 7 in sixths and fix Wren's system, either present as the five
+pairings or absent to leave ten. Allow \textbf{any nonidentity even
+change of names} fixing the set of starts. Count each set just once.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}r l r r r@{}}
+\lab{Table}&\lab{Drawing}&\lab{Copies}&\lab{Sets}&\lab{Up to names}\\
+\midrule
+4&30 arrows on six bells&1&986,104&33,186\\
+6&10 lines on five bells&6&1,824&64\\
+7&10 lines on five bells&6&1,824&64\\
+27&6 lines and 12 arrows&5&15,920&564\\
+30&No choices&5&5&1\\
+\midrule
+&\textbf{All five tables}&&\textbf{1,005,677}&\textbf{33,879}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{Pentagon.} Each of the five reflections fixes 64 drawings.
+Any two generate the full group. Just four drawings treat all five
+sides alike and all five diagonals alike. This gives
+$4+5(64-4)=304$ drawings for each of six centres on each table.
+
+\textbf{Four points.} Each of the three double swaps fixes 1,024
+drawings. Any two together fix 64, giving $3\times1,024-2\times64$.
+Each of the four rotations of order three, counting opposite directions
+together, fixes 64. Only four of these are shared with any other
+symmetry group of prime order. Add $4(64-4)$ to get 3,184 drawings
+per mark.
+
+\textbf{Six points.} Use the 60 even renamings preserving the five
+pairings. The \site{notes/pentagon/pairing-drawings.md}{full calculation}
+counts the drawings fixed by each subgroup and subtracts those with
+more symmetries.
+
+\smallskip\lab{TRY A DRAWING}\quad
+\site{downloads/pairing-drawings.zip}{Download the two pages, example and checker}
+\end{document}

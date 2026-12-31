@@ -66,6 +66,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [What eight pairings tell us](notes/pentagon/eight-pairings.md) · [PDF](pdf/eight-pairings.pdf) · [ZIP](downloads/eight-pairings.zip)
 - [Sixty circles give all the eights](notes/pentagon/sixty-circles.md) · [One page](pdf/sixty-circles.pdf)
 - [Wren’s five or the other ten](notes/pentagon/five-or-ten.md) · [PDF](pdf/five-or-ten.pdf) · [ZIP](downloads/five-or-ten.zip)
+- [Where the 1,153 come from](notes/pentagon/pairing-drawings.md) · [Two pictures](pdf/pairing-drawings.pdf) · [Draw your own](downloads/pairing-drawings.zip)
 - [Four back fours give the mark](notes/pentagon/four-looks.md) · [One page](pdf/four-looks.pdf)
 - [Combining the eleven marks](notes/pentagon/combined-marks.md) · [Wren’s proof for three bells](pdf/three-bells.pdf) · [Checks](downloads/combined-marks.zip)
 - [The two ways round a corner](notes/pentagon/paired-directions.md) · [Drawings](pdf/paired-directions.pdf) · [Checks](downloads/paired-directions.zip)

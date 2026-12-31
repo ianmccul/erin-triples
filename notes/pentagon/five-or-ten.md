@@ -68,6 +68,10 @@ Reversing exchanges the two ends. Table 6 is the one giving the
 examples of the ten in **sets of separate round blocks**. Finding
 the ten in these tables does not produce a new 5,039 or a peal.
 
+[A pentagon and a square](pairing-drawings.md) give the choices
+of all 840 starts on these tables and explain the 1,153 sets
+preserved by a particular double swap.
+
 ## Write down all eleven versions
 
 Change the names so that the bell in sixths is 7, the five used

@@ -325,6 +325,12 @@ Wren's, and a rule for rotating the front three gives all eleven
 versions of the 120 rows. [Argument](notes/pentagon/five-or-ten.md) ·
 [Compare the rows](data/pairing-rotations.tsv) · [Checks](downloads/five-or-ten.zip)
 
+[Where the 1,153 come from](pdf/pairing-drawings.pdf). With the
+other ten, swap 2 with 4 and 3 with 6. A pentagon and a square
+explain the 1,153 sets of 840 starts preserved by the swap on the
+known tables. [Count all the symmetries](notes/pentagon/pairing-drawings.md) ·
+[Make a drawing](downloads/pairing-drawings.zip)
+
 [Four back fours give the mark](pdf/four-looks.pdf). Colour a corner
 when its bell is in thirds. Four choices identify which of the eleven
 versions is in front of you. [Six pentagons](notes/pentagon/four-looks.md)

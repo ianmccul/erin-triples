@@ -26,6 +26,7 @@ takes an optional folder of downloaded data.
 | [eight_pairings.py](eight_pairings.py) | [Three possibilities at exactly eight pairings](../notes/pentagon/eight-pairings.md) and coverage of the solver tests |
 | [pairing_circles.py](pairing_circles.py) | [Sixty circles give all the eights](../notes/pentagon/sixty-circles.md). Check 360 sets and 70 drawings. |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
+| [pairing_drawings.py](pairing_drawings.py) | [Where the 1,153 come from](../notes/pentagon/pairing-drawings.md). Draw lines or arrows to get all 840 starts and ring the round blocks. |
 | [four_looks.py](four_looks.py) | [Four back fours give the mark](../notes/pentagon/four-looks.md). Generate all eleven versions from six pentagons and check the four tests. |
 | [combined_marks.py](combined_marks.py) · [three_bells.py](three_bells.py) | [Combining the eleven marks](../notes/pentagon/combined-marks.md). Check 1,024 lists, two example covers and each step of Wren’s hand proof. |
 | [paired_directions.py](paired_directions.py) | [The two ways round a corner](../notes/pentagon/paired-directions.md). Check the 25,193 classes and repeat either stage of the search. |

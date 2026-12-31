@@ -38,6 +38,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 - [Five ways of pairing the bells round the 7th](sixth-place.pdf) · [Note](../notes/pentagon/sixth-place.md)
 - [What eight pairings tell us](eight-pairings.pdf) · [Note](../notes/pentagon/eight-pairings.md)
 - [Wren’s five or the other ten](five-or-ten.pdf) · [Note](../notes/pentagon/five-or-ten.md)
+- [Where the 1,153 come from](pairing-drawings.pdf) · [Note](../notes/pentagon/pairing-drawings.md)
 - [How close is a 5,039 to a round 5,002?](decision-sets.pdf) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing
