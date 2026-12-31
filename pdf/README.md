@@ -33,6 +33,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 - [Where the twenty passages can come from](sixty-plains.pdf) · [Note](../notes/pentagon/sixty-plains.md)
 - [Five ways of pairing the bells round the 7th](sixth-place.pdf) · [Note](../notes/pentagon/sixth-place.md)
 - [What eight pairings tell us](eight-pairings.pdf) · [Note](../notes/pentagon/eight-pairings.md)
+- [Wren’s five or the other ten](five-or-ten.pdf) · [Note](../notes/pentagon/five-or-ten.md)
 - [How close is a 5,039 to a round 5,002?](decision-sets.pdf) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing

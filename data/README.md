@@ -11,6 +11,7 @@ are separate quantities.
 | --- | --- | --- |
 | Which compositions share Wren’s pentagon? | [Complib census](pentagon-census.tsv) · [Passage positions](pentagon-positions.tsv) | [How the rows were compared](../notes/pentagon/pentagon-census.md) |
 | What if a bell gives exactly eight pairings? | [7,146 solver results](eight-pairings.tsv) | [All five or none](../notes/pentagon/eight-pairings.md) |
+| What about the other ten pairings? | [All 476 tests](pairing-tables.tsv) · [The eleven versions](pairing-rotations.tsv) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md) |
 | What does cutting all twenty passages cost? | [Four callings](pentagon-cuts.tsv) | [The 40-single minimum](../notes/pentagon/pentagon-cuts.md) |
 | What if the pairs in thirds differ? | [All 840 starts](starts-3147256.txt) | [Two singles in 30 blocks](../notes/singles/different-thirds.md) |
 | How many peals with two singles? | [Counts](peals-by-bobs.tsv) · [Minimum callings](peals-392-393.tsv) · [Complib examples](two-singles-complib.tsv) | [Two singles](../two-singles.md) |

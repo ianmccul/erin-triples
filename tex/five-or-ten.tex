@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Wren's five or the other ten}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The 34 tables}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage\enspace/\enspace 2}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\rot}[4]{%
+\begin{tikzpicture}[x=.705cm,y=.74cm,baseline=0pt]
+\foreach \b [count=\i from 1] in {#2}{
+  \node[circle,fill=accent!9,inner sep=0pt,minimum size=5.5mm,font=\ttfamily\bfseries] at (\i,2.23){\b};
+  \ifnum\i<4\relax\else
+  \draw[quiet!40,line width=.45pt] (\i,1.82)--(\i,.42);
+  \fi}
+\foreach \b [count=\i from 1] in {#3}{
+  \ifnum\i<4\relax
+  \node[circle,fill=#1,inner sep=0pt,minimum size=5.5mm,text=white,font=\ttfamily\bfseries] at (\i,0){\b};
+  \else
+  \node[circle,fill=quiet!7,inner sep=0pt,minimum size=5.5mm,font=\ttfamily\bfseries] at (\i,0){\b};
+  \fi}
+\foreach \x/\y in {#4}{\draw[#1,line width=.85pt,-{Stealth[length=1.65mm]},preaction={draw=white,line width=2.6pt}] (\x,1.80)--(\y,.43);}
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\topline{THE SIXTH-PLACE TEST}
+\head{Wren's five or the other ten}
+\begingroup
+\setlength{\fboxsep}{8pt}
+\colorbox{accent!7}{\parbox{\dimexpr\linewidth-2\fboxsep}{
+On the \key{34 known tables}, if a bell gives ten or fewer different pairings,
+it gives either \textbf{Wren's five} or \textbf{exactly the other ten},
+after a change of bell names. In both cases the table determines all 120 rows.}}
+\endgroup
+
+\sub{What to look for}
+Look at the 840 rows just before the calls, including the last row of a 5,039.
+Keep the 120 with the same bell in sixths, say the 7th. Pair firsts with thirds,
+seconds with fourths and fifths with sevenths. So \texttt{2416375} gives
+\texttt{12 46 35}. Count each different pairing once. Repeat the test on a
+separate list of the 840 six starts.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\lab{Wren's five}&\multicolumn{2}{c}{\lab{The other ten}}\\[2pt]
+\textcolor{accent}{\texttt{15 24 36}}&\texttt{12 34 56}&\texttt{14 26 35}\\
+\textcolor{accent}{\texttt{16 25 34}}&\texttt{12 36 45}&\texttt{15 23 46}\\
+\textcolor{accent}{\texttt{14 23 56}}&\texttt{13 24 56}&\texttt{15 26 34}\\
+\textcolor{accent}{\texttt{12 35 46}}&\texttt{13 25 46}&\texttt{16 23 45}\\
+\textcolor{accent}{\texttt{13 26 45}}&\texttt{14 25 36}&\texttt{16 24 35}
+\end{tabular*}
+\end{center}
+
+Every pair of bells occurs once in the five and twice in the ten.
+Change the bell names to put the five used or omitted in the order above,
+with the 120 rows even.
+
+\sub{From the five to the ten by rotating the front three}
+Take one of the \href{https://github.com/ianmccul/erin-triples/blob/main/data/pairing-rows.tsv}{120 rows for Wren's five} and call it \texttt{abcde7g}.
+In the five, find the pairing containing \texttt{ab}. It cannot use \texttt{eg},
+which already occurs in \texttt{ac bd eg}. There are two possibilities.
+
+\begin{center}
+\begin{minipage}[t]{.48\linewidth}\centering
+\lab{If it contains \texttt{cg}}\\[6pt]
+\rot{accent}{a,b,c,d,e,7,g}{c,a,b,d,e,7,g}{1/2,2/3,3/1}\\[4pt]
+\key{Always use \texttt{cabde7g}}
+\end{minipage}
+\begin{minipage}[t]{.49\linewidth}\centering
+\lab{If it contains \texttt{ce}}\\[6pt]
+\rot{copper}{a,b,c,d,e,7,g}{b,c,a,d,e,7,g}{2/1,3/2,1/3}\\[4pt]
+\textcolor{copper}{\textbf{Use \texttt{bcade7g} if marked}}
+\end{minipage}
+\end{center}
+
+The first rule settles 60 rows. For the other 60 choose \textbf{one mark}
+and keep it throughout. Use \texttt{cabde7g} whenever the mark does not apply.
+
+\key{Mark a bell.} Pick any of the six bells other than 7. The mark applies
+when it is \texttt{a} or \texttt{e}. This gives six versions, all on table 7.
+
+\key{Mark a pairing.} Pick one of Wren's five. The mark applies when
+it pairs \texttt{b} with \texttt{d}, \texttt{e} or \texttt{g}. This gives the other
+five versions, on tables 27 and 30.
+
+\vfill
+{\color{accent!45}\hrule}\smallskip
+Try \texttt{1243576}. In \texttt{12 35 46} the 4 is paired with 6.
+All eleven versions give \texttt{4123576}.
+
+Try \texttt{1236574}. The 1 and 2 occur together in \texttt{12 35 46}, where 3
+is paired with 5. So the mark decides. Marking bell 1 or 5 gives
+\texttt{2316574}. Marking any of the other four gives \texttt{3126574}.
+
+\newpage
+\topline{THE SCOPE OF THE RESULT}
+\head{What the counts can tell us}
+A table says how often each ordered front four occurs at a six start.
+Many sets of starts can have the same table. We allowed the extent
+to be in separate round blocks and even allowed one bad join,
+in case we had to close a 5,039 on paper.
+
+\sub{Where the five and the ten occur}
+In the names of the original tables these are all the cases.
+Reversing a block exchanges the two ends of a six.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}cclcl@{}}
+\lab{Table}&\lab{Bell in sixths}&\lab{Which rows}&\lab{Pairings}&\lab{Times each occurs}\\
+\midrule
+4 and 6&5&Either end&5&24 each\\
+7&5&Either end&10&Five 10s and five 14s\\
+27&5&Six starts&10&12 each\\
+30&4&Six starts&10&12 each\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Once we have lined up the bell names, the eleven versions for the ten
+agree on 60 rows. Two distinct versions agree on 88 rows, except that two
+marked by pairings agree on 84. None of the eleven shares a row with the five.
+
+\sub{How we checked all the choices}
+Group the sixes by the cyclic order of their front three bells. Each of the
+70 groups contains twelve sixes, with three ways to start each six.
+In each group keep every choice giving the right counts coming in and going out.
+
+A six from \texttt{abcdefg} leads to \texttt{caebgdf} or \texttt{caebdfg}.
+At this joint the third destination, \texttt{caebfgd}, is forbidden.
+If two or three sources and as many destinations are present, we can
+always match them. Only a joint used once can force the forbidden match.
+
+Allow one such joint in turn. Remove any choice for a group that is left
+with no possible partner at an unexcused joint. Repeat from both ends.
+On tables 3, 4 and 25 also try each choice separately and remove it
+if it leads to a contradiction wherever we allow the exception.
+
+For the five and the ten this fixes every one of the 120 rows. For all
+other cases at least eleven pairings are necessary. We also checked the
+exact possibilities wherever a pairing was still in doubt, ringing an
+example without an exception for each answer.
+
+\sub{A way to spot a new table}
+Across the 34 tables, both ends and seven bells there are 476 tests.
+Only 21 allow the number of pairings to vary, always between 14 and 15.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\lab{Possible numbers}&5&10&11&13&14&14 or 15&15\\
+\lab{Tests}&4&4&4&4&43&21&396
+\end{tabular*}
+\end{center}
+\key{Eight, nine or twelve pairings would prove the table new.}
+The earlier sixth-place test rules out six and seven on any table.
+
+\vfill
+\noindent\sffamily\small
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/five-or-ten.md}{Full argument and program}
+\hfill
+\href{https://github.com/ianmccul/erin-triples/blob/main/data/pairing-rotations.tsv}{Compare the 120 rows}
+\end{document}

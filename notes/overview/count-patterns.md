@@ -96,6 +96,11 @@ gives a [5,039 with 469 bobs](../../pdf/sixty-plains.pdf#page=2).
 
 ## Why keep these counts?
 
+One use is to recognise the pairings at sixths. For all 34
+tables we can [list the possible numbers of pairings](../pentagon/five-or-ten.md)
+and in eight cases the counts fix all 120 rows for a particular
+bell at one end of the six.
+
 Ring `3.1.3.1.3` from `abcdefg` and make a plain or bob.
 **Both** choices bring up a row beginning `caeb`. Thus the table
 counts arrivals at every front, and the choice of six starts also

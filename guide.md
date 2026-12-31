@@ -301,6 +301,13 @@ possibilities. Each singles out one system of five like Wren's.
 All five occur, or all five are absent. [Argument](notes/pentagon/eight-pairings.md) ·
 [Results](data/eight-pairings.tsv) · [Checks](downloads/eight-pairings.zip)
 
+[Wren’s five or the other ten](pdf/five-or-ten.pdf) gives the
+complete answer on the **34 known tables**. Only 5, 10, 11, 13,
+14 and 15 occur. With ten pairings the five missing ones are
+Wren's, and a rule for rotating the front three gives all eleven
+versions of the 120 rows. [Argument](notes/pentagon/five-or-ten.md) ·
+[Compare the rows](data/pairing-rotations.tsv) · [Checks](downloads/five-or-ten.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty
