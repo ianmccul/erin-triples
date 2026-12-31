@@ -74,6 +74,7 @@ The [full count](two-singles.zip) also uses C++20.
 
 - [Why the last join can fail](joining.zip) · [Note](../notes/round-blocks/joining.md)
 - [Four 4,410s and twenty-one 30s](four-4410s.zip) · [Note](../notes/round-blocks/four-4410s.md)
+- [Twenty-one blocks become one](marks-and-lines.zip) · [Note](../notes/round-blocks/marks-and-lines.md) · [Diagram](../pdf/marks-and-lines.pdf)
 
 ## Almost repeated callings
 

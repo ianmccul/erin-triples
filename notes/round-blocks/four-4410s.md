@@ -50,6 +50,11 @@ Thus **one extra mark** takes calling 3 to calling 4. Just nine
 sixes change their starting rows. The order in which the sixes are
 rung changes considerably.
 
+[Twenty-one blocks become one](marks-and-lines.md) shows how to
+build the four. It also gives a shortcut to the count. Seven
+triples of marks each trap a 234, whatever the other choices.
+The [diagram](../../pdf/marks-and-lines.pdf) shows which ones.
+
 ## What do the places stand for?
 
 At a six boundary use an even row. The six consists of this row and

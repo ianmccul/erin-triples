@@ -495,6 +495,13 @@ ways up to moving the start and reading backwards. Three take
 390 bobs and one takes 396. [All four callings](callings/four-4410s.txt) ·
 [The three rings](notes/round-blocks/four-4410s.md) · [Checks](downloads/four-4410s.zip)
 
+[Twenty-one blocks become one](pdf/marks-and-lines.pdf).
+Start with seven 162s, seven 180s and seven 288s. Reverse one
+ring and mark two places to join them into a 4,410. One word
+of thirteen sixes explains why seven triples of marks each
+trap a 234. [The argument](notes/round-blocks/marks-and-lines.md) ·
+[All seven 234s](data/4410-lines.tsv) · [Checks](downloads/marks-and-lines.zip)
+
 [Two separate 2,520s](notes/overview/two-blocks.md) gives a concrete example.
 The same 420-call word closes from rounds and from `1564237`. The
 two circuits partition the extent. In [another pair](notes/round-blocks/reverse-halves.md)

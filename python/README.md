@@ -31,6 +31,7 @@ takes an optional folder of downloaded data.
 | [position_rules.py](position_rules.py) | [Rules using two places](../notes/pentagon/position-rules.md). Count the lists without overlaps and repeat the 46 tests. |
 | [common_sixty.py](common_sixty.py) | [Keep just the sixty](../notes/pentagon/common-sixty.md). Ring seven examples, check the 34 tables and test 5,559 rules. |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |
+| [marks_and_lines.py](marks_and_lines.py) | [Twenty-one blocks become one](../notes/round-blocks/marks-and-lines.md). Check all 273 joins in seven disjoint 234s and the fourteen remaining trials. |
 | [fourfold_counts.py](fourfold_counts.py) | [Four symmetries force a known table](../notes/starts/fourfold-counts.md), seven searches and 145 examples |
 | [majority_check.py](majority_check.py) · [keeping_symmetries.py](keeping_symmetries.py) | [Voting among sets of starts](../notes/starts/keeping-symmetries.md) and checking all 1,739 subgroups of the count symmetries |
 | [same_starts.py](same_starts.py) | [182 open extents on the exact 840 starts of the 391](../notes/overview/open-extent.md#how-many-sets-of-six-starts) |

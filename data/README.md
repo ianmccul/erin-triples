@@ -25,6 +25,7 @@ are separate quantities.
 | Which symmetries can the starts keep? | [34 tables](keeping-symmetries.tsv) · [Renamings](fixed-renamings.tsv) · [1,739 groups](fixed-groups.tsv) | [A vote among sets of starts](../notes/starts/keeping-symmetries.md) |
 | Can the same rows give different joint counts? | [1,614 solver results](side-counts.tsv) | [The 720 and 882 tests](../notes/round-blocks/row-partitions.md#unequal-blocks) |
 | Which 4,410s fit table 11? | [Choices of six starts](4410-starts.tsv) · [42 blocks of five bobs](4410-fives.tsv) | [The four answers](../notes/round-blocks/four-4410s.md) |
+| Which marks trap a 234? | [The seven lines](4410-lines.tsv) · [Fourteen trials and two starting arrangements](4410-steps.tsv) | [Twenty-one blocks become one](../notes/round-blocks/marks-and-lines.md) |
 | How do the 5,039s vary? | [Twenty starts](5039-twenty.tsv) · [Counts](5039-twenty-counts.tsv) · [Q-sets](5039-qsets.tsv) | [The open extent](../notes/overview/open-extent.md) |
 | Which moves are fixed in a 5,002? | [Common passages](5002-common.tsv) · [Twenty starts](5002-twenty.tsv) · [Omissions](5002-omission-lists.tsv) | [Weeks’s design](../notes/missing-rows/shared-passages.md) |
 | What can have six symmetries of the marks? | [171 witnesses](six-marks.tsv) | [Eight groups of order six](../notes/starts/orbit-sections.md) |

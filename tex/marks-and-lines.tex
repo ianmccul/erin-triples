@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{375B79}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{rust}{HTML}{A34720}
+\definecolor{ochre}{HTML}{B47721}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Erin Triples. Twenty-one blocks become one}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace The four 4,410s}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries Table 11\enspace /\enspace \thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\block}[5]{\filldraw[fill=#4,draw=white,line width=.85pt]
+ (#1,#3) rectangle ({#1+#2},{#3+0.52});
+ \node[white,font=\sffamily\bfseries\small] at ({#1+#2/2},{#3+0.26}) {#5};}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\begin{document}
+\color{ink}
+\topline{A WAY TO MAKE THE FOUR}
+\head{Twenty-one blocks become one}
+
+\site{notes/round-blocks/four-4410s.md}{Table 11} specifies how often each front four comes at a six start.
+Set aside the twenty-one blocks of five bobs it requires.
+That leaves 4,410 changes. They can start off as \key{seven 162s, seven
+180s and seven 288s}. Just three alterations bring them round in one block.
+The twenty-one 30s stay where they are throughout.
+
+\sub{Three rings and seven marks}
+The \site{data/4410-starts.tsv}{list of six starts} offers 28 choices.
+Twenty-one of them are arranged on three rings of seven. On each ring
+we must go consistently forward or backward. A change of direction
+would trap an extra 30. The other seven choices are places to mark on
+a circle, numbered 1 to 7. Each mark adds six bobs.
+
+\begin{center}
+\begin{tikzpicture}[x=.00273cm,y=1cm]
+\foreach \i in {0,...,6}{
+ \block{162*\i}{162}{3.3}{teal}{}
+ \block{1134+180*\i}{180}{3.3}{cool}{}
+ \block{2394+288*\i}{288}{3.3}{rust}{}
+ \block{2394+288*\i}{288}{2.2}{rust}{}
+}
+\block{0}{1176}{2.2}{teal}{1,176}
+\block{1176}{1218}{2.2}{cool}{1,218}
+\block{0}{1752}{1.1}{teal}{1,752}
+\block{1752}{2370}{1.1}{cool}{2,370}
+\block{4122}{288}{1.1}{rust}{\scriptsize 288}
+\block{0}{4410}{0}{teal}{4,410}
+\foreach \x/\w in {567/{Seven 162s},1764/{Seven 180s},3402/{Seven 288s}}
+ \node[anchor=south,font=\sffamily\bfseries\small,ink] at (\x,3.84){\w};
+\foreach \y/\z/\n in {3.3/{All alike}/21,2.2/{Turn ring A}/9,1.1/{Mark 1}/3,0/{Add mark 3}/1}{
+ \node[anchor=east,font=\sffamily\bfseries\small,ink] at (-75,{\y+.26}){\z};
+ \node[anchor=west,font=\sffamily\bfseries,teal] at (4470,{\y+.26}){\n};
+}
+\node[anchor=west,font=\sffamily\footnotesize,quiet] at (4470,4.08){Blocks};
+\end{tikzpicture}
+\end{center}
+Start with all three rings alike and no marks. \key{Reverse ring A}.
+This changes the starts of 28 sixes. All fourteen of the 162s and
+180s go into two blocks. The seven 288s are untouched.
+
+\key{Mark 1}. This changes nine starts, taking in six of the 288s
+and leaving just three blocks. \key{Mark 3 as well} and they join
+into one. This works whichever way we began.
+
+\sub{Where the four callings come from}
+Here F and B give the directions of the rings in order A, B, C.
+The marks may all move round the circle together.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cllrc@{}}
+\toprule
+Calling & Began with & Now use & Marks & Bobs in 4,410\\
+\midrule
+1 & F F F & B F F & 1, 2 & 390\\
+2 & F F F & B F F & 1, 3 & 390\\
+3 & B B B & F B B & 1, 3 & 390\\
+4 & B B B & F B B & 1, 3, 5 & 396\\
+\bottomrule
+\end{tabular}
+\end{center}
+Calling 4 comes from calling 3 by changing nine more starts.
+Adding mark 5 to calling 2 would break the 4,410 into a 132,
+a 1,674 and a 2,604.
+
+\sub{A way back}
+Each calling has 21 versions, from three choices of the odd ring
+and seven shifts of the marks. Take a vote on the starting row
+of each six. The odd ring is outvoted two to one and every mark
+loses. The majority gives back exactly the arrangement we began with.
+
+\smallskip
+\site{callings/four-4410s.txt}{All four callings from rounds}\quad
+\site{notes/round-blocks/marks-and-lines.md}{How to recover the two starting arrangements}
+
+\newpage
+\topline{WHY SO FEW MARKS WORK}
+\head{Seven ways to get stuck}
+
+Mark places 1, 3 and 4. Whatever we do elsewhere on table 11, we
+now have a separate round block of \key{234 changes}. Here it is
+in three parts. Ring the same thirteen sixes from each row.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Mark & Start & Calls & Next start\\
+\midrule
+1 & \row{2735164} & \row{BBPBBBBPBPPPP} & \row{4213567}\\
+3 & \row{4213567} & \row{BBPBBBBPBPPPP} & \row{7451362}\\
+4 & \row{7451362} & \row{BBPBBBBPBPPPP} & \row{2735164}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here P and B mean a plain and a bob. In each line the first join
+needs the mark on the left, and the last needs the next mark.
+\key{The eleven joins between them are compulsory.} This holds
+even before we settle the directions of the rings.
+
+\sub{The marks make a Fano plane}
+\noindent
+\begin{minipage}[c]{.385\linewidth}
+\centering
+\begin{tikzpicture}[scale=.95]
+\coordinate (a) at (0,3.12);
+\coordinate (b) at (-2.702,-1.56);
+\coordinate (c) at (2.702,-1.56);
+\coordinate (d) at (1.351,.78);
+\coordinate (e) at (0,0);
+\coordinate (f) at (-1.351,.78);
+\coordinate (g) at (0,-1.56);
+\draw[cool,line width=1.25pt] (a)--(b)--(c) (a)--(g) (b)--(d) (c)--(f);
+\draw[cool,line width=1.25pt] (e) circle (1.56);
+\draw[rust,line width=2.5pt] (a)--(c);
+\foreach \x/\v/\col in {a/1/rust,b/2/teal,c/3/rust,d/4/rust,e/5/teal,f/6/teal,g/7/teal}{
+\node[circle,fill=\col,draw=white,line width=1pt,minimum size=7.8mm,
+inner sep=0pt,text=white,font=\sffamily\bfseries] at (\x){\v};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+Move 1, 3 and 4 round the circle together. Each of these seven triples
+forces its own 234.
+\begin{center}
+\row{134\quad 245\quad 356\quad 467}\\[3pt]
+\row{571\quad 612\quad 723}
+\end{center}
+Each pair occurs exactly once. These are the seven lines in the drawing,
+including the circle through 4, 6 and 7. Each number labels a
+\emph{position to mark}.
+
+Five marks always contain a line. With four marks the only way to avoid
+one is to leave a line unmarked.
+\end{minipage}
+
+\sub{Finishing the count}
+With all rings alike a 162 survives every marking. Otherwise
+call the odd ring A. We need only try the following marks up to
+moving them round the circle.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rings & Worth trying & Give one 4,410\\
+\midrule
+B F F & None,\enspace 1,\enspace 12,\enspace 13 & \key{12,\enspace 13}\\
+F B B & None,\enspace 1,\enspace 12,\enspace 13,\enspace 14,\enspace 123,\enspace 124,\enspace 125,\enspace 135,\enspace 1235
+& \key{13,\enspace 135}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Why is the first line shorter? In B F F the marks 1 and 4 already
+trap a 132, and 1, 2 and 3 trap a 264. As before, we can move
+each pattern round the circle. Try these two blocks.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+132 & \row{6241357} & \row{PPBPBBBBPBBBPBBBBPBPPP}\\
+264 & \row{5721346} & \row{PPPBBPBBBBPBPPBBBPBBBBPBPBPBBBBPBPPPPBBBBPBP}
+\end{tabular}
+\end{center}
+
+\site{data/4410-lines.tsv}{All seven 234s}\qquad\site{data/4410-steps.tsv}{The fourteen cases}\qquad
+\site{notes/round-blocks/marks-and-lines.md}{The proof and the checks}
+\end{document}

@@ -9,6 +9,7 @@ When separate round blocks can be joined.
 - [A 2,520 rung forwards and backwards](reverse-halves.md)
 - [Twelve 60s and eight 540s](mirror-blocks.md)
 - [Four 4,410s and twenty-one 30s](four-4410s.md) · [PDF](../../pdf/four-4410s.pdf) · [ZIP](../../downloads/four-4410s.zip)
+- [Twenty-one blocks become one](marks-and-lines.md) · [PDF](../../pdf/marks-and-lines.pdf) · [ZIP](../../downloads/marks-and-lines.zip)
 - [A four-start join in bobs-only Erin](four-starts.md)
 - [Four 1,260s from 42 calls](four-quarters.md)
 - [Two 396s only 16 bobs apart](two-switches.md)
