@@ -121,6 +121,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Two round blocks with repeated parts](notes/round-blocks/two-periods.md)
 - [A 2,520 rung forwards and backwards](notes/round-blocks/reverse-halves.md)
 - [Twelve 60s and eight 540s](notes/round-blocks/mirror-blocks.md)
+- [Four 4,410s and twenty-one 30s](notes/round-blocks/four-4410s.md) · [PDF](pdf/four-4410s.pdf) · [ZIP](downloads/four-4410s.zip)
 - [A four-start join in bobs-only Erin](notes/round-blocks/four-starts.md)
 - [Four 1,260s from 42 calls](notes/round-blocks/four-quarters.md)
 - [Two 396s only 16 bobs apart](notes/round-blocks/two-switches.md)

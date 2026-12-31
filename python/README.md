@@ -23,6 +23,7 @@ takes an optional folder of downloaded data.
 | [open_5039.py](open_5039.py) | Other open extents |
 | [eight_pairings.py](eight_pairings.py) | [Three possibilities at exactly eight pairings](../notes/pentagon/eight-pairings.md) and coverage of the solver tests |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
+| [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |
 | [same_starts.py](same_starts.py) | [182 open extents on the exact 840 starts of the 391](../notes/overview/open-extent.md#how-many-sets-of-six-starts) |
 | [check_393.py](check_393.py) | The 5,002 and the lower bound on Weeks’s design |
 | [saddleton_pair.py](saddleton_pair.py) | The rearrangement into two open extents |

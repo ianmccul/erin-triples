@@ -441,6 +441,13 @@ The forward and reversing cases have both been checked in Lean,
 allowing different calls at corresponding starts.
 [Proofs, examples and checks](downloads/joining.zip) · [Verification record](data/joining-checks.txt)
 
+[Four 4,410s and twenty-one 30s](pdf/four-4410s.pdf) shows what
+happens on table 11. The same 21 little blocks of five bobs are
+unavoidable. Everything else can go round in one, in just four
+ways up to moving the start and reading backwards. Three take
+390 bobs and one takes 396. [All four callings](callings/four-4410s.txt) ·
+[The three rings](notes/round-blocks/four-4410s.md) · [Checks](downloads/four-4410s.zip)
+
 [Two separate 2,520s](notes/overview/two-blocks.md) gives a concrete example.
 The same 420-call word closes from rounds and from `1564237`. The
 two circuits partition the extent. In [another pair](notes/round-blocks/reverse-halves.md)

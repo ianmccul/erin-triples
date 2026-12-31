@@ -67,6 +67,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 ## Separate blocks and joins
 
 - [Why the last join can fail](joining.pdf) · [Note](../notes/round-blocks/joining.md)
+- [Four 4,410s and twenty-one 30s](four-4410s.pdf) · [Note](../notes/round-blocks/four-4410s.md)
 
 ## Almost repeated callings
 

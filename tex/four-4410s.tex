@@ -1,0 +1,188 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Four 4410s and twenty-one 30s}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Four 4,410s}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage\enspace/\enspace 2}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace TABLE 11}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\ringofseven}[4]{%
+\begin{tikzpicture}[baseline=(centre.base),every node/.style={text=ink}]
+\node[font=\sffamily\bfseries\Large,text=#3] (centre) at (0,0) {#1};
+\foreach \b [count=\i from 0] in {#2}{
+  \node[rounded corners=2pt,fill=#3!8,inner sep=2.7pt,font=\ttfamily\bfseries] (k\i) at ({90-\i*360/7}:2.05cm){\b};
+}
+\foreach \i [evaluate=\i as \j using {int(mod(\i+1,7))}] in {0,...,6}{
+  \ifnum #4=0
+    \draw[#3,line width=.8pt,-{Stealth[length=2.1mm]},shorten >=1pt,shorten <=1pt] (k\i) -- (k\j);
+  \else
+    \draw[#3,line width=.8pt,-{Stealth[length=2.1mm]},shorten >=1pt,shorten <=1pt] (k\j) -- (k\i);
+  \fi
+}
+\end{tikzpicture}}
+\newcommand{\refbase}{https://github.com/ianmccul/erin-triples/blob/main}
+\begin{document}
+\color{ink}
+\topline{THE THREE RINGS}
+\head{Four 4,410s and twenty-one 30s}
+
+On one design of bobs-only Erin Triples, twenty-one separate blocks of five bobs
+are compulsory. They take 630 changes. Can we ring all the other \key{4,410 changes}
+in one round block?
+
+\textbf{Yes, in just four ways} up to changing the start and reading backwards.
+Three have 390 bobs and one has 396. The four \href{\refbase/callings/four-4410s.txt}{one-part callings}
+use the same rows.
+
+\sub{What is fixed}
+In the 840 sixes of the extent, count how often each ordered front four occurs
+at a six start. Fix those numbers as in
+\href{\refbase/data/first-four-counts.tsv}{table 11}. We can still choose
+many of the starts. Each choice of all 840 starts that will join gives just
+one setting of the calls on this table.
+
+A six with \texttt{4567} at the back can start at \texttt{1234567},
+\texttt{2314567} or \texttt{3124567}. Whichever we use, call its group
+\texttt{123}. Twelve sixes belong to this group.
+
+In 21 groups there is a choice that alters four starts together. Draw one
+arrow for each choice. Here are all 21, arranged in three rings.
+
+\medskip
+\noindent\hfill
+\ringofseven{A}{123,234,347,476,576,165,125}{copper}{1}\hfill
+\ringofseven{B}{137,375,275,245,246,146,136}{accent}{0}\hfill
+\ringofseven{C}{172,267,263,356,354,154,174}{accent}{0}\hfill\null
+
+\smallskip
+\centerline{\small\color{quiet}The first two callings use A backward, B and C forward. Forward is clockwise.}
+
+\smallskip
+For instance, the arrow at \texttt{123} chooses between these two lines.
+Each column is one six. The other eight starts in the group stay put.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Forward to \texttt{234} & \texttt{1234567} & \texttt{3124756} & \texttt{3126574} & \texttt{1236745}\\
+Backward to \texttt{125} & \texttt{3124567} & \texttt{1234756} & \texttt{1236574} & \texttt{3126745}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{What happens if two arrows face each other?}
+Take \texttt{123} forward and \texttt{234} backward. Those two choices alone
+make five bobs bring up their own starting row.
+
+\smallskip
+\centerline{\ttfamily 1634257\enspace 3126457\enspace 2341657\enspace 4263157\enspace 6412357\enspace 1634257}
+\smallskip
+
+That would cost us \emph{another} 30 changes. The same thing happens at every
+neighbouring pair on each ring. As soon as there are arrows both ways round a
+ring, somewhere a forward arrow meets a backward one.
+
+So \key{each ring has to go all the way round in one direction}. The 21 choices
+have become just three.
+\vfill
+{\small\color{quiet}See the \href{\refbase/data/4410-fives.tsv}{21 compulsory 30s and 21 to avoid},
+with all five six starts for each.}
+
+\newpage
+\topline{THE SEVEN MARKS}
+\head{How to pick out the four callings}
+
+The other seven choices each change nine starts together. Call the setting with
+more bobs a \key{mark}. Each mark adds six bobs. These seven groups have their
+own order round a circle.
+
+\medskip
+\begin{minipage}[c]{.41\linewidth}
+\centering
+\begin{tikzpicture}
+\foreach \a [count=\i from 1] in {273,167,142,457,153,364,256}{
+  \pgfmathsetmacro{\anglemark}{90-(\i-1)*360/7}
+  \ifodd\i\ifnum\i<6 \def\col{copper}\def\tcol{white}\else\def\col{accent!10}\def\tcol{ink}\fi
+  \else\def\col{accent!10}\def\tcol{ink}\fi
+  \node[inner sep=0pt,minimum size=7mm,circle,fill=\col,text=\tcol,font=\sffamily\bfseries] (p\i) at (\anglemark:1.81cm) {\i};
+  \node[font=\ttfamily\small] at (\anglemark:2.56cm) {\a};
+}
+\foreach \i [evaluate=\i as \j using {int(mod(\i,7)+1)}] in {1,...,7}{
+  \draw[quiet!55,line width=.65pt] (p\i)--(p\j);
+}
+\node[align=center,text=quiet,font=\small\sffamily] at (0,0) {Calling 4\\marks\\1, 3, 5};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.56\linewidth}
+All three rings going the same way gives no answer. Put the odd ring at A
+by renaming the bells. The marks can all be shifted together.
+
+\medskip
+\centering
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlllr@{}}
+\toprule
+ & A & B and C & Mark & Bobs\\
+\midrule
+1 & Back & Forward & 1, 2 & 390\\
+2 & Back & Forward & 1, 3 & 390\\
+3 & Forward & Back & 1, 3 & 390\\
+4 & Forward & Back & 1, 3, 5 & 396\\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+
+Calling 4 differs from calling 3 by just the mark at 5. This leaves 726 of
+the 735 six starts alone, though it changes the order of the sixes.
+
+\sub{Why 390 or 396?}
+With no marks, the extent in separate blocks has 483 bobs. Set aside
+the 105 bobs in the compulsory 30s. The direction of a ring leaves the bob
+count unchanged. So with two marks the long block has
+\(483-105+2\times6=\text{\key{390}}\) bobs. A third mark takes it to 396.
+
+\sub{Where the count comes from}
+Start with the 70 groups of twelve sixes. In each group try all choices that
+give the prescribed counts at both ends. This leaves 21 groups settled and 49
+with two choices each. Some of these choices leave a six unable to join its
+neighbour by either a plain or a bob. Removing them settles 21 more groups.
+Each combination of the remaining 28 choices works.
+
+Of the 504 possible blocks of five bobs, just 42 can occur. The 21 that must
+occur use each pair of bells once in sixths and sevenths at the six starts.
+Avoiding the other 21 gives the three rings on page one.
+
+There are now $2^3$ directions for the rings and $2^7$ ways to mark the circle.
+For each of these \key{1,024 settings}, follow the calls. Do the 735 remaining
+sixes go round in one? Exactly 84 settings pass. Each of the four lines in
+the table accounts for three choices of odd ring and seven shifts of the marks.
+
+Reading those 84 callings round from every six, forwards and backwards, gives
+\key{5,880 different words from rounds}. That is $4\times735\times2$.
+The count applies to the 4,410s that can be completed by the remaining
+blocks on table 11.
+
+\vfill
+{\small\href{\refbase/callings/four-4410s.txt}{All four callings}\hfill
+\href{\refbase/notes/round-blocks/four-4410s.md}{Argument and checks}\hfill
+\href{\refbase/data/4410-starts.tsv}{Choose the starts}\hfill
+\href{\refbase/downloads/four-4410s.zip}{Download the package}}
+\end{document}

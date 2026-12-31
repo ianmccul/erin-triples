@@ -86,6 +86,7 @@ need more than one starting row. The linked notes give the instructions.
 | Letters | Explanation |
 | --- | --- |
 | [Six choices of each half](six-halves.txt) | [Different ways to divide the rows](../notes/round-blocks/row-partitions.md) |
+| [Four 4,410s with 390 or 396 bobs](four-4410s.txt) | [The three rings and the 21 compulsory 30s](../notes/round-blocks/four-4410s.md) |
 | [Five-part pairs](five-part-pairs.txt) | [Two periods](../notes/round-blocks/two-periods.md) |
 | [Examples with two repeats](suffix-examples.txt) | [Symmetry of the rows](../notes/round-blocks/suffix-symmetry.md) |
 | [Reversed callings](reverse-calls.txt) | [Runs](../notes/repetition/reverse-runs.md) · [Halves](../notes/round-blocks/reverse-halves.md) |
