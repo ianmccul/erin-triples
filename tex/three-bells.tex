@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Why three marked bells cannot work}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Three marks}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\rrow}[1]{\texttt{#1}}
+\newcommand{\step}[1]{\par\smallskip\key{#1}\enspace}
+\newcommand{\toB}{\enspace{\color{copper}$\longrightarrow$}\enspace}
+\begin{document}
+\color{ink}
+\topline{AN ARGUMENT BY WREN}
+\head{Why three marked bells cannot work}
+Take 5,040 different rows in one or more round blocks of whole sixes.
+Every start must have a predecessor and a successor. For each back four
+we may use just one turn of the front three. From \rrow{abcdefg} a plain
+gives \rrow{caebgdf} and a bob gives \rrow{caebdfg}.
+
+\sub{Write down the 120 starts with 7 in sixths}
+Mark 1, 2 and 3. For each back four with 7 in sixths take the even start
+\rrow{abcde7g} for which the pairs \rrow{ac}, \rrow{bd} and \rrow{eg}
+form one of Wren's five.
+\begin{center}
+\bfseries\ttfamily
+15 24 36\qquad 16 25 34\qquad 14 23 56\qquad 12 35 46\qquad 13 26 45
+\end{center}
+Look up \rrow{ab} in the five. If its pairing contains \rrow{ce} and
+exactly one of \rrow{a}, \rrow{e} is marked, use \rrow{bcade7g}.
+Otherwise use \rrow{cabde7g}.
+For example \rrow{1236574} has \rrow{12} with \rrow{35}. We marked 1
+and left 5 unmarked, so use \rrow{2316574}.
+
+\step{1}These four starts are on the list. A bob would give the wrong
+turn in each case, so all four must go plain.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\lab{START}&\lab{BOB WOULD GIVE}&\lab{ALREADY CHOSEN}&\lab{PLAIN GIVES}\\
+\midrule
+\rrow{5346271}&\rrow{4523671}&\rrow{5243671}&\rrow{4523167}\\
+\rrow{4156273}&\rrow{5421673}&\rrow{4251673}&\rrow{5421367}\\
+\rrow{2516473}&\rrow{1245673}&\rrow{2415673}&\rrow{1245367}\\
+\rrow{2316574}&\rrow{1253674}&\rrow{5123674}&\rrow{1253467}
+\end{tabular}
+\end{center}
+
+\step{2}The first start in each line is a wrong turn of one we have just
+found. Each arrow is a bob. At every arrowhead the only other way in is
+a plain from a start with 7 in sixths missing from our list. Hence all
+three lines are out.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\rrow{5243167}\toB\rrow{4512367}\toB\rrow{1435267}\toB\rrow{3124567}\\
+\rrow{4251367}\toB\rrow{5432167}\toB\rrow{3514267}\\
+\rrow{2415367}\toB\rrow{1234567}
+\end{tabular}
+\end{center}
+
+\step{3}Only \rrow{2314567} remains with \rrow{4567} at the back.
+A bob gives \rrow{1253467}, already reached in step 1. Go plain to
+\rrow{1253746}. Now look \key{back from \rrow{2314567}}.
+Its plain predecessor \rrow{3426175} is missing from the list.
+It must come from \rrow{3425167} by a bob.
+
+\step{4}That excludes \rrow{2345167}. Apply step 2 again.
+\hfill\rrow{2345167}\toB\rrow{4213567}\toB\rrow{1452367}
+
+\step{5}From \rrow{1354267} both exits, \rrow{5123467} and \rrow{5123746},
+are wrong turns of the two starts beginning \rrow{1253}. Step 2 ruled
+out \rrow{3514267}. Only \rrow{5134267} remains.
+
+\step{6}A bob into \rrow{5134267} must come from \rrow{1452367}, lost
+in step 4. A plain must come from \rrow{1456372}, missing from the
+list. \key{There is no way in.}
+
+\medskip
+{\small\color{quiet}The 60 even renamings preserving the five carry
+123 to ten triples. Their complements give the same lists, covering
+all twenty choices.
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/combined-marks.md}{\key{All 1,024 combinations of marks}}}
+\end{document}

@@ -26,6 +26,7 @@ takes an optional folder of downloaded data.
 | [pairing_circles.py](pairing_circles.py) | [Sixty circles give all the eights](../notes/pentagon/sixty-circles.md). Check 360 sets and 70 drawings. |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
 | [four_looks.py](four_looks.py) | [Four back fours give the mark](../notes/pentagon/four-looks.md). Generate all eleven versions from six pentagons and check the four tests. |
+| [combined_marks.py](combined_marks.py) · [three_bells.py](three_bells.py) | [Combining the eleven marks](../notes/pentagon/combined-marks.md). Check 1,024 lists, two example covers and each step of Wren’s hand proof. |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |
 | [fourfold_counts.py](fourfold_counts.py) | [Four symmetries force a known table](../notes/starts/fourfold-counts.md), seven searches and 145 examples |
 | [majority_check.py](majority_check.py) · [keeping_symmetries.py](keeping_symmetries.py) | [Voting among sets of starts](../notes/starts/keeping-symmetries.md) and checking all 1,739 subgroups of the count symmetries |

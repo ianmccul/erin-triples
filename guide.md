@@ -325,6 +325,12 @@ when its bell is in thirds. Four choices identify which of the eleven
 versions is in front of you. [Six pentagons](notes/pentagon/four-looks.md)
 give all 120 rows and explain which 60 agree.
 
+[Combining the eleven marks](notes/pentagon/combined-marks.md).
+Wren tried all 1,024 combinations. Just the eleven original lists
+work, even allowing separate round blocks. [Why three marked bells
+cannot work](pdf/three-bells.pdf) is Wren’s proof by hand.
+[Examples and checks](downloads/combined-marks.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty
