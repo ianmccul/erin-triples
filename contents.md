@@ -54,6 +54,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 ## The twenty passages and the 192s
 
 - [Draw any part of Wren’s pentagon](notes/pentagon/ten-lines.md) · [PDF](pdf/ten-lines.pdf) · [Interactive ZIP](downloads/ten-lines.zip)
+- [Pick the ten exits by eye](notes/pentagon/ten-lines.md#pick-the-exits-by-eye) · [One page](pdf/ten-exits.pdf)
 - [The twenty passages in 5,039 of Erin Triples](notes/pentagon/twenty-open.md) · [PDF](pdf/twenty-open.pdf) · [ZIP](downloads/twenty-open.zip)
 - [Six bobs give back Wren's pentagon](notes/pentagon/six-bobs.md) · [PDF](pdf/six-bobs.pdf) · [ZIP](downloads/check-394.zip)
 - [Ten of Philip Saddleton's groups](notes/pentagon/back-three.md) · [PDF](pdf/back-three.pdf) · [ZIP](downloads/back-three.zip)

@@ -1,6 +1,6 @@
 # Draw any part of Wren’s pentagon
 
-[Illustrated note](../../pdf/ten-lines.pdf) · [Download the interactive pentagon](https://raw.githubusercontent.com/ianmccul/erin-triples/main/callings/ten-lines.html) · [All 284 callings](../../data/ten-lines.tsv) · [Complete ZIP](../../downloads/ten-lines.zip)
+[Illustrated note](../../pdf/ten-lines.pdf) · [Choosing the exits](../../pdf/ten-exits.pdf) · [Download the interactive pentagon](https://raw.githubusercontent.com/ianmccul/erin-triples/main/callings/ten-lines.html) · [All 284 callings](../../data/ten-lines.tsv) · [Complete ZIP](../../downloads/ten-lines.zip)
 
 Put **1, 2, 6, 3, 4** round a pentagon. Draw any of its sides and
 diagonals. As long as you draw at least one line, you can have all
@@ -217,6 +217,70 @@ reaches all 71 shapes. It is the **only** choice to do so.
 The choice in the 393 on Complib works in 160 positions and
 reaches 63 shapes. These figures refer to the same fixed way of
 naming Q-sets and shortening the extent.
+
+### Pick the exits by eye
+
+At each corner of `1 2 6 3 4` make two four-bell entries.
+
+1. From the corner read **one step back, two back, one forward,
+   two forward**. Measure each step from the same corner.
+2. Copy that entry, swapping its first and third bells.
+3. **Keep 6 off the lead.** If an entry begins with 6, exchange its
+   two halves.
+
+For instance at 2 we read `1463`. The second entry would be `6413`,
+so replace it by `1364`. Only one other entry needs changing.
+
+| Corner | First entry | Second entry |
+|:---:|:---:|:---:|
+| 1 | `4326` | `2346` |
+| 2 | `1463` | `6413` → `1364` |
+| 6 | `2134` | `3124` |
+| 3 | `6241` → `4162` | `4261` |
+| 4 | `3612` | `1632` |
+
+Why halves? In the original 192s, U followed by a plain takes
+`abcdefg` to `cdabefg`. The two available exits therefore have
+names `abcd` and `cdab`. At corner $h$ the first entry belongs
+to the 192 with `5h7` behind at these two starts and the second
+to the one with `h57`. This can be read directly from the two
+starting 192s and their rotations.
+
+### Five drawings force the ten exits
+
+Here is a small test for uniqueness. Keep one Q-set at each 192.
+Start with all 1,024 lists. Each drawing may be put in any of
+its positions containing 26. Retain a list if at least one
+position gives a single round 5,002. Keep the lists surviving
+**all tests so far**.
+
+| Drawing | Shape | Positions to try | Lists left |
+|---|---:|---:|---:|
+| One line | 1 | 1 | 40 |
+| All ten | 71 | 1 | 18 |
+| The rim | 43 | 1 | 7 |
+| Two triangles sharing a corner, `4134` and `4264` | 48 | 3 | 2 |
+| All lines except `24` and `36` | 69 | 4 | **1** |
+
+The [one-page sheet](../../pdf/ten-exits.pdf) shows the five
+drawings. The survivor is the list above. Trying every four of
+the 71 shapes always leaves at least two lists. Five is therefore
+the shortest test of this sort. This establishes uniqueness.
+To establish that the list works everywhere the program still
+checks all 71 shapes.
+
+The other survivor after the two triangles is interesting in its
+own right. It works for **69 of the 71 shapes**, missing only
+65 and 69. Get it directly from Weeks's 468 by leaving these
+seven fully bobbed Q-sets plain.
+
+~~~text
+1236  1632  3124  4623  6142  6314  6413
+~~~
+
+It is the only one of the 74 direct reductions to 447 to reach
+as many as 69 shapes. The list for all 71 uses one fully bobbed
+Q-set, `2134`, which Weeks left plain.
 
 ## One 5,039 and two peals on the same starts
 

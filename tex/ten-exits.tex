@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Picking the ten exits by eye}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Ten exits on Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries5,002}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace WREN'S PENTAGON}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\refbase}{https://github.com/ianmccul/erin-triples/blob/main}
+\newcommand{\test}[4]{%
+\begin{tikzpicture}[baseline=(number.base)]
+\path[use as bounding box] (-1.61,-2.15) rectangle (1.61,1.47);
+\foreach \b [count=\i from 0] in {1,2,6,3,4}{
+  \node[circle,draw=quiet!40,text=ink,inner sep=0pt,minimum size=5mm,font=\sffamily\bfseries\small] (c\b) at ({90-72*\i}:1.16cm){\b};
+}
+\foreach \u/\v in {1/2,2/6,6/3,3/4,4/1,1/6,2/3,6/4,3/1,4/2}{
+   \draw[quiet!32,densely dashed,line width=.5pt] (c\u)--(c\v);
+}
+\foreach \u/\v in {#2}{\draw[accent,line width=1.55pt] (c\u)--(c\v);}
+\draw[copper,line width=2.3pt] (c2)--(c6);
+\node[text=ink,font=\sffamily\bfseries\small] at (0,-1.50) {#1};
+\node[text=quiet,font=\sffamily\footnotesize] at (0,-1.98) {#3};
+\node[text=accent,font=\sffamily\bfseries\Large] (number) at (0,-2.61) {#4};
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\topline{A 5,002 AFTER RICHARD WEEKS}
+\head{Pick the ten exits by eye}
+Leave all full Q-sets plain in Richard Weeks's 5,002 and ten separate
+192s appear. Each has two exits. Bob one Q-set in full at each 192 and leave
+the other plain. Of the $2^{10}=1,024$ ways of doing this, \key{one
+list works on all 71 shapes} of Wren's pentagon, after putting
+each shape in a suitable position.
+
+\sub{Make two entries at each corner of 1\,2\,6\,3\,4}
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}
+\key{1}\enspace Read one step back, two back, one forward, two
+forward. Measure each step from the same corner.
+
+\key{2}\enspace Copy that entry with its first and third bells swapped.
+
+\key{3}\enspace \textbf{\textcolor{copper}{Keep 6 off the lead.}}
+If either entry begins with 6, exchange its two halves.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{.485\linewidth}
+\centering
+\renewcommand\arraystretch{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+\lab{CORNER}&\lab{FIRST}&\lab{SECOND}\\
+\midrule
+1&\texttt{4326}&\texttt{2346}\\
+2&\texttt{1463}&\texttt{\textcolor{copper}{6413}\,$\to$\,1364}\\
+6&\texttt{2134}&\texttt{3124}\\
+3&\texttt{\textcolor{copper}{6241}\,$\to$\,4162}&\texttt{4261}\\
+4&\texttt{3612}&\texttt{1632}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+Name a Q-set by the first four bells immediately after its calls.
+At the two exits of a 192 these names are \texttt{abcd} and
+\texttt{cdab}. Swapping the two halves simply chooses the other
+exit. Only two entries in the table need this change.
+
+\sub{Five drawings force the choice}
+Try each shape in every position containing the side
+\textcolor{copper}{\textbf{26}}. As well as turning and reflecting,
+we can exchange the rim and the star by reading backwards.
+Keep a list if it gives a round 5,002 in at least one position
+of each shape so far.
+
+\begin{center}
+\test{One line}{2/6}{1 position}{40}\hfill
+\test{All ten}{1/2,2/6,6/3,3/4,4/1,1/6,2/3,6/4,3/1,4/2}{1 position}{18}\hfill
+\test{Rim}{1/2,2/6,6/3,3/4,4/1}{1 position}{7}\hfill
+\test{Triangles}{4/1,1/3,3/4,4/2,2/6,6/4}{3 positions}{2}\hfill
+\test{Omit 24, 36}{1/2,2/6,3/4,4/1,1/6,2/3,6/4,3/1}{4 positions}{1}
+\par\smallskip{\small\color{quiet}Figures underneath count the lists still in after each test, reading from left to right.}
+\end{center}
+
+No four shapes suffice. Every choice of four leaves at least two
+lists. Trying the survivor on the other shapes confirms that it
+works on all 71.
+
+\key{The other list left after four tests} works on 69 shapes. Get it
+from Weeks's 468 without changing a single six start. Leave the
+following seven fully bobbed Q-sets plain, giving 447 bobs.
+\begin{center}
+\texttt{1236\quad1632\quad3124\quad4623\quad6142\quad6314\quad6413}
+\end{center}
+\vfill
+{\small\href{\refbase/pdf/ten-lines.pdf}{The four callings}\enspace $\cdot$ \enspace\href{\refbase/notes/pentagon/ten-lines.md}{Full argument}\enspace $\cdot$ \enspace\href{https://github.com/ianmccul/erin-triples/raw/refs/heads/main/downloads/ten-lines.zip}{Interactive pentagon and checks}\par
+Developed with Codex from Wren's pentagon, Claude's table and Richard Weeks's 5,002.\par}
+\end{document}

@@ -306,6 +306,54 @@ def mask_of(names):
     return sum(1 << i for i, pair in enumerate(PAIRS) if pair.split()[1] in names)
 
 
+def pick_exits(base):
+    """Make the ten Q-sets from the rim alone. Keep 6 off the lead."""
+    by_corner = {}
+    pairs = set()
+    for i, h in enumerate(RIM):
+        a, b, c, d = (RIM[(i+j) % 5] for j in range(1, 5))
+        chosen = []
+        for q, tail in ((d+c+a+b, '5'+h+'7'), (a+c+d+b, h+'57')):
+            other = q[2:]+q[:2]
+            for u, v in ((q, other), (other, q)):
+                assert u+tail in base and open_check.ring(u+tail, U+'P')[-1] == v+tail
+            pairs.add(frozenset((q, other)))
+            chosen.append(other if q[0] == '6' else q)
+        by_corner[h] = ' '.join(chosen)
+    assert pairs == {frozenset(p.split()) for p in PAIRS}
+    assert by_corner == {'1': '4326 2346', '2': '1463 1364', '6': '2134 3124',
+                         '3': '4162 4261', '4': '3612 1632'}
+    assert set(' '.join(by_corner.values()).split()) == TEN
+
+
+def five_drawings(shapes, best, original_q):
+    """Five drawings force the list. Every four still allow another answer."""
+    tests = ['26', names(LINES), '12 14 26 34 36', '13 14 24 26 34 46',
+             '12 13 14 16 23 26 34 46']
+    forms = {g: i for i, copies in enumerate(shapes, 1) for g in copies}
+    allowed = [sum(1 << k for k in range(1024) if i in best[k]) for i in range(1, 72)]
+    left = (1 << 1024)-1
+    for q, want, positions, total in zip(tests, [1, 71, 43, 48, 69], [1, 1, 1, 3, 4],
+                                         [40, 18, 7, 2, 1]):
+        i = forms[frozenset(q.split())]
+        assert i == want and sum('26' in g for g in shapes[i-1]) == positions
+        left &= allowed[i-1]
+        assert left.bit_count() == total
+        if total == 2:
+            assert left == (1 << 593) | (1 << 641)
+    assert left == 1 << mask_of(TEN)
+    assert min((a & b & c & d).bit_count() for a, b, c, d in combinations(allowed, 4)) == 2
+    # Restrict to Q-sets already fully bobbed by Weeks and require all ten lines.
+    exits = {k: {p.split()[k >> j & 1] for j, p in enumerate(PAIRS)} for k in range(1024)}
+    direct = [k for k in exits if exits[k] <= original_q and 71 in best[k]]
+    assert len(direct) == 74
+    assert [k for k in direct if len(best[k]) >= 69] == [593]
+    assert set(range(1, 72))-best[593] == {65, 69}
+    assert original_q-exits[593] == set('1236 1632 3124 4623 6142 6314 6413'.split())
+    assert TEN-original_q == {'2134'}
+    print('Five drawings leave 40, 18, 7, 2, 1 lists. No four suffice.')
+
+
 def verify_short(base, moves, shapes):
     """Check the Weeks conditions and find a single list of Q-sets for all shapes."""
     _, original = weeks()
@@ -322,6 +370,7 @@ def verify_short(base, moves, shapes):
     assert {frozenset(x for p in group for x in p) for group in choices} == {
         frozenset(v) for k, v in moves.items() if k != '26'}
     assert all(len(TEN.intersection(p.split())) == 1 for p in PAIRS)
+    pick_exits(base)
     selected = mask_of(TEN)
     assert selected == 641
     original_q = {v[:4] for u, v in weeks_map.items() if v[:4] in set(' '.join(PAIRS).split())
@@ -366,6 +415,7 @@ def verify_short(base, moves, shapes):
     assert len(winning) == products[selected] == 216
     assert len(best[720]) == 63 and products[720] == 160
     assert winning[frozenset(['26'])][1] != cheap
+    five_drawings(shapes, best, original_q)
     print('All 512 positions containing 26 work at minimum cost. 88,536 successful choices.')
     print('One list of Q-sets reaches all 71 shapes. It works in 216 positions.')
     return winning

@@ -5,6 +5,7 @@
 Recognising the twenty passages in the sixes and the calling.
 
 - [Draw any part of Wren’s pentagon](ten-lines.md) · [PDF](../../pdf/ten-lines.pdf) · [Interactive ZIP](../../downloads/ten-lines.zip)
+- [Pick the ten exits by eye](ten-lines.md#pick-the-exits-by-eye) · [One page](../../pdf/ten-exits.pdf)
 - [The twenty passages in 5,039 of Erin Triples](twenty-open.md) · [PDF](../../pdf/twenty-open.pdf) · [ZIP](../../downloads/twenty-open.zip)
 - [Six bobs give back Wren's pentagon](six-bobs.md) · [PDF](../../pdf/six-bobs.pdf) · [ZIP](../../downloads/check-394.zip)
 - [Ten of Philip Saddleton's groups](back-three.md) · [PDF](../../pdf/back-three.pdf) · [ZIP](../../downloads/back-three.zip)
