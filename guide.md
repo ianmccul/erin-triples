@@ -338,6 +338,14 @@ the 1,073,741,824 colourings work. A twelfth version keeping the
 differently somewhere. [Calculation](notes/pentagon/paired-directions.md) ·
 [Checks](downloads/paired-directions.zip)
 
+[Which two places tell us how to turn?](pdf/position-rules.pdf)
+Choose two places in the reference row and let the two bells
+there decide which way to turn the front three. Of the fifteen
+pairs of places only five work. Firsts and fifths give all eleven
+lists. No pair gives a twelfth. This assumes the same 60 starts
+and the same five omissions. [Reason and examples](notes/pentagon/position-rules.md) ·
+[Checks](downloads/position-rules.zip)
+
 [Keep just the sixty](pdf/common-sixty.pdf). Allow the five
 missing pairings back in. **Eleven more lists** work, the simplest
 by leaving the other 60 reference rows as they stand. These 22

@@ -15,6 +15,7 @@ are separate quantities.
 | What about the other ten pairings? | [All 476 tests](pairing-tables.tsv) · [The eleven versions](pairing-rotations.tsv) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md) |
 | Can we combine the marks? | [Two sets of closed blocks](mark-blocks.tsv) | [Just eleven of 1,024 work](../notes/pentagon/combined-marks.md) |
 | Can we choose the thirty corners independently? | [25,193 classes after forced choices](paired-directions.tsv.xz) | [The two ways round a corner](../notes/pentagon/paired-directions.md) |
+| Which two places tell us how to turn? | [All 46 tests](position-rules.tsv) | [Rules using two places](../notes/pentagon/position-rules.md) |
 | What happens if only the sixty common starts are kept? | [Round blocks for seven tables](common-blocks.tsv) | [Keep just the sixty](../notes/pentagon/common-sixty.md) |
 | What does cutting all twenty passages cost? | [Four callings](pentagon-cuts.tsv) | [The 40-single minimum](../notes/pentagon/pentagon-cuts.md) |
 | What if the pairs in thirds differ? | [All 840 starts](starts-3147256.txt) | [Two singles in 30 blocks](../notes/singles/different-thirds.md) |

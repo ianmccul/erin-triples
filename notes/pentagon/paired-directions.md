@@ -73,7 +73,9 @@ following two rules throughout.
 
 Thus in a twelfth list keeping the common rows and omitting the
 five, **at least one corner must answer differently in the two
-directions**. Whether such a list exists is open.
+directions**. In fact [any rule reading two places](position-rules.md)
+also gives only the original eleven. Whether a twelfth list exists
+with no rule imposed is open.
 If the five pairings may return, [keeping just the common
 rows](common-sixty.md) gives eleven further lists on the known tables.
 

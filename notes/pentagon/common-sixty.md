@@ -92,7 +92,9 @@ That leaves the original eleven among the 22.
 [The two ways round a corner](paired-directions.md)
 shows that any further list giving ten must disagree between the
 two directions at some corner. The two directions are free in the
-first calculation here.
+first calculation here. On any table a rule [reading only two
+places](position-rules.md) and omitting the five can give only
+the original eleven.
 
 ## First check, using the 34 tables
 

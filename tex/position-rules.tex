@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Any rule on two places}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Two places}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pill}[4]{\node[fill=#3,text=white,rounded corners=3pt,minimum width=23pt,
+minimum height=17pt,font=\sffamily\bfseries] at (#1,-#2) {#4};}
+\begin{document}
+\color{ink}
+\topline{READING THE REFERENCE ROW}
+\head{Any rule on two places}
+Choose two places. For each ordered pair of bells in those places
+decide which way to turn the front three. You can choose all thirty
+answers independently. Which rules give the 120 starts with 7 in
+sixths in a full set of round blocks of Erin Triples, using only
+plains and bobs?
+
+\sub{Start with Wren's five}
+Take the even reference rows \row{abcde7g} for which \row{ac bd eg}
+is one of Wren's five pairings. We want to omit these five from the
+actual starts.
+\begin{center}
+\bfseries\ttfamily 15 24 36\qquad 16 25 34\qquad 14 23 56\qquad 12 35 46\qquad 13 26 45
+\end{center}
+Look up the pairing containing \row{ab}. If it contains \row{cg},
+take \row{cabde7g}. This gives the 60 common starts. Otherwise it
+contains \row{ce}. For these 60 use your rule. Read the two bells
+\emph{before} turning. Take \row{bcade7g} for yes, \row{cabde7g} for no.
+
+\sub{How many rules work?}
+The numbers below give the complete answer for the fifteen choices
+of places. A dash means none. Each ordered pair comes up twice.
+
+\begin{center}
+\begin{minipage}[c]{.47\linewidth}
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.83cm]
+\foreach \i/\letter/\p in {0/a/1,1/b/2,2/c/3,3/d/4,4/e/5,5/g/7}{
+ \node[font=\ttfamily\bfseries,text=quiet] at (\i,-\i) {\letter};
+ \ifnum\i=0\else
+ \node[font=\sffamily\bfseries\small,text=quiet] at (\i,0.82) {\p};
+ \fi
+ \ifnum\i<5
+ \node[font=\sffamily\bfseries\small,text=quiet] at (-.80,-\i) {\p};
+ \fi}
+\foreach \u/\v in {1/0,2/0,3/0,5/0,2/1,4/1,4/2,4/3,5/3,5/4}
+ \node[text=quiet] at (\u,-\v) {--};
+\pill{4}{0}{ink}{11}
+\pill{5}{1}{accent}{6}
+\pill{3}{2}{accent}{6}
+\pill{3}{1}{copper}{5}
+\pill{5}{2}{copper}{5}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\textbf{11\enspace Firsts and fifths.} This gives
+\href{https://github.com/ianmccul/erin-triples/blob/main/pdf/paired-directions.pdf}{the two ways round a corner}.
+Both sorts of mark work.
+
+\medskip
+\key{6\enspace Bell marks.} Choose one bell. Say yes exactly when
+it is \row{a} or \row{e}. This can also be decided by reading
+\row{bg} or \row{cd} alone.
+
+\medskip
+{\bfseries\color{copper}5\enspace Pairing marks.} Choose one of
+the five pairings. Say yes when the partner of \row{b} is
+\row{d}, \row{e} or \row{g}. Reading \row{bd} or \row{cg} suffices.
+\end{minipage}
+\end{center}
+
+\sub{Try it on \row{1236574}}
+Read \row{bg}, seconds and sevenths. We must give the same answer
+on \row{5263174}. These two rows have the
+same bells in firsts and fifths, interchanged. So every bell mark
+does give the same answer.
+
+Now read \row{bd}, seconds and fourths. The other row is
+\row{3216475}. The partners to test for the 2 are 6, 5 and 4 in
+either row. So every pairing mark works here.
+
+\sub{What remains open}
+A new list keeping the 60 common starts and omitting the five
+could never be read from two places alone. No rearrangement of
+the places other than the identity could take the 60 questions
+to themselves and either keep all the answers or reverse them all.
+The case of 60 independent choices remains open.
+\vfill
+{\small\color{quiet}Every join was required, with no symmetry assumed on the other 720 starts.
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/position-rules.md}{\key{All 46 tests}}}
+\end{document}

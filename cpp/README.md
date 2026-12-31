@@ -18,3 +18,8 @@ Other starting points are [the two-block enumeration](../notes/overview/two-bloc
 and [the tests on six starts](../notes/starts/README.md).
 The larger searches have separate run and audit steps. No single
 build of every source file is required.
+
+[Rules using two places](../notes/pentagon/position-rules.md#repeat-the-calculation)
+uses [position_rules.cpp](position_rules.cpp) to list the choices left
+after forced turns and [start_symmetry.cpp](start_symmetry.cpp) to
+check the remaining sixes.

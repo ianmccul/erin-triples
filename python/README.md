@@ -28,6 +28,7 @@ takes an optional folder of downloaded data.
 | [four_looks.py](four_looks.py) | [Four back fours give the mark](../notes/pentagon/four-looks.md). Generate all eleven versions from six pentagons and check the four tests. |
 | [combined_marks.py](combined_marks.py) · [three_bells.py](three_bells.py) | [Combining the eleven marks](../notes/pentagon/combined-marks.md). Check 1,024 lists, two example covers and each step of Wren’s hand proof. |
 | [paired_directions.py](paired_directions.py) | [The two ways round a corner](../notes/pentagon/paired-directions.md). Check the 25,193 classes and repeat either stage of the search. |
+| [position_rules.py](position_rules.py) | [Rules using two places](../notes/pentagon/position-rules.md). Count the lists without overlaps and repeat the 46 tests. |
 | [common_sixty.py](common_sixty.py) | [Keep just the sixty](../notes/pentagon/common-sixty.md). Ring seven examples, check the 34 tables and test 5,559 rules. |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |
 | [fourfold_counts.py](fourfold_counts.py) | [Four symmetries force a known table](../notes/starts/fourfold-counts.md), seven searches and 145 examples |
