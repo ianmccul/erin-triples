@@ -178,6 +178,8 @@ $$
 
 Discard the blank drawing. This recovers the **71 sets of starts**
 in the [open extent count](../overview/open-extent.md#from-one-example-to-the-whole-count).
+Just [eight shapes](open-symmetries.md) give every 5,039 with at
+least three symmetries of its set of starts.
 For example, the rim and the star alone are the same shape. We keep
 the geometry of the pentagon when comparing two drawings. Arbitrary
 permutations of its five corners would identify too many of them.

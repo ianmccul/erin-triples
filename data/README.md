@@ -11,6 +11,7 @@ are separate quantities.
 | --- | --- | --- |
 | Which compositions share Wren’s pentagon? | [Complib census](pentagon-census.tsv) · [Passage positions](pentagon-positions.tsv) | [How the rows were compared](../notes/pentagon/pentagon-census.md) |
 | Which lines shall we draw? | [284 callings](ten-lines.tsv) · [Counts by number of lines](ten-line-counts.tsv) | [Draw any part of Wren’s pentagon](../notes/pentagon/ten-lines.md) |
+| How symmetric are the starts of a 5,039? | [By shape](5039-shapes.tsv) · [By cut](5039-shapes.txt) | [Eight drawings](../notes/pentagon/open-symmetries.md) |
 | What if a bell gives exactly eight pairings? | [7,146 solver results](eight-pairings.tsv) | [All five or none](../notes/pentagon/eight-pairings.md) |
 | What about the other ten pairings? | [All 476 tests](pairing-tables.tsv) · [The eleven versions](pairing-rotations.tsv) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md) |
 | Can we combine the marks? | [Two sets of closed blocks](mark-blocks.tsv) | [Just eleven of 1,024 work](../notes/pentagon/combined-marks.md) |

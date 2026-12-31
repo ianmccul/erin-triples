@@ -29,6 +29,7 @@ The [full count](two-singles.zip) also uses C++20.
 ## The twenty passages and the 192s
 
 - [Draw any part of Wren’s pentagon](ten-lines.zip) · [Note](../notes/pentagon/ten-lines.md)
+- [Which 5,039s have at least three symmetries?](open-symmetries.zip) · [Note](../notes/pentagon/open-symmetries.md)
 - [The twenty passages in 5,039 of Erin Triples](twenty-open.zip) · [Note](../notes/pentagon/twenty-open.md)
 - [Ten of Philip Saddleton's groups](back-three.zip) · [Note](../notes/pentagon/back-three.md)
 - [Where the twenty passages can come from](sixty-plains.zip) · [Note](../notes/pentagon/sixty-plains.md)

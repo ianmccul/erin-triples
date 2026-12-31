@@ -486,6 +486,11 @@ callings, 40 with 391 bobs, 92 with 394 and 50 with 397.
   start leaves **one table**, number 6 of [Claude's 34](count-patterns.md).
   The search exhausts all 34. Whether there are other tables is open.
 
+Of these words, [4,156,428 have at least three symmetries](../pentagon/open-symmetries.md)
+of the set of starts, including the identity and allowing reversal.
+That condition forces the gap to be repairable and the table to be
+number 6, so a new design could not add to this particular count.
+
 To reproduce the first count, keep the cuts separate in the
 [calculation above](#counting-the-words). On a given set of starts a
 possible initial row specifies the gap uniquely. Its predecessor

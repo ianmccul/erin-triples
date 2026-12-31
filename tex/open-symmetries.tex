@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=15mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F40}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{cool}{HTML}{2C5896}
+\definecolor{quiet}{HTML}{445A67}
+\definecolor{rust}{HTML}{AB471E}
+\definecolor{faint}{HTML}{D4E0E4}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Erin Triples. Eight drawings for 4,156,428 callings}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Six starts in a 5,039}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/open-symmetries.md}{Notes and checks}\enspace /\enspace \thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{23}{27}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\pent}[4]{\begin{minipage}[t]{.244\linewidth}
+\centering
+{\sffamily\bfseries\small #1}\vspace{1pt}\par
+\begin{tikzpicture}[x=1.43cm,y=1.43cm,baseline=0]
+\path[use as bounding box] (-1.37,-1.24) rectangle (1.37,1.4);
+\foreach \n/\angle in {1/90,2/18,6/-54,3/-126,4/162}
+ {\coordinate (n\n) at (\angle:1);
+  \node[font=\small\sffamily\bfseries,text=ink] at (\angle:1.23) {\n};}
+\draw[faint,thin] (n1)--(n2)--(n6)--(n3)--(n4)--cycle;
+\foreach \u/\v/\c in {#2} {\draw[line width=1.6pt,\c] (n\u)--(n\v);}
+\foreach \n in {1,2,6,3,4} {\fill[ink] (n\n) circle (2pt);}
+\end{tikzpicture}\par\vspace{1pt}
+{\bfseries\large #3}\par\vspace{-4pt}
+{\sffamily\footnotesize\color{quiet}#4 bobs or more}
+\end{minipage}}
+\begin{document}
+\color{ink}
+\topline{THE EIGHT SHAPES}
+\head{Eight drawings for 4,156,428 callings}
+Start from rounds at a six boundary. Ring 5,039 changes, giving 5,040
+different rows including rounds. How often can the \textbf{set of 840 six
+starts} have at least three symmetries, counting the identity?
+
+\key{Exactly 4,156,428 times.} We allow a change of names to include
+turning every six round. There are 656 sets of starts from rounds.
+The least number of bobs is 397, in 1,376 callings.
+
+\sub{How to draw them}
+Put \row{1 2 6 3 4} round Wren's pentagon. Each line selects a change of
+four six starts. Keep 1 fixed and go round the star instead. This takes
+the other corners round the cycle $2\to6\to4\to3\to2$. A line brings
+along every line it visits. There are three groups.
+\par\smallskip
+{\sffamily\small\bfseries
+\textcolor{teal}{A\quad 12\quad13\quad14\quad16}\hfill
+\textcolor{cool}{B\quad 26\quad46\quad34\quad23}\hfill
+\textcolor{rust}{C\quad 24\quad36}}\par\smallskip
+Use one or more whole groups, or just the rim or star. Here are
+the numbers of callings from rounds, including all choices of the fixed
+corner. A faint outline is a guide to the eye.
+
+\smallskip
+\pent{C}{2/4/rust,3/6/rust}{48,748}{397}\hfill
+\pent{A}{1/2/teal,1/3/teal,1/4/teal,1/6/teal}{175,596}{409}\hfill
+\pent{B}{2/6/cool,4/6/cool,3/4/cool,2/3/cool}{412,240}{409}\hfill
+\pent{Rim or star}{1/2/ink,2/6/ink,6/3/ink,3/4/ink,4/1/ink}{12,352}{415}
+\par\vspace{8pt}
+\pent{A and C}{1/2/teal,1/3/teal,1/4/teal,1/6/teal,2/4/rust,3/6/rust}{1,263,272}{421}\hfill
+\pent{B and C}{2/6/cool,4/6/cool,3/4/cool,2/3/cool,2/4/rust,3/6/rust}{625,744}{421}\hfill
+\pent{A and B}{1/2/teal,1/3/teal,1/4/teal,1/6/teal,2/6/cool,4/6/cool,3/4/cool,2/3/cool}{1,350,252}{433}\hfill
+\pent{All ten}{1/2/teal,1/3/teal,1/4/teal,1/6/teal,2/6/cool,4/6/cool,3/4/cool,2/3/cool,2/4/rust,3/6/rust}{268,224}{445}
+\sub{If we count only changes of name without reversal}
+Three or more such symmetries include a nontrivial rotation. Use
+the rim, the star, or all ten lines. That gives \key{280,576 callings}
+on 56 sets of starts. The minimum rises to 415 bobs, attained 736 times.
+
+The six drawings using one or two of A, B and C have four symmetries
+when we include reversal. The rim and the star have ten each.
+Drawing all ten lines gives twenty. The numbers above count words
+of 839 calls, keeping a reversed word separate if it differs.
+
+\newpage
+\topline{WHY THE COUNT IS EXHAUSTIVE}
+\head{Why the gap can be repaired}
+A symmetry of the starts need not keep the calls, the order of ringing
+or the gap. An even change of names takes the set of 840 starts to
+itself. For an odd change of names, first turn every six round,
+taking \row{abcdefg} to \row{acbedgf}.
+
+\sub{One symmetry is enough to repair the gap}
+With three or more symmetries there is a nonidentity even one. Two
+distinct odd ones give such a renaming by following one with the
+inverse of the other.
+
+\key{It must move every ordered four.} If it fixed four bells it
+would rotate the other three. Use the four fixed bells as a back
+four. This leaves three possible starts of a six. The renaming
+cycles them, yet exactly one has to occur.
+
+From \row{abcdefg} either call gives \row{caeb} at the front.
+Call that front four a joint. At each joint match the sixes leading
+there to the sixes starting there. The 839 actual calls leave one
+unused source and one unused destination.
+
+\begin{itemize}\setlength\itemsep{3pt}\setlength\parskip{0pt}
+\item If they were at different joints there would be a unique joint
+with a spare source. The renaming would have to fix it.
+\item If no legal matching were possible at their common joint it
+would be the only such joint. Again the renaming would have to fix it.
+\end{itemize}
+So the same starts can be used in complete round blocks. Another
+call may have to change.
+
+For example, in the \site{callings/open-5039-391.txt}{391-bob calling}
+a plain after 191 changes takes us to \row{1234756}. Change it to a
+bob and that block comes round in 192. Add a bob after the final row
+\row{2143765} and the other block returns to \row{1234756} in 4,848.
+
+\sub{Why this brings us back to the pentagon}
+The \site{notes/exact-parts/start-symmetry.md}{census of starts}
+with three or more symmetries puts every such set on one of the
+34 known tables of counts. None gives a single peal. Thus the final
+link back to rounds is forbidden. Draw it anyway to make one circuit.
+
+Repairing the join swaps two destinations. With two sources this is
+the only alternative. With three, the two legal matchings are three
+plains or three bobs. A matching with just one forbidden link is a
+swap away from either. The swap splits the circuit in two.
+
+Of the 34 tables, \site{notes/overview/two-blocks.md}{only table 6}
+admits two blocks. Its starts are described by
+\site{notes/pentagon/ten-lines.md}{the ten lines}. Of 1,024 drawings,
+only the blank one never gives a 5,039. The
+\site{data/5039-shapes.tsv}{full count} tries all $2^{20}$ ways of
+setting the Q-sets for each of 72 shapes and counts all possible cuts.
+
+\smallskip
+\key{Any 5,039 outside the 97,374,548 known callings has at most two
+symmetries of the six starts, including the identity.}
+\end{document}

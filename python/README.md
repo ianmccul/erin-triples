@@ -22,6 +22,7 @@ takes an optional folder of downloaded data.
 | [peal_392.py](peal_392.py) | The open 391 and the round 392, row by row |
 | [open_5039.py](open_5039.py) | Other open extents |
 | [ten_lines.py](ten_lines.py) | [Draw any part of Wren’s pentagon](../notes/pentagon/ten-lines.md), check the 71 shapes and ring all 284 callings |
+| [open_symmetries.py](open_symmetries.py) | [Which 5,039s have at least three symmetries?](../notes/pentagon/open-symmetries.md) Recount all 72 shapes with [open_symmetries.cpp](../cpp/open_symmetries.cpp) |
 | [eight_pairings.py](eight_pairings.py) | [Three possibilities at exactly eight pairings](../notes/pentagon/eight-pairings.md) and coverage of the solver tests |
 | [pairing_circles.py](pairing_circles.py) | [Sixty circles give all the eights](../notes/pentagon/sixty-circles.md). Check 360 sets and 70 drawings. |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |

@@ -289,6 +289,11 @@ a round 5,002 after Richard Weeks. Draw another line and all four minima
 go up by six bobs. [Draw all ten without lifting the pencil](pdf/ten-lines.pdf) ·
 [Try it offline](downloads/ten-lines.zip) · [284 callings](data/ten-lines.tsv)
 
+**Exactly 4,156,428 of the 5,039s** have at least three symmetries
+of the set of six starts, including the identity and allowing reversal.
+This count holds on any design. Without reversal the number is 280,576.
+[The eight drawings](pdf/open-symmetries.pdf) · [Why a new design cannot add to the count](notes/pentagon/open-symmetries.md)
+
 [Wren’s pentagon in the public peals](notes/pentagon/pentagon-census.md)
 compares the sixes and the actual passages separately. On the table of
 the 392, [forty singles](notes/pentagon/pentagon-cuts.md) suffice to
