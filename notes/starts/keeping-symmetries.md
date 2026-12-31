@@ -24,9 +24,10 @@ part is what to do with the ties.
 Everything here concerns the [34 known tables](../overview/count-patterns.md),
 numbered by the first of Claude's 60 kinds giving each. The identity
 counts as a symmetry. All full Q-sets can be left plain, so the calls
-can also respect any symmetries kept by the starts. There is no
-guarantee of a single round block. In fact all these tables
-[require an even number of blocks](../block-parity/heptagon.md#proof-for-all-known-count-patterns).
+can also respect any symmetries kept by the starts. None of these
+tables can give a single round block. Only tables 14 and 33 allow
+[an odd number of blocks](../block-parity/local-sign.md#what-the-census-check-establishes),
+and both [force separate plain courses](../block-parity/heptagon.md#proof-for-all-known-count-patterns).
 
 ## Two choices that keep all twenty symmetries
 
