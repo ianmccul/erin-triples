@@ -32,6 +32,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 - [From twenty blocks to 391 bobs](qsets.pdf) · [Note](../notes/pentagon/qsets.md)
 - [Where the twenty passages can come from](sixty-plains.pdf) · [Note](../notes/pentagon/sixty-plains.md)
 - [Five ways of pairing the bells round the 7th](sixth-place.pdf) · [Note](../notes/pentagon/sixth-place.md)
+- [What eight pairings tell us](eight-pairings.pdf) · [Note](../notes/pentagon/eight-pairings.md)
 - [How close is a 5,039 to a round 5,002?](decision-sets.pdf) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing

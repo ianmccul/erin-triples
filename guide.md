@@ -294,6 +294,13 @@ force a 5,039 into the known count and a round 5,002 into Weeks's
 design or its reverse. [Argument](notes/pentagon/sixth-place.md) ·
 [Compare 120 rows](data/pairing-rows.tsv) · [Checks](downloads/sixth-place.zip)
 
+[What eight pairings tell us](pdf/eight-pairings.pdf) takes the
+next case. A bobs-only 5,040 in one round block needs at least
+eight for every bell. At exactly eight there are just three
+possibilities. Each singles out one system of five like Wren's.
+All five occur, or all five are absent. [Argument](notes/pentagon/eight-pairings.md) ·
+[Results](data/eight-pairings.tsv) · [Checks](downloads/eight-pairings.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

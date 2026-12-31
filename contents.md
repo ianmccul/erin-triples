@@ -60,6 +60,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Where the twenty passages can come from](notes/pentagon/sixty-plains.md) · [PDF](pdf/sixty-plains.pdf) · [ZIP](downloads/sixty-plains.zip)
 - [Twenty full Q-sets and the two tables they allow](notes/pentagon/twenty-fronts.md)
 - [Five ways of pairing the bells round the 7th](notes/pentagon/sixth-place.md) · [PDF](pdf/sixth-place.pdf) · [ZIP](downloads/sixth-place.zip)
+- [What eight pairings tell us](notes/pentagon/eight-pairings.md) · [PDF](pdf/eight-pairings.pdf) · [ZIP](downloads/eight-pairings.zip)
 - [How close is a 5,039 to a round 5,002?](notes/pentagon/decision-sets.md) · [PDF](pdf/decision-sets.pdf) · [ZIP](downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](notes/pentagon/pentagon-census.md)
 - [How many singles break all twenty passages?](notes/pentagon/pentagon-cuts.md)

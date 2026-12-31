@@ -61,6 +61,10 @@ has to hold. An affirmative answer for every true bobs-only 5,039
 from a six boundary would settle the count and rule out a bobs-only
 5,040 in one round block.
 
+At **exactly eight**, [three patterns remain](eight-pairings.md).
+Each singles out a unique system of five, either wholly present
+or wholly absent.
+
 ## Why five is the least possible
 
 At a six start the ordered back four is `defg`. The row before the
