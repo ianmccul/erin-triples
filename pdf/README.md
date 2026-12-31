@@ -26,6 +26,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 
 ## The twenty passages and the 192s
 
+- [Draw any part of Wren’s pentagon](ten-lines.pdf) · [Note](../notes/pentagon/ten-lines.md)
 - [The twenty passages in 5,039 of Erin Triples](twenty-open.pdf) · [Note](../notes/pentagon/twenty-open.md)
 - [Six bobs give back Wren's pentagon](six-bobs.pdf) · [Note](../notes/pentagon/six-bobs.md)
 - [Ten of Philip Saddleton's groups](back-three.pdf) · [Note](../notes/pentagon/back-three.md)

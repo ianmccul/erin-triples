@@ -1,0 +1,249 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Draw any part of Wren's pentagon}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Ten lines on Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage\enspace/\enspace 3}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace WREN'S PENTAGON}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\refbase}{https://github.com/ianmccul/erin-triples/blob/main}
+\newcommand{\detail}{\href{\refbase/notes/pentagon/ten-lines.md}{Full construction and checks}}
+\newcommand{\download}{\href{https://github.com/ianmccul/erin-triples/raw/refs/heads/main/downloads/ten-lines.zip}{Download the interactive pentagon}}
+\newcommand{\drawing}[1]{%
+\begin{tikzpicture}[baseline=(number.base)]
+\path[use as bounding box] (-1.55,-1.49) rectangle (1.55,1.36);
+\foreach \b [count=\i from 0] in {1,2,6,3,4}{
+  \node[circle,draw=quiet!40,text=ink,inner sep=0pt,minimum size=5mm,font=\sffamily\bfseries\small] (c\b) at ({90-72*\i}:1.07cm){\b};
+}
+\foreach \u/\v [count=\i] in {2/6,6/3,3/4,4/1,1/6,6/4,4/2,2/3,3/1,1/2}{
+   \ifnum\i>#1 \draw[quiet!32,densely dashed,line width=.5pt] (c\u)--(c\v);\fi
+}
+\foreach \u/\v [count=\i] in {2/6,6/3,3/4,4/1,1/6,6/4,4/2,2/3,3/1,1/2}{
+   \ifnum\i<#1 \draw[accent,line width=1.35pt] (c\u)--(c\v);\fi
+   \ifnum\i=#1 \draw[copper,line width=2.1pt,-{Stealth[length=2.5mm,width=2.3mm]}] (c\u)--(c\v);\fi
+}
+\pgfmathtruncatemacro{\numbobs}{385+6*#1}
+\node[text=accent,font=\sffamily\bfseries\small] (number) at (0,-1.43) {\numbobs};
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\topline{FOUR CALLINGS}
+\head{Draw any part of Wren's pentagon}
+Put \key{1, 2, 6, 3, 4} round a pentagon. Draw any of its sides and
+diagonals. As long as you draw at least one line, there are four
+things you can ring on that drawing. Each extra line costs
+\key{six more bobs}, whichever line you choose.
+
+\begin{center}
+\renewcommand\arraystretch{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\lab{LEAST NUMBER OF BOBS} & \lab{ONE LINE}&\lab{TWO}&\lab{TEN}&\lab{$e$ LINES}\\
+\midrule
+Open 5,039, bobs only &391&397&445&$385+6e$\\
+5,040, same bell in sixths at both singles &392&398&446&$386+6e$\\
+5,040, same bell in sevenths at both &393&399&447&$387+6e$\\
+Round 5,002 after Richard Weeks &393&399&447&$387+6e$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The peals use two ordinary \texttt{567} singles in addition. All four
+come from one design, table 6 of Claude's 34. The 5,002 uses Weeks's
+start, counts and missing rows. The bobs-only round 5,040 is still open.
+
+\sub{Draw all ten without lifting the pencil}
+\begin{center}
+{\large\bfseries\color{copper}2 -- 6 -- 3 -- 4 -- 1 -- 6 -- 4 -- 2 -- 3 -- 1 -- 2}\par
+\smallskip
+\drawing{1}\hfill\drawing{2}\hfill\drawing{3}\hfill\drawing{4}\hfill\drawing{5}\par
+\medskip
+\drawing{6}\hfill\drawing{7}\hfill\drawing{8}\hfill\drawing{9}\hfill\drawing{10}\par
+\smallskip
+{\small\color{quiet}The arrow is the latest stroke. The figure underneath counts bobs in the open 5,039.}
+\end{center}
+Stop when you first reach 1. You have drawn four lines. The 5,039
+takes 409 bobs, the two peals 410 and 411, and the 5,002 takes 411.
+Draw the diagonal from 1 to 6. Each figure goes up by six.
+
+\key{The Q-sets and cuts can stay put throughout.} Start on the line
+26, in either direction. There are 264 continuous ways to draw all
+ten lines once. With the ten Q-sets on page 2 and rule B on page 3,
+only this walk works at every step without turning the drawing.
+
+\key{From 468 to 393.} Richard Weeks's 5,002 has all ten lines.
+Keep every six start. There are 74 ways to leave seven of his fully
+bobbed Q-sets plain, saving 21 bobs. That gives 447. Erase nine
+lines and the minimum drops by another 54 to 393.
+
+\vfill
+{\small\download\enspace $\cdot$ \enspace\detail\par
+Unpack the ZIP and open \texttt{callings/ten-lines.html}. Try any drawing, then copy or print its calling. The page rings the letters and checks the rows offline.\par}
+
+\newpage
+\topline{THE STARTS}
+\head{Four sixes change at a time}
+Begin with these four round blocks. Repeat them from all five
+rotations of the names on the rim, keeping 5 and 7 fixed. The
+twenty blocks give all 5,040 rows once with 360 bobs.
+
+\begin{center}
+\begin{minipage}[c]{.43\linewidth}
+\renewcommand\arraystretch{1.08}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+\lab{START}&\lab{LETTERS}&\lab{CHANGES}\\
+\midrule
+\texttt{6314527} & U P U P &192\\
+\texttt{1623547} & R R &312\\
+\texttt{6142357} & U P U P &192\\
+\texttt{1325476} & V V &312\\
+\bottomrule
+\end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{.57\linewidth}
+\small
+\texttt{U = PBBBBPBPBPBBBBP}\\
+\texttt{V = PPPBPPBPPPPBBPPPPPBPPBPBPB}\\
+R is V backwards.
+
+Ring \texttt{3.1.3.1.3} before each letter. P makes sevenths and B makes fifths.
+\end{minipage}
+\end{center}
+
+\sub{What drawing the line 26 does}
+\begin{center}
+\begin{minipage}[c]{.38\linewidth}\centering
+\begin{tikzpicture}
+\foreach \b [count=\i from 0] in {1,2,6,3,4}{
+  \node[circle,draw=quiet!40,text=ink,inner sep=0pt,minimum size=7mm,font=\sffamily\bfseries] (c\b) at ({90-72*\i}:1.37cm){\b};
+}
+\draw[quiet,densely dashed] (c1)--(c2) (c6)--(c3) (c3)--(c4) (c4)--(c1);
+\draw[copper,line width=2.4pt] (c2)--(c6);
+\draw[accent,line width=1.35pt] (c1)--(c3);
+\node[circle,fill=ink,text=white,inner sep=0pt,minimum size=7mm,font=\sffamily\bfseries] at (c4) {4};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[c]{.55\linewidth}
+\large
+\begin{tabular}{@{}lcl@{}}
+\lab{BEFORE}&&\lab{AFTER}\\[2pt]
+\texttt{\textcolor{copper}{475}1236}&$\longrightarrow$&\texttt{\textcolor{accent}{547}1236}\\
+\texttt{\textcolor{copper}{475}3612}&$\longrightarrow$&\texttt{\textcolor{accent}{547}3612}\\
+\texttt{\textcolor{accent}{547}1623}&$\longrightarrow$&\texttt{\textcolor{copper}{475}1623}\\
+\texttt{\textcolor{accent}{547}3261}&$\longrightarrow$&\texttt{\textcolor{copper}{475}3261}
+\end{tabular}
+\end{minipage}
+\end{center}
+The corner opposite 26 is 4. Its neighbours are 1 and 3. Notice the
+bell in fourths is 1 or 3, and the bell in fifths is 2 or 6. Rotating
+the front three gives the same six rows in another order.
+
+At any corner $a$, take the starts with $a$, 5 and 7 at the front,
+a neighbour in fourths and one of the other two corners in fifths.
+There are eight such starts. Each of the two lines takes four.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The \textcolor{copper}{\textbf{opposite side}} exchanges $a75$ and $5a7$.
+\item The \key{diagonal between the neighbours} exchanges $a57$ and $57a$.
+\end{itemize}
+The ten groups are disjoint. Of 840 starts, \key{800 stay put} and
+40 can move. With all full Q-sets plain the cost is now $360+6e$.
+
+\sub{One list of ten Q-sets}
+Name a Q-set by the first four bells immediately after its calls.
+Bob the following ten in full. Leave the other ten plain.
+\begin{center}
+\texttt{\bfseries\color{accent}1364\quad1463\quad1632\quad2134\quad2346\quad3124\quad3612\quad4162\quad4261\quad4326}
+\end{center}
+For \key{5,002} put the drawing in a position containing 26. Replace
+the following seven starts by \texttt{3215476}. Here ring \texttt{3.1.3}
+to rounds and make sevenths.
+\begin{center}
+\texttt{1325476\quad1372456\quad3215764\quad3514276\quad4751362\quad5437162\quad7143562}
+\end{center}
+Try the twenty positions on page 3. The ten Q-sets above work on 216
+of the 512 drawings containing 26 and reach every shape. Of the 1,024
+ways to choose one exit from each 192, this is the only list that does so.
+
+\newpage
+\topline{THE JOINS}
+\head{One open extent and two peals}
+Keep all 840 starts for these three callings. Use the ten Q-sets on
+page 2, leaving one of them plain. Try rule A in each position. If
+necessary, try B. On the walk on page 1 just use B.
+\begin{center}
+\renewcommand\arraystretch{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\lab{IN THE NAMES ON THE DRAWING} & \lab{RULE A}&\lab{RULE B}\\
+\midrule
+Q-set to leave plain &\texttt{3612}&\texttt{4261}\\
+Omit the bob after the six starting at &\texttt{1352467}&\texttt{5314267}\\
+Make a plain after the six starting at &\texttt{1356472}&\texttt{5316274}\\
+First row of the 5,039 &\texttt{5143672}&\texttt{1523674}\\
+For sevenths, cut after sixes starting at &\texttt{2465317 6325417}&\texttt{4261357 6341257}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\key{Open 5,039.} With nine Q-sets bobbed, look for a 192 and a
+4,848. Join them by the two changes of call in the table. Check
+that all 840 sixes are visited. Renaming the first row to rounds
+gives the finish \texttt{2143765}.
+
+\key{Same bell in sixths.} In the open calling from rounds look
+for the plain from \texttt{1234657} to \texttt{2143567} before the
+plain from \texttt{1234765} to \texttt{2143675}. If they come in
+the other order, try another position. Write the calling as
+$X$ P $Y$ P $Z$. Each piece includes its last five internal changes.
+Ring $Y$, single, $Z$ backwards, bob, $X$ backwards, single.
+
+\key{Same bell in sevenths.} Go back to the 192 and 4,848. Cut
+the two plains in the last line of the table. Start after the first
+plain, go round its block to the cut, make a single, ring the other
+block backwards, and make a single to close.
+
+\sub{Why there are 71 shapes}
+Turn or reflect the pentagon. Reading the sixes backwards as well
+lets us step round the star instead of the rim, taking 12634 to
+16423. This gives twenty positions to try, though some coincide.
+The identity fixes 1,024 drawings, each of five reflections fixes
+64, each of four rotations fixes four, and each of the ten remaining
+maps fixes eight. Averaging gives
+\[
+(1024+5\times64+4\times4+10\times8)/20=72.
+\]
+The blank drawing fails. Its two halves of ten blocks each stay
+separate under changes of full Q-sets and each retains an even number
+of blocks. Of the \key{71 nonempty shapes}, rule A works for all
+three callings together on 66. Rule B supplies the remaining five.
+
+\sub{Why these are minima}
+With full Q-sets plain, ten separate 192s survive every drawing.
+To leave two blocks, at least nine 192s must be opened at a cost
+of three bobs each. The open join saves at most two bobs. The
+sixths join can disturb one 192 directly and saves one bob. The
+sevenths join replaces two plains. The round 5,002 starts three
+bobs cheaper but needs all ten 192s opened. This gives the four
+figures on page 1.
+
+\vfill
+{\small\detail\enspace $\cdot$ \enspace\href{\refbase/data/ten-lines.tsv}{All 284 examples}\enspace $\cdot$ \enspace\href{\refbase/python/ten_lines.py}{Python checker}\par
+Developed with Codex from Wren's pentagon, Claude's table and Richard Weeks's 5,002.\par}
+\end{document}

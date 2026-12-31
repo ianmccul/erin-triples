@@ -2,7 +2,13 @@
 
 [Erin Triples](../README.md) · [Printable sheets](../pdf/README.md) · [Check the letters](../python/README.md)
 
-All these files are plain text except the [HTML grid](5002-393-complib.html)
+[Draw any part of Wren’s pentagon](../notes/pentagon/ten-lines.md) to
+choose a 5,002, a 5,039 or either of two peals. Unpack the
+[interactive ZIP](../downloads/ten-lines.zip) and open
+[ten-lines.html](ten-lines.html) in this folder. You can copy, print
+or save any of the 284 callings. The page checks every row offline.
+
+The other files are plain text except the [HTML grid](5002-393-complib.html)
 for entering the 393. For a tab-separated grid, look for the same
 stem in [the tables](../data/README.md).
 

@@ -21,6 +21,7 @@ takes an optional folder of downloaded data.
 | --- | --- |
 | [peal_392.py](peal_392.py) | The open 391 and the round 392, row by row |
 | [open_5039.py](open_5039.py) | Other open extents |
+| [ten_lines.py](ten_lines.py) | [Draw any part of Wren’s pentagon](../notes/pentagon/ten-lines.md), check the 71 shapes and ring all 284 callings |
 | [eight_pairings.py](eight_pairings.py) | [Three possibilities at exactly eight pairings](../notes/pentagon/eight-pairings.md) and coverage of the solver tests |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |

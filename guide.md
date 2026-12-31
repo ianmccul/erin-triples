@@ -282,6 +282,13 @@ reading backwards and there are just **71**.
 [The count](notes/overview/open-extent.md#counting-the-words) ·
 [What a bobs-only peal would give us](notes/overview/open-extent.md#what-a-peal-on-different-starts-would-give-us)
 
+[Draw any part of Wren’s pentagon](notes/pentagon/ten-lines.md) gives a way
+to see all 71. Each side or diagonal changes four starts. Every nonempty
+drawing gives a 5,039, both kinds of two-single 5,040 on this table and
+a round 5,002 after Richard Weeks. Draw another line and all four minima
+go up by six bobs. [Draw all ten without lifting the pencil](pdf/ten-lines.pdf) ·
+[Try it offline](downloads/ten-lines.zip) · [284 callings](data/ten-lines.tsv)
+
 [Wren’s pentagon in the public peals](notes/pentagon/pentagon-census.md)
 compares the sixes and the actual passages separately. On the table of
 the 392, [forty singles](notes/pentagon/pentagon-cuts.md) suffice to
