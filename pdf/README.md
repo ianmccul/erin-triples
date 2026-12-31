@@ -74,6 +74,10 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 
 - [Can we exchange finishes at the same row?](both-ways.pdf) · [Note](../notes/repetition/both-ways.md)
 
+## Starts and counts
+
+- [Can the starts keep the symmetries of the counts?](keeping-symmetries.pdf) · [Note](../notes/starts/keeping-symmetries.md)
+
 ## The ends of the sixes
 
 - [Where the plain courses break in Erin Triples](erin-boundary.pdf) · [Note](../notes/six-ends/boundary.md)

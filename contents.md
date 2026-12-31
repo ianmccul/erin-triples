@@ -172,6 +172,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [What if two covers agree on some of their odd counts?](notes/starts/mixing-parities.md)
 - [Adding three patterns of odd counts](notes/starts/three-marks.md)
 - [Symmetry of the integer counts alone](notes/starts/count-sections.md)
+- [Can the starts keep the symmetries of the counts?](notes/starts/keeping-symmetries.md) · [PDF](pdf/keeping-symmetries.pdf) · [ZIP](downloads/keeping-symmetries.zip)
 - [Four symmetries force a known table](notes/starts/fourfold-counts.md) · [ZIP](downloads/fourfold-counts.zip)
 - [Symmetry of the counts without symmetry of the calls](notes/starts/parity-symmetry.md)
 - [Five bells going round and two standing still](notes/starts/five-cycle.md)

@@ -15,6 +15,7 @@ Tests on the 840 six starts, the counts and their symmetries.
 - [What if two covers agree on some of their odd counts?](mixing-parities.md)
 - [Adding three patterns of odd counts](three-marks.md)
 - [Symmetry of the integer counts alone](count-sections.md)
+- [Can the starts keep the symmetries of the counts?](keeping-symmetries.md) · [PDF](../../pdf/keeping-symmetries.pdf) · [ZIP](../../downloads/keeping-symmetries.zip)
 - [Four symmetries force a known table](fourfold-counts.md) · [ZIP](../../downloads/fourfold-counts.zip)
 - [Symmetry of the counts without symmetry of the calls](parity-symmetry.md)
 - [Five bells going round and two standing still](five-cycle.md)

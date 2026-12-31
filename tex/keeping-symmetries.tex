@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. When can the starts keep the symmetries of the counts?}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Voting among sets of starts}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage\enspace/\enspace 2}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace THE 34 TABLES}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\refbase}{https://github.com/ianmccul/erin-triples/blob/main}
+\newcommand{\detail}{\href{\refbase/notes/starts/keeping-symmetries.md}{Full argument and data}}
+\newcommand{\download}{\href{https://github.com/ianmccul/erin-triples/raw/refs/heads/main/downloads/keeping-symmetries.zip}{Download the checks}}
+\newcommand{\vote}[4]{
+\node[anchor=east,font=\small,text=ink] at (0,#1) {#2};
+\foreach \v [count=\i from 1] in {#3}{
+  \ifnum\v=1
+    \node[circle,text=white,fill=accent,font=\sffamily\small\bfseries,minimum size=5mm,inner sep=0pt] at (.73*\i,#1) {Y};
+  \else
+    \node[circle,text=quiet,draw=quiet!38,font=\sffamily\small\bfseries,minimum size=5mm,inner sep=0pt] at (.73*\i,#1) {N};
+  \fi
+}
+\node[anchor=west,font=\small,text=ink] at (5.1,#1) {#4};
+}
+\begin{document}
+\color{ink}
+\topline{VOTING AMONG STARTS}
+\head{Can the starts keep the symmetry?}
+Take all 5,040 rows in one or more round blocks with plains and
+bobs. At the 840 six starts count how often each ordered front
+four comes up. Suppose a group of relabellings preserves those
+counts. Can we choose the starts to keep the whole group?
+
+\key{Yes, if each member can be kept separately.} The different
+members may need different examples to begin with. Here is how
+to make one example that works for them all, on any of the 34
+known tables of counts.
+
+\sub{Where there is a choice, take a vote}
+Fixing the back four fixes a six as a set of rows. Rotate the
+front three to choose its start. From \texttt{abcdefg} ring
+\texttt{3.1.3.1.3}. Either a plain or a bob now leads to a
+row beginning \texttt{caeb}. Call that front four a joint.
+
+At each six we have a list of three possible starts. At each joint
+there are three possible starts leading to it and three following.
+The counts say how many to take on each side. A finite check
+on all 34 tables gives a useful fact. Each list is settled or
+\key{just two entries can vary, and we must take one of them}.
+
+At a joint used once the two sides must join by a plain or a bob.
+This forbids certain pairs. At a joint used twice we can always
+match the sides, since different sources miss different targets.
+At a full Q-set we can take three plains.
+
+Give each possible set of starts one vote. Ask which rows to accept
+as starts. Take all strict majorities and reject strict minorities.
+A majority and even a tie must have at least one voter in common,
+so they cannot be incompatible.
+
+\begin{center}
+\begin{tikzpicture}
+\vote{1.35}{First question}{1,1,1,0,0,0}{Half say yes.}
+\vote{.67}{Another tie}{1,1,0,1,0,0}{Two of those voters also say yes.}
+\vote{0}{Incompatible tie}{0,0,0,1,1,1}{The other half must say yes.}
+\end{tikzpicture}\par
+{\small\color{quiet}An illustration with six voters. Each column represents one possible set of starts.}
+\end{center}
+\sub{The rule for ties}
+Group tied questions with exactly the same yes voters. Their
+opposites have the complementary voters. Incompatible ties are
+always opposites, since two disjoint halves exhaust the voters.
+We may therefore choose one class from each opposite pair.
+
+Take every image of one tied class under the group. If one image
+is its opposite, the member making that change cannot fix any set
+of starts. Otherwise accept every image and reject all their
+opposites. Repeat. Majority decisions already respect the group,
+since a relabelling merely permutes the voters. This proves the rule.
+
+\sub{An example on Wren's pentagon}
+On \href{\refbase/notes/pentagon/ten-lines.md}{table 6} the ten sides
+and diagonals each represent a choice of four starts to exchange.
+The twenty symmetries take any line to any other. Just two drawings
+keep every symmetry. Draw nothing, or draw all ten lines.
+
+\vfill
+{\small \detail\enspace $\cdot$ \enspace\download\par}
+\newpage
+\topline{A THREE-JOINT OBSTRUCTION}
+\head{Why table 23 is different}
+Even relabellings just rename the bells. For an odd relabelling,
+read each six backwards first. Count the identity. On 15 tables
+we can keep every symmetry of the counts. On the remaining 19,
+exactly half is best. If we ask to keep all the even symmetries,
+\key{only table 23 fails}.
+
+Its counts are unchanged by exchanging 1 with 6 and 2 with 7.
+Look at three joints used once. We give the possible starts of
+the six leading to the joint (source) and of the six following it
+(target). Read the options from left to right as 0 and 1.
+
+\begin{center}
+\renewcommand\arraystretch{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccr@{}}
+\toprule
+\lab{JOINT}&\lab{SOURCE}&\lab{TARGET}&\lab{FORBIDDEN}\\
+\midrule
+\texttt{3561}&\key{A} \texttt{5134672 / 5137624}&\key{B} \texttt{3561247 / 3561472}&1, 0\\
+\texttt{3564}&\key{C} \texttt{5431627 / 5432671}&\key{B} \texttt{3564127 / 3564271}&0, 1\\
+\texttt{3541}&\key{A} \texttt{5137462 / 5136427}&\key{C} \texttt{3541762 / 3541627}&0, 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+A, B and C each give the same choice twice. For instance, A at 1
+in the first line means taking \texttt{5137624}. That rules out
+\texttt{5137462} at the joint \texttt{5137}, giving A at 1 in the
+third line. For B, \texttt{3561247} rules out \texttt{3564271} as sources
+at \texttt{6325}. For C, \texttt{5431627} rules out \texttt{3541627}
+as starts of the same six. The other choice in each pair follows.
+
+\begin{center}
+\begin{minipage}[c]{.37\linewidth}\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\bfseries}]
+\foreach \x/\a in {A/90,B/-30,C/210}
+  \node[circle,fill=accent!9,text=accent,minimum size=9mm] (\x) at (\a:1.40cm) {\x};
+\foreach \x/\y/\k in {A/B/3561,B/C/3564,C/A/3541}
+  \draw[accent,line width=1.1pt,-{Stealth[length=2.6mm]}] (\x)--node[sloped,above,font=\ttfamily\small,text=quiet]{\k}(\y);
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[c]{.63\linewidth}
+From \texttt{5137624} a plain gives \texttt{3561472}
+and a bob \texttt{3561724}. Neither gives \texttt{3561247}.
+Hence A at 1 forces B to 1. The next two lines give B forcing C
+and C forcing A.
+
+\key{All three choices must agree.}
+\end{minipage}
+\end{center}
+But the exchange of bells takes \texttt{5134672} to \texttt{5634127}.
+That is the alternative to \texttt{3564127} on the six with back
+four \texttt{4127}. So the symmetry requires \textbf{\textcolor{copper}{A and B to be opposite}}.
+This is impossible.
+
+\key{Testing the generators alone can mislead.}
+We can keep $(35)(67)$ on 524,288 sets of starts and $(1726)(35)$
+on 512. But the second followed by the first gives the impossible
+$(16)(27)$. We need the test for every member of the group.
+
+\sub{How close can we get?}
+Compare a set of starts with all its images. Mark each six for
+which at least one image uses a different start. If a tied class
+can be sent to its opposite, each six in it must be marked. Those
+are all the marks needed. Copy any voter on these classes and use
+the rule on page 1 for everything else.
+
+Table 23 needs 64 marks for the double interchange alone and the
+same 64 for all eight even symmetries. With the reversals as well
+it needs 96. The worst of the 34 tables is table 8, with 160.
+So we can always keep at least \key{680 of the 840} in agreement.
+
+\vfill
+{\small\detail\enspace $\cdot$ \enspace\href{\refbase/data/keeping-symmetries.tsv}{Table by table}\enspace $\cdot$ \enspace\href{\refbase/data/fixed-groups.tsv}{All 1,739 subgroups}\par
+Developed with Codex from the 34 tables of counts in Claude's 60 kinds.\par}
+\end{document}
