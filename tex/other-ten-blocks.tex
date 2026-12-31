@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={How long a block on the other ten?}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/other-ten-blocks.md}{Details and checks}\hspace{1em}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}\color{ink}
+\newcommand{\banner}[2]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries #2\par}}
+\banner{251 BOBS\enspace /\enspace 615 SIXES}{3,690 on the other ten pairings}
+
+Start at rounds at a six boundary. P is a plain six, B a bobbed six.
+Read down the left half, then down the right. Each line gives 14
+sixes and the resulting row. The last line has 13 sixes.
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.025}
+\setlength{\tabcolsep}{3.8pt}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rll@{\quad\quad}rll@{}}
+ &\lab{CALLS}&\lab{ROW}&&\lab{CALLS}&\lab{ROW}\\\midrule
+\lab{1}&\row{BBPPPPPBBPPBBB}&\textcolor{cool}{\row{5274631}}&\lab{23}&\row{PPBPBPBBBPPBBP}&\textcolor{cool}{\row{6512437}}\\
+\lab{2}&\row{PPPPPBBPPBBPBP}&\textcolor{cool}{\row{4175263}}&\lab{24}&\row{PPPPPBPBPBBBBP}&\textcolor{cool}{\row{1726345}}\\
+\lab{3}&\row{PPPPPBBPPBBBBP}&\textcolor{cool}{\row{6374521}}&\lab{25}&\row{PBBPPPPPBBPPBB}&\textcolor{cool}{\row{1756432}}\\
+\lab{4}&\row{PPBBPPPPPBBPBP}&\textcolor{cool}{\row{6314725}}&\lab{26}&\row{BPPPPPBBPPBBPB}&\textcolor{cool}{\row{2576431}}\\
+\lab{5}&\row{PBBPPPPPBBPPBB}&\textcolor{cool}{\row{6354271}}&\lab{27}&\row{PPPPPPBBPPBBBP}&\textcolor{cool}{\row{3761542}}\\[2pt]
+\lab{6}&\row{PBPPPPPPBBPPBB}&\textcolor{cool}{\row{7316425}}&\lab{28}&\row{BPBPPPPPPBBPBP}&\textcolor{cool}{\row{3617425}}\\
+\lab{7}&\row{BPBPBPPPPPPBBP}&\textcolor{cool}{\row{1267453}}&\lab{29}&\row{PPPBBPPPPPBBBP}&\textcolor{cool}{\row{3657124}}\\
+\lab{8}&\row{PBBBPBPBPPPPPP}&\textcolor{cool}{\row{5632741}}&\lab{30}&\row{PBBPPPPPBBPPBB}&\textcolor{cool}{\row{3647215}}\\
+\lab{9}&\row{BBPPBBBPBPBPPP}&\textcolor{cool}{\row{1273645}}&\lab{31}&\row{BBPBPBPPPPPPBB}&\textcolor{cool}{\row{1425637}}\\
+\lab{10}&\row{PPPBBPPBBBBPPP}&\textcolor{cool}{\row{5246173}}&\lab{32}&\row{PPBBBBPPPBBPPP}&\textcolor{cool}{\row{1726534}}\\[2pt]
+\lab{11}&\row{BBBPPBBPPPPPBB}&\textcolor{cool}{\row{7345126}}&\lab{33}&\row{PPBBPBPPBBPPPP}&\textcolor{cool}{\row{1346725}}\\
+\lab{12}&\row{PPBBBBPBPBPPPP}&\textcolor{cool}{\row{4261537}}&\lab{34}&\row{PBBPPBBPBPPPPP}&\textcolor{cool}{\row{6157324}}\\
+\lab{13}&\row{PPBBPPBBBBPPPB}&\textcolor{cool}{\row{7521643}}&\lab{35}&\row{PBBPBPPPPBBPBP}&\textcolor{cool}{\row{6743215}}\\
+\lab{14}&\row{BPPPPPBBPBPBPB}&\textcolor{cool}{\row{3157642}}&\lab{36}&\row{BPBBPPPPPPBPBP}&\textcolor{cool}{\row{4736152}}\\
+\lab{15}&\row{BPPPPPPBPBBPPB}&\textcolor{cool}{\row{2513746}}&\lab{37}&\row{BBBPPBBPPPPPPB}&\textcolor{cool}{\row{5264137}}\\[2pt]
+\lab{16}&\row{BPPPPPBBPPBPBB}&\textcolor{cool}{\row{5143762}}&\lab{38}&\row{PBBPPBBPPPPPBB}&\textcolor{cool}{\row{4365127}}\\
+\lab{17}&\row{PPPPPBBPPPBBBB}&\textcolor{cool}{\row{6243751}}&\lab{39}&\row{PPBPBBPPPPPBBP}&\textcolor{cool}{\row{3564127}}\\
+\lab{18}&\row{PPBBPPPPPPBPBP}&\textcolor{cool}{\row{4216357}}&\lab{40}&\row{PPBBBBPPBBPPPP}&\textcolor{cool}{\row{3271465}}\\
+\lab{19}&\row{BBBPPBBPPPPPPB}&\textcolor{cool}{\row{5764312}}&\lab{41}&\row{PPBPBPBBBPPBBP}&\textcolor{cool}{\row{6537412}}\\
+\lab{20}&\row{PBPBBBBPPBBPPP}&\textcolor{cool}{\row{1263754}}&\lab{42}&\row{PPPPPBPBPBBBPP}&\textcolor{cool}{\row{3216547}}\\[2pt]
+\lab{21}&\row{PPBBPPBBBPPPPP}&\textcolor{cool}{\row{3427561}}&\lab{43}&\row{BBPPPPPPBPBBPP}&\textcolor{cool}{\row{5172346}}\\
+\lab{22}&\row{BBPPPPBPBBPPPP}&\textcolor{cool}{\row{1723465}}&\lab{44}&\row{BBPPPPPBBPPBP}&\textcolor{cool}{\row{1234567}}\\
+\bottomrule
+\end{tabular*}\endgroup
+\end{center}
+
+\sub{The same calling as part of the extent}
+This time start the 3,690 at \key{\row{1234756}} instead of rounds.
+Add the following 25 short blocks. Each returns to its own start.
+Together the 26 blocks use 396 bobs and give all 5,040 rows once.
+
+\lab{FIVE OF 30}\quad \row{BBBBB}\par
+{\ttfamily 1246375\quad1264573\quad1362457\quad1423675\quad1634257\par}
+
+\lab{TWENTY OF 60}\quad \row{BBPBP} twice\par
+{\ttfamily 1367425\quad1637245\quad1723654\quad1732564\quad1746352\\
+1764532\quad2347615\quad2437165\quad2713456\quad2731546\\
+3127465\quad3217645\quad3716524\quad3724516\quad3742156\\
+3761254\quad4267135\quad4627315\quad5147326\quad5417236\par}
+
+\sub{How to recognise the other ten}
+At the 120 starts with 7 in sixths pair firsts with thirds,
+seconds with fourths, fifths with sevenths. In this division
+every pairing occurs except Wren's five.
+\begin{center}
+\row{15 24 36}\quad\row{16 25 34}\quad\row{14 23 56}\quad
+\row{12 35 46}\quad\row{13 26 45}
+\end{center}
+\lab{ALSO AVAILABLE}\quad
+\site{callings/3690-251.txt}{Bob positions on each line}\enspace $\cdot$\enspace
+\site{data/other-ten-3690.tsv}{All the calls}
+
+\newpage
+\banner{WHY 251 IS BEST}{How long a block can we ring?}
+
+On the 34 known tables of counts, the other ten occur on just three,
+allowing renaming and reversal. We can vary all the six starts and
+calls consistent with those counts. Even so, \key{at least 24 little
+blocks of 30 or 60 are compulsory.}
+
+\sub{Follow the links which stay the same}
+At each front four, try every possible choice of starts and calls
+there. Keep just the links present every time. Follow these until
+they break off or go round. The complete circuits are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}crrlr@{}}
+\lab{TABLE}&\lab{30s}&\lab{60s}&\lab{OTHER FIXED BLOCKS}&\lab{ROWS LEFT}\\\midrule
+7&4&20& &3,720\\
+27&24&0&Four of 342&2,952\\
+30&12&12&Four of 990&0\\\bottomrule
+\end{tabular*}
+\end{center}
+Only table 7 can give the length overleaf. The four 30s are all bobs,
+and the twenty 60s are each \row{BBPBP} twice, up to choice of start.
+
+\sub{Table 7 gives at least 26 blocks}
+\begin{minipage}[c]{.74\linewidth}
+Draw any of the ten lines between five corners. The
+\site{pdf/pairing-drawings.pdf}{drawing rule} gives all possible
+sets of starts. For each of the 1,024 drawings begin with plains
+at all forty full Q-sets. The number of blocks is always even
+and at least 48. Exactly four are 30s. The fewest bobs is 360,
+with just the rim drawn. Each side omitted or diagonal added
+costs six bobs.
+\end{minipage}\hfill
+\begin{minipage}[c]{.24\linewidth}\centering
+\begin{tikzpicture}[scale=1.06]
+\foreach \i/\v in {0/1,1/2,2/6,3/3,4/4}{
+  \coordinate (p\i) at (90-72*\i:1.17);
+  \node[text=ink,font=\bfseries] at (90-72*\i:1.49) {\v};
+}
+\draw[teal,line width=1.55pt] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \i in {0,...,4}{\fill[teal] (p\i) circle(2.8pt);}
+\node[text=teal,font=\bfseries\large] at (0,0){5};
+\end{tikzpicture}
+\end{minipage}
+
+Changing a Q-set to three bobs cycles three destinations. This can
+join three blocks, split one into three, or keep the count the same.
+So the 3,720 left must be in at least two blocks. The shortest possible
+block is 30. That leaves \key{3,690 at most}.
+
+\sub{Why the long block needs 251 bobs}
+We must get from at least 48 blocks to 26. If eleven Q-set changes
+sufficed, each would have to join three blocks. But we also need
+to create a fifth 30. Joining three existing blocks can never
+make a new 30. Hence at least twelve changes are needed.
+That costs $360+12\times3=396$ bobs overall. The short blocks take
+$5\times5+20\times6=145$ of them, leaving \key{251 bobs}.
+
+For the example overleaf, bob the Q-sets giving these first four
+bells at the next six start.
+\begin{center}
+\row{2153 2415 3452 3521 4352 4526 5124 5632 6125 6351 6435 6514}
+\end{center}
+There are \key{27,292} minimum callings up to rotation and reversal.
+Each of twenty possible extra 30s requires two changes of Q-set.
+The remaining ten changes join 21 blocks into one.
+
+\lab{CHECK IT}\quad
+\site{notes/pentagon/other-ten-blocks.md}{How to count them}\enspace $\cdot$\enspace
+\site{downloads/other-ten-blocks.zip}{Download the words and checks}
+\end{document}

@@ -87,6 +87,12 @@ give the full calling with end rows.
 
 ## Two extents and separate blocks
 
+[3,690 with 251 bobs](3690-251.txt) gives the calls from
+rounds and from `1234756`. The latter goes with another
+[25 short blocks](../data/other-ten-3690.tsv) to cover the extent.
+[Proof and printable calling](../pdf/other-ten-blocks.pdf) ·
+[All 27,292 words and checks](../downloads/other-ten-blocks.zip)
+
 - [10,080 with 789 bobs](10080-789.txt) · [Reverse](10080-789-reverse.txt) · [10,004](10004-786.txt)
 - [Saddleton’s 10,080 rearranged](10080-reordered.txt) · [Two open extents](10080-two-paths.txt)
 - [Two identical parts in a 2,904 and 29 other blocks](2904-different-thirds.txt) · [Different pairs in thirds](../notes/singles/different-thirds.md)

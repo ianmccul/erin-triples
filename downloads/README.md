@@ -38,6 +38,7 @@ The [full count](two-singles.zip) also uses C++20.
 - [Wren’s five or the other ten](five-or-ten.zip) · [Note](../notes/pentagon/five-or-ten.md)
 - [Five or ten when the starts have a symmetry](fewer-pairings.zip) · [Note](../notes/pentagon/fewer-pairings.md) · [PDF](../pdf/fewer-pairings.pdf)
 - [Where the 1,153 come from](pairing-drawings.zip) · [Note](../notes/pentagon/pairing-drawings.md) · [Two pictures](../pdf/pairing-drawings.pdf)
+- [3,690 on the other ten pairings](other-ten-blocks.zip) · [Note](../notes/pentagon/other-ten-blocks.md) · [Print a calling](../pdf/other-ten-blocks.pdf)
 - [Combining the eleven marks](combined-marks.zip) · [Note](../notes/pentagon/combined-marks.md) · [Wren’s proof for three bells](../pdf/three-bells.pdf)
 - [The two ways round a corner](paired-directions.zip) · [Note](../notes/pentagon/paired-directions.md) · [Drawings](../pdf/paired-directions.pdf)
 - [Which two places tell us how to turn?](position-rules.zip) · [Note](../notes/pentagon/position-rules.md) · [Chart](../pdf/position-rules.pdf)

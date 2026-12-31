@@ -68,8 +68,9 @@ leaves the actual starts and the calling to be chosen.
 
 Reversing exchanges the two ends. Table 6 is the one giving the
 [97,374,548 open extents](qsets.md). Tables 7, 27 and 30 give
-examples of the ten in **sets of separate round blocks**. Finding
-the ten in these tables does not produce a new 5,039 or a peal.
+examples of the ten in **sets of separate round blocks**. On these
+tables [3,690 changes](other-ten-blocks.md) is the longest possible
+block. Hence none of these examples gives a 5,039 or a peal.
 
 [A pentagon and a square](pairing-drawings.md) give the choices
 of all 840 starts on these tables and explain the 1,153 sets

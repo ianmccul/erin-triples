@@ -16,6 +16,10 @@ row exactly once. We allow separate round blocks and require no
 symmetry of the calls. A set of starts counts once however many
 ways there are of joining it up.
 
+For the longest possible round block on these three tables, draw
+just the rim. It gives [3,690 changes with 251 bobs](other-ten-blocks.md)
+and 25 short blocks to complete the extent.
+
 ## What the swap fixes
 
 At each start `abcde7g` write `ac bd eg`. We want all ten pairings

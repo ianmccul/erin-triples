@@ -337,6 +337,13 @@ explain the 1,153 sets of 840 starts preserved by the swap on the
 known tables. [Count all the symmetries](notes/pentagon/pairing-drawings.md) ·
 [Make a drawing](downloads/pairing-drawings.zip)
 
+[3,690 on the other ten pairings](pdf/other-ten-blocks.pdf).
+At least 24 short round blocks are compulsory on these three
+known tables. The longest block has 3,690 changes. It needs at
+least 251 bobs, with 27,292 ways of doing it at that price
+up to rotation and reversal. [The calling](callings/3690-251.txt) ·
+[The count](notes/pentagon/other-ten-blocks.md) · [All the words](downloads/other-ten-blocks.zip)
+
 [Four back fours give the mark](pdf/four-looks.pdf). Colour a corner
 when its bell is in thirds. Four choices identify which of the eleven
 versions is in front of you. [Six pentagons](notes/pentagon/four-looks.md)

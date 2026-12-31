@@ -28,6 +28,7 @@ takes an optional folder of downloaded data.
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
 | [symmetric_pairings.py](symmetric_pairings.py) | [Five or ten when the starts have a symmetry](../notes/pentagon/fewer-pairings.md). [Search inputs](fewer_pairings.py) · [Positive examples](low_counts.py) · [Separate SAT check](moving_bell.py) |
 | [pairing_drawings.py](pairing_drawings.py) | [Where the 1,153 come from](../notes/pentagon/pairing-drawings.md). Draw lines or arrows to get all 840 starts and ring the round blocks. |
+| [other_ten_blocks.py](other_ten_blocks.py) · [words_3690.py](words_3690.py) | [3,690 on the other ten pairings](../notes/pentagon/other-ten-blocks.md). Count the minimum callings and ring all 27,292 from rounds. |
 | [four_looks.py](four_looks.py) | [Four back fours give the mark](../notes/pentagon/four-looks.md). Generate all eleven versions from six pentagons and check the four tests. |
 | [combined_marks.py](combined_marks.py) · [three_bells.py](three_bells.py) | [Combining the eleven marks](../notes/pentagon/combined-marks.md). Check 1,024 lists, two example covers and each step of Wren’s hand proof. |
 | [paired_directions.py](paired_directions.py) | [The two ways round a corner](../notes/pentagon/paired-directions.md). Check the 25,193 classes and repeat either stage of the search. |

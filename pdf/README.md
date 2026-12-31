@@ -41,6 +41,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 - [Wren’s five or the other ten](five-or-ten.pdf) · [Note](../notes/pentagon/five-or-ten.md)
 - [Five or ten when the starts have a symmetry](fewer-pairings.pdf) · [Note](../notes/pentagon/fewer-pairings.md)
 - [Where the 1,153 come from](pairing-drawings.pdf) · [Note](../notes/pentagon/pairing-drawings.md)
+- [3,690 on the other ten pairings](other-ten-blocks.pdf) · [Why 251 bobs is best](../notes/pentagon/other-ten-blocks.md)
 - [How close is a 5,039 to a round 5,002?](decision-sets.pdf) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing
