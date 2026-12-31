@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Which of the 22 lists is it? Five questions for Erin Triples}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/five-questions.md}{Explanation and checks}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\dotnum}[2]{\tikz[baseline=(c.base)]{\node[rounded corners=1.5pt,fill=#1!10,text=#1,font=\sffamily\bfseries,inner xsep=4.6pt,inner ysep=2.2pt] (c) {#2};}}
+\newcommand{\five}[5]{\numcell{#1}\numcell{#2}\numcell{#3}\numcell{#4}\numcell{#5}}
+\newcommand{\numcell}[1]{\ifcase#1\dotnum{rust}{0}\or\dotnum{teal}{1}\or\dotnum{cool}{2}\fi\hspace{2pt}}
+\begin{document}\color{ink}
+\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{FIVE QUESTIONS}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries Which of the 22 lists is it?\par}
+Use the 120 even six starts with 7 in sixths. Name the bells as in
+\site{notes/pentagon/common-sixty.md}{the common sixty}, with 5 at the centre of Wren's pentagon
+\row{1 2 6 3 4}. If the list is one of the 22, just five sixes identify it.
+
+\sub{1\quad Find the start of each six}
+Look up the \textbf{back four} in the first column. Write the digit above
+the row you find. Go down the page to get a five-digit answer.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\lab{Back four} &\dotnum{rust}{0}\ \lab{Leave alone}
+ &\dotnum{teal}{1}\ \lab{Turn once}&\dotnum{cool}{2}\ \lab{Turn twice}\\
+\midrule
+\row{6574}&\row{1236574}&\row{2316574}&\row{3126574}\\
+\row{4275}&\row{1364275}&\row{3614275}&\row{6134275}\\
+\row{5372}&\row{1645372}&\row{6415372}&\row{4165372}\\
+\row{2673}&\row{1452673}&\row{4512673}&\row{5142673}\\
+\row{3476}&\row{1523476}&\row{5213476}&\row{2153476}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{2\quad Read the mark}
+Move the last digit to the front as often as needed to match your answer,
+starting from a line below. For each move, also change the marked bell or
+the bells of the marked pairing by one step round
+\key{$2\to3\to6\to4\to5\to2$}. Leave 1 alone.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}l l r r@{}}
+\lab{Answer}&\lab{Mark}&\lab{Pairings used}&\lab{Known table}\\
+\midrule
+\five00000&None&15&3 or 5\\
+\five11111&Bell 1&10&7\\
+\five12222&Bell 5&10&7\\
+\five11212&\row{16 25 34}&10&27 or 30\\
+\five10222&\row{16 25 34}&11&31\\
+\five00222&\row{16 25 34}&15&32\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, \row{21022} comes from \row{10222} by one move. Change
+\row{16 25 34} to \row{14 23 56}. This is the table 31 rule for that
+pairing. The \site{notes/pentagon/common-sixty.md}{full rules} give all 120 starts.
+Check them before declaring a match.
+
+\sub{Why five fixed questions?}
+For each pairing the rules on tables 31 and 32 differ only when
+that pairing joins the bells in seconds and fifths of the reference
+row. Each question tests just one of the five pairings that way.
+
+\key{If you choose as you go, four suffice for all 22.}
+Read lines 1, 2 and 4 in that order. If you get \row{022} or \row{221},
+read line 5. Otherwise read line 3. Only one entry in the key will fit.
+
+For the original eleven lists using ten pairings, \key{any four of these
+five suffice}. Only 1 and 2 occur, and the number of 1s is always odd.
+That gives the missing digit.
+\end{document}

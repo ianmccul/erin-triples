@@ -360,6 +360,11 @@ pairing. [How to make them](notes/pentagon/common-sixty.md) ·
 [Seven sets of round blocks](data/common-blocks.tsv) ·
 [Checks](downloads/common-sixty.zip)
 
+[Which of the 22 lists is it?](pdf/five-questions.pdf) Look up
+five sixes by their back four. Four lookups suffice if you choose
+the last one as you go. [Why both bounds are sharp](notes/pentagon/five-questions.md) ·
+[Check all 120 starts offline](downloads/five-questions.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

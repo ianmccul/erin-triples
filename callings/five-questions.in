@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Five questions · Erin Triples</title>
+<style>
+:root { --ink:#132f3e; --muted:#465f68; --sea:#00695d; --line:#ccd9d8; --page:#f7f8f5; --navy:#344f87; --rust:#a74b25; color-scheme:light }
+* { box-sizing:border-box }
+body { margin:0; font:1rem/1.5 system-ui,sans-serif; background:var(--page); color:var(--ink); border-top:.35rem solid var(--sea) }
+main { max-width:66rem; margin:auto; padding:2.5rem 1.4rem }
+header { padding-bottom:1.35rem }
+header p { max-width:48rem }
+header small, h3 { font-size:.76rem; color:var(--sea); display:block; font-weight:750; letter-spacing:.095em; text-transform:uppercase }
+h1,h2 { font-family:Georgia,serif; letter-spacing:-.022em; line-height:1.15; margin:.5rem 0 }
+h1 { font-size:clamp(2rem,5vw,3.15rem) }
+h2 { font-size:1.65rem }
+p,h3 { margin:.6rem 0 }
+code,textarea,#grid button,#readout { font:1em/1.3 ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums }
+code { white-space:nowrap }
+table { border-collapse:collapse; width:100% }
+th { text-align:left; color:var(--muted); font-size:.82rem; font-weight:600; padding:.65rem 0 }
+td { border-top:1px solid var(--line); padding:.28rem 0; font-size:.95rem }
+td:last-child,th:last-child { text-align:right }
+button,textarea { color:inherit; background:#fff; border:1px solid var(--line); border-radius:.33rem }
+button,summary,label,input { cursor:pointer }
+button { padding:.55rem .7rem; font:inherit; line-height:1.2 }
+button:hover { border-color:var(--sea); background:#e6f4f0 }
+:focus-visible { outline:3px solid #bf6009; outline-offset:2px }
+#grid { display:grid; grid-template-columns:auto repeat(3,minmax(0,1fr)); align-items:center; gap:.57rem .38rem; margin:1rem 0 }
+#grid span { font-size:.85rem; font-weight:650; color:var(--muted); text-align:center }
+#grid code { font-size:.95rem; font-weight:bold; padding-right:.3rem }
+#grid code.next { color:var(--sea); text-decoration:underline 2px; text-underline-offset:.24rem }
+#grid button { font-size:1rem; padding:.72rem 0 }
+#grid button[aria-pressed=true] { color:white; background:var(--sea); border-color:var(--sea); font-weight:bold }
+#grid button[aria-pressed=true][data-d="0"] { background:var(--rust);border-color:var(--rust) }
+#grid button[aria-pressed=true][data-d="2"] { background:var(--navy);border-color:var(--navy) }
+.columns { display:grid; grid-template-columns:1.2fr 1fr; gap:1.35rem; align-items:start }
+section { background:white; border:1px solid var(--line); border-radius:.65rem; padding:1.35rem }
+.answer { display:flex; align-items:center; gap:.55rem; justify-content:space-between; padding:.8rem 0; border-top:1px solid var(--line) }
+#readout { font-weight:bold; font-size:1.48rem; letter-spacing:.18em; color:var(--sea) }
+input { accent-color:var(--sea) }
+summary, #results button { color:var(--sea);font-weight:600 }
+summary { padding:.7rem 0 }
+details { margin-top:.8rem; border-top:1px solid var(--line) }
+.hint, #status, #help, #compare { color:var(--muted); font-size:.93rem }
+#results button { padding:.33rem .62rem; min-width:4.5rem; font:600 .95rem ui-monospace,monospace }
+textarea { width:100%; min-height:7rem; padding:.6rem; resize:vertical; font-size:.92rem }
+#all { display:grid; grid-template-columns:repeat(auto-fit,minmax(5em,1fr)); gap:.3rem; margin-top:1rem }
+#all code { font-size:.93rem }
+.bad { color:#9e3718 !important }
+footer { padding:1rem .2rem; color:var(--muted); font-size:.9rem }
+[hidden] { display:none!important }
+@media (max-width:850px) {
+ main { max-width:38rem; padding:1.3rem .7rem }
+ .columns { grid-template-columns:minmax(0,1fr); gap:.8rem }
+ section { padding:1rem }
+ .last { grid-row:2 }
+ #grid { gap:.4rem .24rem }
+ #grid span { font-size:.75rem }
+ #grid button { font-size:clamp(.75rem,3.74vw,1rem) }
+ #grid code { padding-right:.15rem; font-size:.83rem }
+ td,th,.hint { font-size:.86rem }
+}
+@media print {
+ body { background:white; border:0 }
+ main { max-width:none; padding:0 }
+ .columns { display:block }
+ label,details:not([open]),#reset,#paste,footer,button#check { display:none }
+ section { border:0; padding:0; margin-bottom:1rem }
+ button { print-color-adjust:exact }
+ #all { grid-template-columns:repeat(8,1fr) }
+}
+</style>
+<main>
+<header>
+<small>Erin Triples &ensp; / &ensp; Wren’s pentagon</small>
+<h1>Which of the 22 lists is it?</h1>
+<p>Take the 120 even six starts with 7 in sixths. Use the names with 5 at the centre of the pentagon <code>1 2 6 3 4</code> and the 60 common starts. Five questions distinguish all 22 known lists.</p>
+</header>
+<div class="columns">
+<section>
+<h2>Pick the five starts</h2>
+<p class="hint">Find each back four and select the actual start. Select it again to clear it. The digits count turns of the front three.</p>
+<div id="grid"></div>
+<div class="answer"><span>Reading</span><output id="readout"></output><button id="reset">Reset</button></div>
+<p id="hint" aria-live="polite" class="hint"></p>
+<label><input type="checkbox" id="original"> Only the original eleven with ten pairings</label>
+<details><summary>How to do it in four questions</summary>
+<p class="hint">Read lines 1, 2 and 4 in that order. If you get 022 or 221, read line 5. Otherwise read line 3. For the eleven with ten pairings, any four lines suffice. The missing digit makes the number of 1s odd.</p></details>
+<details id="paste">
+<summary>Check a list of starts</summary>
+<p class="hint">Paste the 120 rows, or all 840 six starts, separated by spaces or new lines. Every row must contain the seven bells once.</p>
+<textarea id="rows" aria-label="Six starts" spellcheck="false"></textarea>
+<button id="check">Compare all 120</button>
+<p id="compare" role="status"></p>
+</details>
+</section>
+<section class="last">
+<h2 id="statusTitle" aria-live="polite"></h2>
+<p id="status"></p>
+<table id="hits"><thead><tr><th>Reading</th><th>Mark</th><th>Table</th></tr></thead><tbody id="results"></tbody></table>
+<div id="match" hidden>
+<h3 id="description"></h3>
+<p id="rule"></p>
+<details id="complete"><summary>All 120 starts in back-four order</summary>
+<div id="all"></div></details>
+</div>
+</section>
+</div>
+<footer>These comparisons identify known lists of starts. They do not check how the sixes join or prove that a calling is true. All checks run in this file, offline.</footer>
+</main>
+<script>
+"use strict";
+const rows = @@ROWS@@;
+const lists = @@LISTS@@;
+const rules = {
+ "3 or 5":"Leave the other 60 starts in their reference positions.",
+ "7":"Turn once when the marked bell is in firsts or fifths. Otherwise turn twice.",
+ "27 or 30":"Turn once if the partner of the bell in seconds is in fourths, fifths or sevenths. Otherwise turn twice.",
+ "31":"Leave the front three alone if the partner of the bell in seconds is in fourths. Turn once if in fifths. Otherwise turn twice.",
+ "32":"Leave the front three alone if the partner of the bell in seconds is in fourths or fifths. Otherwise turn twice."
+};
+const $ = id => document.getElementById(id);
+const picks = Array(5).fill("?");
+function put(where,tag,text) {
+ const n=document.createElement(tag);
+ n.textContent=text;where.append(n);return n;
+}
+function clearReport() {
+ $("compare").textContent="";$("compare").className="";
+}
+function select(k) {
+ clearReport();for(let i=0;i<5;i++)picks[i]=k[i];refresh();
+}
+for(const s of ["Back","0 turns","1 turn","2 turns"])put($("grid"),"span",s);
+rows.forEach((xs,i)=>{
+ put($("grid"),"code",xs[0].slice(3));
+ xs.forEach((x,d)=>{
+  const b=put($("grid"),"button",x);
+  b.dataset.d=String(d);b.dataset.n=String(i);
+  b.onclick=()=>{picks[i]=picks[i]===String(d)?"?":String(d);clearReport();refresh();};
+ });
+});
+function refresh() {
+ for(const b of $("grid").querySelectorAll("button"))b.setAttribute("aria-pressed",String(picks[b.dataset.n]===b.dataset.d));
+ $("readout").textContent=picks.join("");
+ const first=$("original").checked;
+ const hits=lists.filter(v=>(!first||!v.code.includes("0"))&&picks.every((d,i)=>d==="?"||d===v.code[i]));
+ const last=["022","221"].includes(picks[0]+picks[1]+picks[3])?[4,2]:[2,4];
+ const next=[0,1,3,...last].find(i=>picks[i]==="?"&&new Set(hits.map(v=>v.code[i])).size>1);
+ $("grid").querySelectorAll("code").forEach((e,i)=>e.classList.toggle("next",i===next));
+ $("hint").textContent=next===undefined?"":"Try the six with "+rows[next][0].slice(3)+" at the back.";
+ $("statusTitle").textContent=hits.length===1?"One list agrees":hits.length===0?"No list agrees":hits.length+" possible lists";
+ $("status").textContent=hits.length===0?(first?"Check the rows or try all 22 lists.":"Check the bell names and the three turns."):(hits.length===1?"Compare all 120 before assuming a match.":"Select a reading below to see an example.");
+ $("hits").hidden=!hits.length;
+ $("results").replaceChildren();
+ for (const v of hits) {
+  const tr=put($("results"),"tr","");
+  const b=put(put(tr,"td",""),"button",v.code);
+  b.onclick=()=>select(v.code);
+  put(put(tr,"td",""),"code",v.mark);
+  put(tr,"td",v.tables);
+ }
+ $("match").hidden=hits.length!==1;$("all").replaceChildren();
+ if(hits.length===1) {
+  const v=hits[0];
+  $("description").textContent="On the other sixty reference rows";
+  $("rule").textContent=rules[v.tables];
+  for(const x of v.starts)put($("all"),"code",x);
+ }
+ return hits;
+}
+$("original").onchange=()=>{clearReport();refresh();};
+$("rows").oninput=()=>{clearReport();refresh();};
+$("reset").onclick=()=>{$("original").checked=false;$("rows").value="";$("complete").open=false;select("?????");};
+function compare() {
+ const report=$("compare");
+ report.className="bad";
+ const source=$("rows").value.trim().split(/\s+/);
+ if(![120,840].includes(source.length)||source.some(x=>Array.from(x).sort().join("")!=="1234567")) {
+  report.textContent="Use 120 or 840 rows, each with seven different bells.";return;
+ }
+ const even=x=>Array.from(x).reduce((s,c,i)=>s+Array.from(x.slice(i+1)).filter(d=>d<c).length,0)%2===0;
+ if(!source.every(even)) {report.textContent="Use even rows at the start of the sixes.";return;}
+ if(new Set(source.map(x=>x.slice(3))).size!==source.length) {report.textContent="Each back four must occur once.";return;}
+ const actual=new Set(source.filter(x=>x[5]==="7"));
+ if(actual.size!==120) {report.textContent="Expected 120 starts with 7 in sixths.";return;}
+ const key=rows.map(xs=>String(xs.findIndex(x=>actual.has(x)))).join("");
+ $("original").checked=false;select(key);
+ const exact=lists.find(v=>v.starts.every(x=>actual.has(x)));
+ if(exact) {report.textContent="All 120 starts agree with "+exact.code+".";$("status").textContent=report.textContent;return;}
+ report.className="bad";
+ const v=lists.find(v=>v.code===key);
+ const count=v?v.starts.filter(x=>!actual.has(x)).length:0;
+ report.textContent=v?"The five agree with "+v.code+" but "+(count===1?"one of the 120 starts differs.":count+" of the 120 starts differ."):"These 120 starts differ from every known list here.";
+ $("status").textContent=report.textContent;
+}
+$("check").onclick=compare;
+refresh();
+</script>
+</html>

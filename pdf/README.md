@@ -27,6 +27,7 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 ## The twenty passages and the 192s
 
 - [Draw any part of Wren’s pentagon](ten-lines.pdf) · [Note](../notes/pentagon/ten-lines.md)
+- [Which of the 22 lists is it?](five-questions.pdf) · [Using the key](../notes/pentagon/five-questions.md)
 - [Pick the ten exits by eye](ten-exits.pdf) · [Five drawings force the ten exits](../notes/pentagon/ten-lines.md#five-drawings-force-the-ten-exits)
 - [Eight drawings for 4,156,428 callings](open-symmetries.pdf) · [Which 5,039s have at least three symmetries?](../notes/pentagon/open-symmetries.md)
 - [The twenty passages in 5,039 of Erin Triples](twenty-open.pdf) · [Note](../notes/pentagon/twenty-open.md)

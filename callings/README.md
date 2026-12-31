@@ -8,6 +8,12 @@ choose a 5,002, a 5,039 or either of two peals. Unpack the
 [ten-lines.html](ten-lines.html) in this folder. You can copy, print
 or save any of the 284 callings. The page checks every row offline.
 
+[Which of the 22 lists is it?](../notes/pentagon/five-questions.md)
+Unpack the [offline key](../downloads/five-questions.zip) and open
+[five-questions.html](five-questions.html) to identify a list by
+four or five sixes or compare all 120 starts with 7 in sixths.
+The file `five-questions.in` is the template for the page.
+
 The other files are plain text except the [HTML grid](5002-393-complib.html)
 for entering the 393. For a tab-separated grid, look for the same
 stem in [the tables](../data/README.md).

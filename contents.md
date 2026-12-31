@@ -71,6 +71,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [The two ways round a corner](notes/pentagon/paired-directions.md) · [Drawings](pdf/paired-directions.pdf) · [Checks](downloads/paired-directions.zip)
 - [Which two places tell us how to turn?](notes/pentagon/position-rules.md) · [Chart](pdf/position-rules.pdf) · [Checks](downloads/position-rules.zip)
 - [Keep just the sixty](notes/pentagon/common-sixty.md) · [One-page rule](pdf/common-sixty.pdf) · [Seven examples](data/common-blocks.tsv) · [Checks](downloads/common-sixty.zip)
+- [Which of the 22 lists is it?](notes/pentagon/five-questions.md) · [Print the key](pdf/five-questions.pdf) · [Offline checker](downloads/five-questions.zip)
 - [How close is a 5,039 to a round 5,002?](notes/pentagon/decision-sets.md) · [PDF](pdf/decision-sets.pdf) · [ZIP](downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](notes/pentagon/pentagon-census.md)
 - [How many singles break all twenty passages?](notes/pentagon/pentagon-cuts.md)

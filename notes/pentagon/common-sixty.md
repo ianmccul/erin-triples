@@ -13,6 +13,9 @@ rows alone** in the reference column. This alone works on tables
 table 32. We have rung [complete examples](../../data/common-blocks.tsv)
 of all seven tables involved.
 
+[Five fixed questions](five-questions.md) distinguish the 22 lists.
+Four suffice if you choose the last one as you go.
+
 These examples cover all 5,040 rows of Erin Triples in separate
 round blocks of whole sixes, with plains and bobs only. There is
 no missing join. They are examples of lists of six starts, and
