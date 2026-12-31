@@ -67,6 +67,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Wren’s five or the other ten](notes/pentagon/five-or-ten.md) · [PDF](pdf/five-or-ten.pdf) · [ZIP](downloads/five-or-ten.zip)
 - [Four back fours give the mark](notes/pentagon/four-looks.md) · [One page](pdf/four-looks.pdf)
 - [Combining the eleven marks](notes/pentagon/combined-marks.md) · [Wren’s proof for three bells](pdf/three-bells.pdf) · [Checks](downloads/combined-marks.zip)
+- [The two ways round a corner](notes/pentagon/paired-directions.md) · [Drawings](pdf/paired-directions.pdf) · [Checks](downloads/paired-directions.zip)
 - [How close is a 5,039 to a round 5,002?](notes/pentagon/decision-sets.md) · [PDF](pdf/decision-sets.pdf) · [ZIP](downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](notes/pentagon/pentagon-census.md)
 - [How many singles break all twenty passages?](notes/pentagon/pentagon-cuts.md)

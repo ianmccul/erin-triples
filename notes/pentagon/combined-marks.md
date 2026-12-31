@@ -218,6 +218,8 @@ The construction covers every combination of the eleven marks.
 The 60 common rows are fixed, and the 60 other decisions are
 linked. The calculation leaves open what happens if those other
 decisions can be made freely, or if we drop the common rows.
+The [test of all thirty corners](paired-directions.md) allows
+all choices that agree in the two directions at each corner.
 
 ## Checks
 

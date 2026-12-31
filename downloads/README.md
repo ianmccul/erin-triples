@@ -36,6 +36,7 @@ The [full count](two-singles.zip) also uses C++20.
 - [What eight pairings tell us](eight-pairings.zip) · [Note](../notes/pentagon/eight-pairings.md)
 - [Wren’s five or the other ten](five-or-ten.zip) · [Note](../notes/pentagon/five-or-ten.md)
 - [Combining the eleven marks](combined-marks.zip) · [Note](../notes/pentagon/combined-marks.md) · [Wren’s proof for three bells](../pdf/three-bells.pdf)
+- [The two ways round a corner](paired-directions.zip) · [Note](../notes/pentagon/paired-directions.md) · [Drawings](../pdf/paired-directions.pdf)
 - [How close is a 5,039 to a round 5,002?](decision-sets.zip) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing

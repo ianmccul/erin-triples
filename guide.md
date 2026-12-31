@@ -331,6 +331,13 @@ work, even allowing separate round blocks. [Why three marked bells
 cannot work](pdf/three-bells.pdf) is Wren’s proof by hand.
 [Examples and checks](downloads/combined-marks.zip)
 
+[The two ways round a corner](pdf/paired-directions.pdf). Even if
+we let each corner have its own colour, only the same eleven of
+the 1,073,741,824 colourings work. A twelfth version keeping the
+60 common rows and omitting the five must treat the two directions
+differently somewhere. [Calculation](notes/pentagon/paired-directions.md) ·
+[Checks](downloads/paired-directions.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

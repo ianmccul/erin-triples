@@ -1,0 +1,106 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. The two ways round a corner}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Thirty choices}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\rim}[3]{%
+\begin{tikzpicture}[x=.97cm,y=.97cm,baseline=(c)]
+\coordinate (c) at (0,0);
+\foreach \v [count=\i from 0] in {#2}{
+   \coordinate (p\i) at (90-72*\i:1);
+   \coordinate (b\v) at (p\i);}
+\draw[quiet,line width=.8pt] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \v in {#2}
+  \node[draw=quiet,fill=white,circle,minimum size=12.5pt,inner sep=1pt,font=\sffamily\footnotesize\bfseries] at (b\v) {\v};
+\foreach \v in {#3}
+  \node[draw=accent,fill=accent,circle,minimum size=12.5pt,inner sep=1pt,text=white,font=\sffamily\footnotesize\bfseries] at (b\v) {\v};
+\node[text=copper,font=\sffamily\bfseries] at (c) {#1};
+\end{tikzpicture}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}
+\color{ink}
+\topline{WREN'S FIVE AND THE OTHER TEN}
+\head{The two ways round a corner}
+Colour any of the thirty corners on the six pentagons below.
+The colouring gives 120 six starts with 7 in sixths. Which of the
+$2^{30}=1,073,741,824$ colourings can be used in a full set of
+round blocks, with plains and bobs only?
+
+\sub{Read every corner twice}
+With \row{e} in the middle, go round from any corner in either
+direction, writing \row{p q r s t}. Put in the start
+\row{qptre7s} in every case. Add a second start according to the
+colour of \row{p}. Use \row{qspre7t} if coloured, \row{spqre7t} if
+blank. Take both directions from every corner. The colour must be
+\key{the same both ways}.
+
+For example, start at 1 with 5 in the middle. Take the common column
+and choose one of the last two columns for \emph{both} rows.
+
+\begin{center}
+\setlength\tabcolsep{10pt}
+\renewcommand\arraystretch{1.1}
+\begin{tabular}{@{}cccc@{}}
+\lab{WAY ROUND}&\lab{COMMON}&\lab{1 COLOURED}&\lab{1 BLANK}\\
+\midrule
+\row{1 2 6 3 4}&\row{2146573}&\row{23\key{1}6574}&\row{3\key{1}26574}\\
+\row{1 4 3 6 2}&\row{4123576}&\row{46\key{1}3572}&\row{6\key{1}43572}
+\end{tabular}
+\end{center}
+
+\sub{Only eleven colourings work}
+\key{Choose one bell.} Colour that bell wherever it occurs on a rim.
+When it is at the centre, colour the whole rim. Here we chose the treble.
+
+\begin{center}
+\rim{1}{2,3,6,4,5}{2,3,6,4,5}\hfill
+\rim{2}{1,3,4,6,5}{1}\hfill
+\rim{3}{1,2,4,5,6}{1}\hfill
+\rim{4}{1,5,3,2,6}{1}\hfill
+\rim{5}{1,2,6,3,4}{1}\hfill
+\rim{6}{1,3,5,2,4}{1}
+\end{center}
+
+\key{Or choose one of Wren's five pairings.} At each centre find
+its partner. Colour that corner and its two neighbours.
+Here we chose \row{15 24 36}.
+
+\begin{center}
+\rim{1}{2,3,6,4,5}{4,5,2}\hfill
+\rim{2}{1,3,4,6,5}{3,4,6}\hfill
+\rim{3}{1,2,4,5,6}{5,6,1}\hfill
+\rim{4}{1,5,3,2,6}{3,2,6}\hfill
+\rim{5}{1,2,6,3,4}{4,1,2}\hfill
+\rim{6}{1,3,5,2,4}{1,3,5}
+\end{center}
+
+\centerline{\small\ttfamily\key{15 24 36}\qquad 16 25 34\qquad 14 23 56\qquad 12 35 46\qquad 13 26 45}
+\sub{What a twelfth version would have to do}
+Keep the 60 common starts and omit the five pairings. Then a new
+version would have to colour some corner differently according to
+which way we went round. The check allows separate blocks and
+requires every join. No symmetry of the other 720 starts is assumed.
+\vfill
+{\small\color{quiet}Following forced choices left 1,483,928 colourings in 25,193 classes.
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/paired-directions.md}{\key{Check the result}}}
+\end{document}
