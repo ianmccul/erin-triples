@@ -338,6 +338,15 @@ the 1,073,741,824 colourings work. A twelfth version keeping the
 differently somewhere. [Calculation](notes/pentagon/paired-directions.md) ·
 [Checks](downloads/paired-directions.zip)
 
+[Keep just the sixty](pdf/common-sixty.pdf). Allow the five
+missing pairings back in. **Eleven more lists** work, the simplest
+by leaving the other 60 reference rows as they stand. These 22
+exhaust the 34 known tables and, independently, all rules using
+one marked bell or the partner of the second bell in one marked
+pairing. [How to make them](notes/pentagon/common-sixty.md) ·
+[Seven sets of round blocks](data/common-blocks.tsv) ·
+[Checks](downloads/common-sixty.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

@@ -220,6 +220,8 @@ linked. The calculation leaves open what happens if those other
 decisions can be made freely, or if we drop the common rows.
 The [test of all thirty corners](paired-directions.md) allows
 all choices that agree in the two directions at each corner.
+[Keep just the sixty](common-sixty.md) allows a third choice
+and gives eleven more lists if the missing pairings may return.
 
 ## Checks
 

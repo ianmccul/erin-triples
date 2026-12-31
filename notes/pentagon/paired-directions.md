@@ -73,8 +73,9 @@ following two rules throughout.
 
 Thus in a twelfth list keeping the common rows and omitting the
 five, **at least one corner must answer differently in the two
-directions**. Whether such a list exists is open. This does not
-settle the question with just the common rows fixed.
+directions**. Whether such a list exists is open.
+If the five pairings may return, [keeping just the common
+rows](common-sixty.md) gives eleven further lists on the known tables.
 
 ## How it was checked
 

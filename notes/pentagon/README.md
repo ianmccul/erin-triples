@@ -19,6 +19,7 @@ Recognising the twenty passages in the sixes and the calling.
 - [Four back fours give the mark](four-looks.md) · [One page](../../pdf/four-looks.pdf)
 - [Combining the eleven marks](combined-marks.md) · [Wren’s proof for three bells](../../pdf/three-bells.pdf) · [Checks](../../downloads/combined-marks.zip)
 - [The two ways round a corner](paired-directions.md) · [Drawings](../../pdf/paired-directions.pdf) · [Checks](../../downloads/paired-directions.zip)
+- [Keep just the sixty](common-sixty.md) · [One-page rule](../../pdf/common-sixty.pdf) · [Seven examples](../../data/common-blocks.tsv) · [Checks](../../downloads/common-sixty.zip)
 - [How close is a 5,039 to a round 5,002?](decision-sets.md) · [PDF](../../pdf/decision-sets.pdf) · [ZIP](../../downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](pentagon-census.md)
 - [How many singles break all twenty passages?](pentagon-cuts.md)
