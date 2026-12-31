@@ -308,6 +308,11 @@ possibilities. Each singles out one system of five like Wren's.
 All five occur, or all five are absent. [Argument](notes/pentagon/eight-pairings.md) ·
 [Results](data/eight-pairings.tsv) · [Checks](downloads/eight-pairings.zip)
 
+[Sixty circles give all the eights](pdf/sixty-circles.pdf). Take
+alternate edges of a circle of the six bells. This gives all 360
+candidate sets of eight once each as the system of five varies.
+[Why five counts tell you the circle](notes/pentagon/sixty-circles.md#why-five-counts-tell-you-the-circle)
+
 [Wren’s five or the other ten](pdf/five-or-ten.pdf) gives the
 complete answer on the **34 known tables**. Only 5, 10, 11, 13,
 14 and 15 occur. With ten pairings the five missing ones are

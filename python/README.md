@@ -23,6 +23,7 @@ takes an optional folder of downloaded data.
 | [open_5039.py](open_5039.py) | Other open extents |
 | [ten_lines.py](ten_lines.py) | [Draw any part of Wren’s pentagon](../notes/pentagon/ten-lines.md), check the 71 shapes and ring all 284 callings |
 | [eight_pairings.py](eight_pairings.py) | [Three possibilities at exactly eight pairings](../notes/pentagon/eight-pairings.md) and coverage of the solver tests |
+| [pairing_circles.py](pairing_circles.py) | [Sixty circles give all the eights](../notes/pentagon/sixty-circles.md). Check 360 sets and 70 drawings. |
 | [pairing_tables.py](pairing_tables.py) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md), starting from the 34 tables alone |
 | [four_looks.py](four_looks.py) | [Four back fours give the mark](../notes/pentagon/four-looks.md). Generate all eleven versions from six pentagons and check the four tests. |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |

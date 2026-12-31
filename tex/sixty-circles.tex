@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Sixty circles give all the eights}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Eight pairings}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\circleof}[2]{%
+\begin{tikzpicture}[x=1.67cm,y=1.67cm,baseline=(base)]
+  \coordinate (base) at (0,-1.23);
+  \foreach \i in {0,...,5}\coordinate (p\i) at (90-60*\i:1);
+  \ifnum#2=1
+    \draw[copper,line width=1.25pt] (p0)--(p2)--(p4)--cycle;
+    \draw[accent,line width=1.25pt] (p1)--(p3)--(p5)--cycle;
+    \draw[quiet,line width=.6pt,dashed] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+  \else
+    \draw[accent,line width=1.5pt] (p0)--(p1) (p2)--(p3) (p4)--(p5);
+    \draw[copper,line width=1.5pt] (p1)--(p2) (p3)--(p4) (p5)--(p0);
+  \fi
+  \foreach \v [count=\i from 0] in {#1}
+    \node[draw=quiet,fill=white,circle,inner sep=1pt,minimum size=16pt,font=\small\sffamily\bfseries] at (p\i) {\v};
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\topline{A CONSTRUCTION FOR EIGHT PAIRINGS}
+\head{Sixty circles give all the eights}
+Sit the six bells round a table. There are \key{60 different circles}
+up to turning over or starting elsewhere. Each one gives a different
+way to pick eight pairings, using each pair of bells once or twice.
+
+\sub{Start with Wren's five}
+A \emph{pair} joins two bells. A \emph{pairing} joins all six bells in
+three pairs. These five pairings use every pair once.
+\begin{center}
+\texttt{12 35 46\qquad 13 26 45\qquad 14 23 56\qquad 15 24 36\qquad 16 25 34}
+\end{center}
+Take alternate sides of the circle to get two pairings \(P,Q\).
+How many of the two are in the five? Each picture below shows
+the pairs that occur \key{once} in the resulting eight.
+\begin{center}
+\begin{minipage}[t]{.315\linewidth}\centering
+\circleof{1,5,4,2,3,6}{0}\par
+\key{A\quad One}\par
+{\small Keep the six sides.}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\linewidth}\centering
+\circleof{1,2,5,3,4,6}{1}\par
+\key{B\quad Both}\par
+{\small Join alternate seats.}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\linewidth}\centering
+\circleof{1,5,3,4,2,6}{0}\par
+\key{C\quad Neither}\par
+{\small Keep the six sides.}\par
+\end{minipage}
+\end{center}
+\key{A\enspace} Say \(P\) belongs to the five. Take all five. Add
+the three pairings outside the five, other than \(Q\), that share
+no pair with \(P\). There are 20 such circles.
+
+\key{B\enspace} Take the five. Add the three pairings containing
+one pair from \(P\) and one from \(Q\). There are 10 such circles.
+
+\key{C\enspace} Leave out the five and both \(P\) and \(Q\). Take
+all eight pairings left over. There are 30 such circles.
+
+\sub{Try the middle circle}
+Read \texttt{125346} clockwise. The alternate sides give
+\mbox{\texttt{12 35 46}} and \mbox{\texttt{16 25 34}}. The only pair
+in the second that can go with \texttt{12} is \texttt{34}. This gives
+\texttt{12 34 56}. Doing the same for \texttt{35} and \texttt{46}
+gives \texttt{16 24 35} and \texttt{13 25 46}. These three added
+pairings double up the six sides and three diameters. The six pairs
+left single are the two triangles.
+
+\sub{Getting the circle back}
+In A and C just follow the six pairs used once. In B find the two
+of the five pairings with no triangle side. These are \(P\) and
+\(Q\). Take their six pairs to recover the circle.
+
+\sub{How much does this settle?}
+There are six choices of a system like Wren's five. The construction
+gives all \(6\times60=360\) candidate sets of eight, each exactly
+once. Whether any can actually be rung in an extent of Erin
+Triples is open.
+
+{\small\color{quiet}\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/sixty-circles.md}{Proof and checker}\enspace / \enspace
+\href{https://github.com/ianmccul/erin-triples/blob/main/pdf/eight-pairings.pdf}{Why eight matters}}
+\end{document}

@@ -63,6 +63,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Twenty full Q-sets and the two tables they allow](notes/pentagon/twenty-fronts.md)
 - [Five ways of pairing the bells round the 7th](notes/pentagon/sixth-place.md) · [PDF](pdf/sixth-place.pdf) · [ZIP](downloads/sixth-place.zip)
 - [What eight pairings tell us](notes/pentagon/eight-pairings.md) · [PDF](pdf/eight-pairings.pdf) · [ZIP](downloads/eight-pairings.zip)
+- [Sixty circles give all the eights](notes/pentagon/sixty-circles.md) · [One page](pdf/sixty-circles.pdf)
 - [Wren’s five or the other ten](notes/pentagon/five-or-ten.md) · [PDF](pdf/five-or-ten.pdf) · [ZIP](downloads/five-or-ten.zip)
 - [Four back fours give the mark](notes/pentagon/four-looks.md) · [One page](pdf/four-looks.pdf)
 - [How close is a 5,039 to a round 5,002?](notes/pentagon/decision-sets.md) · [PDF](pdf/decision-sets.pdf) · [ZIP](downloads/decision-sets.zip)
