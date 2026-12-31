@@ -18,6 +18,7 @@ Recognising the twenty passages in the sixes and the calling.
 - [Sixty circles give all the eights](sixty-circles.md) · [One page](../../pdf/sixty-circles.pdf)
 - [Wren’s five or the other ten](five-or-ten.md) · [PDF](../../pdf/five-or-ten.pdf) · [ZIP](../../downloads/five-or-ten.zip)
 - [Five or ten when the starts have a symmetry](fewer-pairings.md) · [PDF](../../pdf/fewer-pairings.pdf) · [ZIP](../../downloads/fewer-pairings.zip)
+- [Thirteen pairings for a bell that moves](moving-twelve.md) · [One page](../../pdf/moving-twelve.pdf) · [ZIP](../../downloads/moving-twelve.zip)
 - [Where the 1,153 come from](pairing-drawings.md) · [Two pictures](../../pdf/pairing-drawings.pdf) · [Draw your own](../../downloads/pairing-drawings.zip)
 - [3,690 on the other ten pairings](other-ten-blocks.md) · [The 251-bob calling](../../pdf/other-ten-blocks.pdf) · [All 27,292 and checks](../../downloads/other-ten-blocks.zip)
 - [Four back fours give the mark](four-looks.md) · [One page](../../pdf/four-looks.pdf)

@@ -67,6 +67,7 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Sixty circles give all the eights](notes/pentagon/sixty-circles.md) · [One page](pdf/sixty-circles.pdf)
 - [Wren’s five or the other ten](notes/pentagon/five-or-ten.md) · [PDF](pdf/five-or-ten.pdf) · [ZIP](downloads/five-or-ten.zip)
 - [Five or ten when the starts have a symmetry](notes/pentagon/fewer-pairings.md) · [PDF](pdf/fewer-pairings.pdf) · [ZIP](downloads/fewer-pairings.zip)
+- [Thirteen pairings for a bell that moves](notes/pentagon/moving-twelve.md) · [The sixteen blocks](pdf/moving-twelve.pdf) · [ZIP](downloads/moving-twelve.zip)
 - [Where the 1,153 come from](notes/pentagon/pairing-drawings.md) · [Two pictures](pdf/pairing-drawings.pdf) · [Draw your own](downloads/pairing-drawings.zip)
 - [3,690 on the other ten pairings](notes/pentagon/other-ten-blocks.md) · [The 251-bob calling](pdf/other-ten-blocks.pdf) · [All 27,292 and checks](downloads/other-ten-blocks.zip)
 - [Four back fours give the mark](notes/pentagon/four-looks.md) · [One page](pdf/four-looks.pdf)

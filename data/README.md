@@ -15,6 +15,7 @@ are separate quantities.
 | What if a bell gives exactly eight pairings? | [7,146 solver results](eight-pairings.tsv) | [All five or none](../notes/pentagon/eight-pairings.md) |
 | What about the other ten pairings? | [All 476 tests](pairing-tables.tsv) · [The eleven versions](pairing-rotations.tsv) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md) |
 | Does the result extend to new tables? | [Fixed bell](symmetric-pairings.tsv) · [Moving bell](moving-bell.tsv) · [Examples](symmetric-starts.xz) | [Five or ten when the starts have a symmetry](../notes/pentagon/fewer-pairings.md) |
+| How many pairings must a moved bell give? | [632 tests](moving-twelve.tsv) · [Sixteen blocks with 336 bobs](blocks-16.tsv) | [Thirteen pairings](../notes/pentagon/moving-twelve.md) |
 | How does the drawing give an extent? | [840 starts](table-27-starts.txt) · [60 round blocks](table-27-blocks.tsv) | [Where the 1,153 come from](../notes/pentagon/pairing-drawings.md) |
 | How long a block on the other ten? | [All 26 blocks](other-ten-3690.tsv) · [27,292 words](3690-251.txt.xz) | [3,690 with 251 bobs](../notes/pentagon/other-ten-blocks.md) |
 | Can we combine the marks? | [Two sets of closed blocks](mark-blocks.tsv) | [Just eleven of 1,024 work](../notes/pentagon/combined-marks.md) |

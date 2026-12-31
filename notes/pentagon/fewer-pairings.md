@@ -49,6 +49,10 @@ is a further question. For the known tables see
 
 ## If a symmetry moves the chosen bell
 
+The stronger bound is now [thirteen pairings](moving-twelve.md).
+Here is the argument for ten, which also explains the choices
+of renaming in the calculation for twelve.
+
 Enlarge the list to any ten pairings. Of the 3,003 sets of ten,
 2,058 cover all fifteen pairs of bells. We allow the ten for 7
 to be entirely different from those for the bell to which 7 goes.

@@ -331,6 +331,12 @@ two answers are forced without assuming any count table. Every such
 renaming must fix the bell giving ten pairings or fewer.
 [Proof](notes/pentagon/fewer-pairings.md) · [Checks](downloads/fewer-pairings.zip)
 
+[Thirteen pairings for a bell that moves](pdf/moving-twelve.pdf).
+If a renaming preserves all 840 starts, each bell it moves gives
+at least thirteen different pairings at each end of the six.
+Try the treble in [sixteen blocks with 336 bobs](data/blocks-16.tsv).
+[Proof](notes/pentagon/moving-twelve.md) · [Repeat the search](downloads/moving-twelve.zip)
+
 [Where the 1,153 come from](pdf/pairing-drawings.pdf). With the
 other ten, swap 2 with 4 and 3 with 6. A pentagon and a square
 explain the 1,153 sets of 840 starts preserved by the swap on the

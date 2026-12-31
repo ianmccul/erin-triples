@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Thirteen pairings for a bell that moves}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/moving-twelve.md}{Details and checks}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}\color{ink}
+\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{THE 840 SIX STARTS}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries Thirteen pairings for a bell that moves\par}
+
+Suppose a change of bell names preserves the set of 840 six starts
+in a complete set of round blocks. Pick a bell \textbf{whose name
+changes}. In the 120 starts with that bell in sixths, pair firsts with
+thirds, seconds with fourths and fifths with sevenths.
+
+\key{At least thirteen of the fifteen possible pairings occur.}
+The same holds in the rows just before the calls.
+The calls themselves can be quite asymmetric.
+
+\sub{An example attaining thirteen}
+Swap the treble with the 2nd and the 3rd with the 4th together.
+This preserves the starts in the sixteen blocks below.
+Count the different pairings for each bell separately.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.79\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\lab{BELL IN SIXTHS}&1&2&3&4&5&6&7\\\midrule
+At the start &\key{13}&\key{13}&\key{13}&\key{13}&14&14&14\\
+Before the call &14&14&14&14&15&15&15\\\bottomrule
+\end{tabular*}\end{center}
+\begin{minipage}[c]{.56\linewidth}
+Look at the treble. The two missing pairings at the start are
+\textcolor{teal}{\textbf{A}} \row{26 37 45} and
+\textcolor{cool}{\textbf{B}} \row{27 35 46}. Before the call only
+\textcolor{rust}{\textbf{C}} \row{25 36 47} is missing.
+Together they use each pair between \row{234} and \row{567} once.
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}[x=.54cm,y=.52cm]
+\foreach \x/\lab/\col/\a/\b/\c in {0/A/teal/1/0/2,4/B/cool/0/2/1,8/C/rust/2/1/0}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[very thick,\col] (0,2)--(2,\a) (0,1)--(2,\b) (0,0)--(2,\c);
+    \foreach \i/\j/\k in {2/2/5,1/3/6,0/4/7}{
+      \fill[\col] (0,\i) circle(1.5pt) (2,\i) circle(1.5pt);
+      \node[left=1pt,font=\small] at (0,\i) {\j};
+      \node[right=1pt,font=\small] at (2,\i) {\k};
+    }
+    \node[text=\col,font=\sffamily\bfseries\small] at (1,-.77) {\lab};
+  \end{scope}
+}
+\end{tikzpicture}
+\end{minipage}
+
+\sub{Ring the sixteen blocks}
+Take each starting row in turn and ring the word \textbf{three times}
+from it. Each letter ends one six, with P for plain and B for bob.
+The sixteen blocks have 336 bobs between them and cover all 5,040 rows.
+
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\key{Eight of 144}&\key{Eight of 486}\\
+\row{BBPPPPBP}&\row{BBBPBPPBPPPBBPPBPBPBPBPPPPP}\\[2pt]
+\row{5671423 5672314 5673241 5674132}&\row{1237654 1246753 2136754 2147653}\\
+\row{5761324 5762413 5763142 5764231}&\row{3125764 3147562 4125673 4136572}
+\end{tabular*}
+
+For instance, start at \row{5671423}. The seventh six begins at
+\row{2356714}. With the treble in sixths this gives \row{25 36 47},
+so we see C here even though it never occurs just before a call.
+
+\sub{Why twelve will not do}
+Any twelve must cover all fifteen \emph{pairs of bells}, since each
+pair occurs in fifths and sevenths. There are 455 ways to omit three
+pairings. Just fifteen lose a pair altogether. Allowing the remaining
+440 choices and all possible symmetries moving the chosen bell gives
+632 tests after renaming. A computer search rules out every one, even
+with separate round blocks and no assumption on the count table.
+
+This test applies to a true 5,039 with the same symmetry of its starts.
+It says nothing about a bell that every such renaming fixes.
+
+\smallskip\lab{READ MORE}\quad
+\site{notes/pentagon/moving-twelve.md}{The 632 tests}\enspace $\cdot$\enspace
+\site{data/blocks-16.tsv}{The blocks}\enspace $\cdot$\enspace
+\site{downloads/moving-twelve.zip}{Repeat the calculation}
+\end{document}

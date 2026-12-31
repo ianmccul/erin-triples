@@ -37,6 +37,7 @@ The [full count](two-singles.zip) also uses C++20.
 - [What eight pairings tell us](eight-pairings.zip) · [Note](../notes/pentagon/eight-pairings.md)
 - [Wren’s five or the other ten](five-or-ten.zip) · [Note](../notes/pentagon/five-or-ten.md)
 - [Five or ten when the starts have a symmetry](fewer-pairings.zip) · [Note](../notes/pentagon/fewer-pairings.md) · [PDF](../pdf/fewer-pairings.pdf)
+- [Thirteen pairings for a bell that moves](moving-twelve.zip) · [Note](../notes/pentagon/moving-twelve.md) · [PDF](../pdf/moving-twelve.pdf)
 - [Where the 1,153 come from](pairing-drawings.zip) · [Note](../notes/pentagon/pairing-drawings.md) · [Two pictures](../pdf/pairing-drawings.pdf)
 - [3,690 on the other ten pairings](other-ten-blocks.zip) · [Note](../notes/pentagon/other-ten-blocks.md) · [Print a calling](../pdf/other-ten-blocks.pdf)
 - [Combining the eleven marks](combined-marks.zip) · [Note](../notes/pentagon/combined-marks.md) · [Wren’s proof for three bells](../pdf/three-bells.pdf)
