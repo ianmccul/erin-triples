@@ -34,6 +34,7 @@ takes an optional folder of downloaded data.
 | [position_rules.py](position_rules.py) | [Rules using two places](../notes/pentagon/position-rules.md). Count the lists without overlaps and repeat the 46 tests. |
 | [common_sixty.py](common_sixty.py) | [Keep just the sixty](../notes/pentagon/common-sixty.md). Ring seven examples, check the 34 tables and test 5,559 rules. |
 | [five_questions.py](five_questions.py) | [Which of the 22 lists is it?](../notes/pentagon/five-questions.md) Verify both bounds and build the offline key. |
+| [repeat_starts.py](repeat_starts.py) | [Name two bells and see where they are](../notes/pentagon/repeat-starts.md). Check the group and the 3,367 searches. [Find the names](circle_key.py) from 120 or 840 starts. |
 | [four_4410s.py](four_4410s.py) | [Four 4,410s and twenty-one 30s](../notes/round-blocks/four-4410s.md), from the counts in table 11 |
 | [marks_and_lines.py](marks_and_lines.py) | [Twenty-one blocks become one](../notes/round-blocks/marks-and-lines.md). Check all 273 joins in seven disjoint 234s and the fourteen remaining trials. |
 | [fourfold_counts.py](fourfold_counts.py) | [Four symmetries force a known table](../notes/starts/fourfold-counts.md), seven searches and 145 examples |

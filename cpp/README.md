@@ -23,3 +23,7 @@ build of every source file is required.
 uses [position_rules.cpp](position_rules.cpp) to list the choices left
 after forced turns and [start_symmetry.cpp](start_symmetry.cpp) to
 check the remaining sixes.
+
+[Name two bells and see where they are](../notes/pentagon/repeat-starts.md#reproduction)
+uses [repeat_starts.cpp](repeat_starts.cpp), including the same solver
+with its main program switched off.

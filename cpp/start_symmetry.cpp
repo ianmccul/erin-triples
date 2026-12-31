@@ -445,6 +445,7 @@ void visit(Store &u, int depth = 0) {
         u.undo(n, z);
     }
 }
+#ifndef ERIN_AS_LIBRARY
 int main(int argc, char **argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -485,3 +486,4 @@ int main(int argc, char **argv) {
     }
     cerr << nodes << " " << leaves << " " << tasks << "\n";
 }
+#endif

@@ -43,6 +43,7 @@ The [full count](two-singles.zip) also uses C++20.
 - [Which two places tell us how to turn?](position-rules.zip) · [Note](../notes/pentagon/position-rules.md) · [Chart](../pdf/position-rules.pdf)
 - [Keep just the sixty](common-sixty.zip) · [Note](../notes/pentagon/common-sixty.md) · [One-page rule](../pdf/common-sixty.pdf)
 - [Which of the 22 lists is it?](five-questions.zip) · [Note](../notes/pentagon/five-questions.md) · [Print the key](../pdf/five-questions.pdf)
+- [Name two bells and see where they are](repeat-starts.zip) · [Note](../notes/pentagon/repeat-starts.md) · [Six rules and a circle](../pdf/repeat-starts.pdf)
 - [How close is a 5,039 to a round 5,002?](decision-sets.zip) · [Note](../notes/pentagon/decision-sets.md)
 
 ## Which 38 rows are missing

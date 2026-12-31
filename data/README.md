@@ -20,6 +20,7 @@ are separate quantities.
 | Can we choose the thirty corners independently? | [25,193 classes after forced choices](paired-directions.tsv.xz) | [The two ways round a corner](../notes/pentagon/paired-directions.md) |
 | Which two places tell us how to turn? | [All 46 tests](position-rules.tsv) | [Rules using two places](../notes/pentagon/position-rules.md) |
 | What happens if only the sixty common starts are kept? | [Round blocks for seven tables](common-blocks.tsv) | [Keep just the sixty](../notes/pentagon/common-sixty.md) |
+| Can a further list have any symmetry? | [All 3,367 searches](repeat-starts.tsv.xz) | [Name two bells and see where they are](../notes/pentagon/repeat-starts.md) |
 | What does cutting all twenty passages cost? | [Four callings](pentagon-cuts.tsv) | [The 40-single minimum](../notes/pentagon/pentagon-cuts.md) |
 | What if the pairs in thirds differ? | [All 840 starts](starts-3147256.txt) | [Two singles in 30 blocks](../notes/singles/different-thirds.md) |
 | How many peals with two singles? | [Counts](peals-by-bobs.tsv) · [Minimum callings](peals-392-393.tsv) · [Complib examples](two-singles-complib.tsv) | [Two singles](../two-singles.md) |

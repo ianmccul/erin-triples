@@ -52,6 +52,10 @@ A reading picks out a list **provided it is one of the 22**.
 Check all 120 before claiming a match. Even then, different tables
 can have the same list.
 
+If the bell names are unknown, use [the circle test](repeat-starts.md#a-circle-tells-us-the-bell-names)
+to find the right system. The [program](../../python/circle_key.py)
+also gives the mark in the original names.
+
 ## Why four fixed questions cannot do it
 
 Fix one of Wren's five pairings. Compare its rules on tables 31

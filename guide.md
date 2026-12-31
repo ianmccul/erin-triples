@@ -377,6 +377,13 @@ five sixes by their back four. Four lookups suffice if you choose
 the last one as you go. [Why both bounds are sharp](notes/pentagon/five-questions.md) ·
 [Check all 120 starts offline](downloads/five-questions.zip)
 
+[Name two bells and see where they are](pdf/repeat-starts.pdf).
+Keep the common sixty. If any change of bell names other than the
+identity preserves just the 120 starts, the list is one of the 22.
+The other 720 starts need have no symmetry.
+[Proof and circle test](notes/pentagon/repeat-starts.md) ·
+[Checks](downloads/repeat-starts.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

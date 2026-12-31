@@ -21,7 +21,7 @@ round blocks of whole sixes, with plains and bobs only. There is
 no missing join. They are examples of lists of six starts, and
 give no new peal in one block.
 
-## Two meanings of exactly 22
+## Three ways to get exactly 22
 
 1. Keep the 60 common starts. On the
    [34 known tables](../overview/count-patterns.md)
@@ -31,10 +31,15 @@ give no new peal in one block.
    let the other starts be decided by a single marked bell or
    pairing in the broad sense below. Again exactly the same
    22 lists work.
+3. Keep the same 60. Ask only that [some nonidentity renaming](repeat-starts.md)
+   preserves the 120 starts with 7 in sixths. This allows arbitrary
+   choices on each orbit. The same 22 lists work, regardless of
+   any symmetry of the other 720 starts.
 
-The two calculations are separate. **Whether there is a 23rd
-list without either restriction is open.** It would require a
-new count table.
+**A 23rd list remains open.**
+It would need a new count table and no such symmetry.
+The [circle test](repeat-starts.md#a-circle-tells-us-the-bell-names)
+identifies the common sixty directly from the starts.
 
 ## Write them down
 

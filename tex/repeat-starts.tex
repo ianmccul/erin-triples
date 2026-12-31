@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Two bells and a circle for Erin Triples}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/repeat-starts.md}{Explanation and checks}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\dotnum}[2]{\tikz[baseline=(c.base)]{\node[rounded corners=1.5pt,fill=#1!10,text=#1,font=\sffamily\bfseries,inner xsep=4.6pt,inner ysep=2.2pt] (c) {#2};}}
+\newcommand{\five}[5]{\numcell{#1}\numcell{#2}\numcell{#3}\numcell{#4}\numcell{#5}}
+\newcommand{\numcell}[1]{\ifcase#1\dotnum{rust}{0}\or\dotnum{teal}{1}\or\dotnum{cool}{2}\fi\hspace{2pt}}
+\newcommand{\triple}[3]{\numcell{#1}\numcell{#2}\numcell{#3}}
+\newcommand{\heading}[2]{
+\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries #2\par}}
+\begin{document}\color{ink}
+\heading{1\enspace /\enspace THE SIX RULES}{Name two bells and see where they are}
+Take an extent of Erin Triples in one or more round blocks of whole sixes.
+Read the 120 even six starts with 7 in sixths. Wren asked what happens
+if we keep just the sixty starts common to eleven known lists.
+
+\sub{The other sixty}
+Use the \site{data/pairing-rotations.tsv}{reference row} \row{abcde7g}
+for each back four. Choose the turn of the front three for which
+\row{ac bd eg} is one of the following five pairings.
+\begin{center}
+\texttt{15 24 36\qquad 16 25 34\qquad 14 23 56\qquad 12 35 46\qquad 13 26 45}
+\end{center}
+Find the pairing containing \row{ab}. If it contains \row{cg}, take
+\row{cabde7g}. These are the sixty common starts. If it contains
+\row{ce}, we can try any of three turns.
+\begin{center}
+\numcell{0}\ \row{abcde7g}\qquad
+\numcell{1}\ \row{bcade7g}\qquad
+\numcell{2}\ \row{cabde7g}
+\end{center}
+
+\sub{Look only at the places of the treble and the 2nd}
+For each of their 30 possible positions together, choose a turn.
+Each answer is used twice. Of the $3^{30}$ possible rules,
+\key{just six work}. For the last three below, pair up the bells
+\row{12 35 46} and see where the partner of \row{b} stands.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}l l c r@{}}
+\lab{Mark}&\lab{Turns}&\lab{Key}&\lab{Table}\\
+\midrule
+None&Leave the row alone&\triple000&3 or 5\\
+Treble&1 if the treble is \row{a} or \row{e}, otherwise 2&\triple111&7\\
+2nd&1 if the 2nd is \row{a} or \row{e}, otherwise 2&\triple222&7\\
+\row{12 35 46}&1 for \row{d}, \row{e} or \row{g}, otherwise 2&\triple211&27 or 30\\
+\row{12 35 46}&0 for \row{d}, 1 for \row{e}, otherwise 2&\triple201&31\\
+\row{12 35 46}&0 for \row{d} or \row{e}, otherwise 2&\triple200&32\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Key.} Count the turns at \row{1236574}, \row{1325674} and
+\row{1452673}, in that order. For example, \row{3126574}, \row{1325674}
+and \row{4512673} give \row{201}, the rule for table 31.
+
+Why can we use the pairing? The two reference rows with 1 and 2 in
+the same places differ by interchanging 3 with 5 and 4 with 6.
+This leaves the three pairs intact.
+
+\sub{Any two bells}
+Take any pair in place of 1 and 2. Use the one of the five pairings
+containing them. Altogether this gives \key{$1+6+3\times5=22$ lists}.
+
+\key{What would a 23rd list take?}
+Any further list keeping the same sixty would have to change under
+every nonidentity renaming of the bells. An exhaustive search of
+lists with a symmetry of just the 120 starts gives exactly the 22
+above. It assumes no particular count table and no symmetry of the
+other 720 starts or of the calls.
+
+\newpage
+\heading{2\enspace /\enspace THE COMMON SIXTY}{Find the five without knowing the names}
+You can spot the common sixty directly from the actual rows.
+Take a six start with 7 in sixths. Omit the 7 and seat the other
+six bells in order round a circle. Read two pairings by taking
+alternate edges.
+
+\begin{center}
+\begin{minipage}[c]{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.96]
+\foreach \k/\b in {0/3,1/1,2/2,3/6,4/5,5/4}{
+ \coordinate (p\k) at ({90-60*\k}:2.09);
+}
+\foreach \k/\m in {0/1,2/3,4/5}\draw[teal,line width=2.6pt] (p\k)--(p\m);
+\foreach \k/\m in {1/2,3/4,5/0}\draw[cool,line width=2.6pt,dash pattern=on 4pt off 2pt] (p\k)--(p\m);
+\foreach \k/\b in {0/3,1/1,2/2,3/6,4/5,5/4}{
+ \node[circle,fill=white,draw=ink,line width=.65pt,minimum size=8.5mm,text=ink,font=\bfseries\large] at (p\k){\b};
+}
+\node[text=quiet,font=\sffamily\scriptsize] at (0,.28) {SIX START};
+\node[font=\ttfamily\large] at (0,-.24) {3126574};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.59\linewidth}
+\lab{ALTERNATE EDGES}\par
+{\color{teal}\rule[.25em]{11mm}{2.6pt}\quad\textbf{\row{13 26 45}}}\par
+{\color{cool}\tikz[baseline=-.25em]\draw[cool,line width=2.6pt,dash pattern=on 4pt off 2pt](0,0)--(1.1,0);\quad\textbf{\row{12 34 56}}}\par
+Two pairings with no pair in common fit into \textbf{just one system of five}
+using all fifteen pairs once. Here both are in Wren's five.
+Score one for that system.
+\end{minipage}
+\end{center}
+
+Do this for each of the 120 starts. There are six systems. Each
+accounts for 60 of the 360 possible even rows with 7 in sixths.
+A score of \key{60} finds the common sixty. Indeed, in the letters
+of the reference row, taking alternate edges of \row{cabde7g}
+gives \row{ac bd eg} and \row{ab de cg}, precisely the two tests
+for a common start.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}l r@{}}
+\lab{Rule on the other sixty}&\lab{Scores, largest first}\\
+\midrule
+Leave alone or mark a bell&\row{60 12 12 12 12 12}\\
+Mark a pairing, any of the three rules&\row{60 15 15 15 15 0}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the second line, the systems scoring 60 and zero have one pairing
+in common. \textbf{That is the mark.} Check the whole list with
+\site{python/circle_key.py}{the circle program}.
+
+To see why the zero occurs, use a variable reference row
+\row{abcde7g}. For turns 0, 1 and 2 the scoring system shares with
+Wren's five the pairing joining \row{b} to \row{c}, \row{a} and
+\row{d} respectively. Try it on \row{1236574}. The three pairing
+rules on page 1 always avoid the system sharing the mark. The
+other four are alike under changes of names preserving that mark.
+
+\sub{Why two systems cannot both score 60}
+At any back four the three possible starts score for three different
+systems. The first alternate pairings differ, but share the pair in
+fifths and sevenths. Each back four therefore sets three pairs of
+systems in competition.
+
+The fifteen pairs of systems are alike under even changes of bell names.
+Each competes at $120\times3/15=24$ back fours. So two scores together
+cannot exceed \key{$60+60-24=96$}. Any symmetry of a list containing
+the common sixty must preserve their system.
+
+\smallskip\lab{FURTHER READING}\quad
+\site{pdf/five-questions.pdf}{A key for the 22 lists}\enspace $\cdot$\enspace
+\site{notes/pentagon/repeat-starts.md}{Proof and checks}\enspace $\cdot$\enspace
+\site{downloads/repeat-starts.zip}{Download}
+\end{document}

@@ -25,6 +25,7 @@ Recognising the twenty passages in the sixes and the calling.
 - [Which two places tell us how to turn?](position-rules.md) · [Chart](../../pdf/position-rules.pdf) · [Checks](../../downloads/position-rules.zip)
 - [Keep just the sixty](common-sixty.md) · [One-page rule](../../pdf/common-sixty.pdf) · [Seven examples](../../data/common-blocks.tsv) · [Checks](../../downloads/common-sixty.zip)
 - [Which of the 22 lists is it?](five-questions.md) · [Print the key](../../pdf/five-questions.pdf) · [Offline checker](../../downloads/five-questions.zip)
+- [Name two bells and see where they are](repeat-starts.md) · [The six rules and the circle](../../pdf/repeat-starts.pdf) · [Checks](../../downloads/repeat-starts.zip)
 - [How close is a 5,039 to a round 5,002?](decision-sets.md) · [PDF](../../pdf/decision-sets.pdf) · [ZIP](../../downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](pentagon-census.md)
 - [How many singles break all twenty passages?](pentagon-cuts.md)
