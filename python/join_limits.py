@@ -121,6 +121,7 @@ def check(case,path,records):
         print("Lengths at least",6*lo,totals,"best loss on a division",sorted(hist.items()))
         return totals
     assert counts(0)==(67743,67314,67411,1883065,807876,2670882)
+    assert counts(120)==(67690,67271,67365,425401,420791,1931698)
     assert counts(168)==(67236,66846,66928,330469,328416,1640869)
     assert counts(420)==(787,781,781,1809,1793,10471)
     assert len({t[0] for t in entries})==312

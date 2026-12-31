@@ -11,11 +11,13 @@ go back and forth between the halves. For every one of the 787 divisions
 a peal would have to enter **each side at least seven times**.
 [Here is the test](#how-many-times-must-a-peal-cross).
 
-The same question makes sense for unequal divisions. For the
-[67,236 known divisions](#unequal-blocks) with **at least 1,008
-changes on each side**, a peal would have to enter each side
-at least twice. We also get the exact number of pairs on these
-divisions, even allowing new joint counts.
+For [unequal blocks](#unequal-blocks) there are two different results.
+On the **67,690 known divisions with at least 720 changes on each
+side**, ringing the sides separately gives exactly **425,401
+inequivalent pairs**. Even choosing different starts cannot change
+either side's joint counts. On the 67,563 divisions with at least
+**882 changes** on each side we can also say that a peal would
+have to enter each side at least twice.
 
 The list of divisions comes from the 34 known patterns of joint counts.
 The new tests on each given division have no such restriction. There
@@ -265,20 +267,22 @@ counts.
 * Ring just the shorter side, allowing any number of circuits.
   Are its counts forced? **Yes for all 67,743 divisions.**
 * Do the same for the longer side. Are its counts forced?
-  **Yes for all 67,236 with shorter length at least 1,008.**
+  **Yes for all 67,690 with shorter length at least 720.**
 * Ring the whole extent allowing any steps between the sides, subject
   only to $b_q=0$ at every joint. Is the **sum** of the counts
-  forced? **Yes for the same 67,236.**
+  forced? **Yes for all 67,563 with shorter length at least 882.**
 
-For those divisions the answer to the question at the start of this
-section is therefore **no**. The third test forces the total counts
-of pattern 6, so we still have at least two circuits. The first two
-tests also show that ringing the sides separately cannot give extra
-pairs beyond the fixed-count census. These 250 splits account for
-**330,469 inequivalent pairs** on 338,420,376 labelled divisions,
-or 1,665,095,544 labelled pairs. The shorter length of 1,008
-is the cut chosen for this calculation. There are 507 divisions
-below the cut.
+The first two tests make the census exact for the given divisions
+down to 720. There are 288 different splits by length, 340,686,864
+labelled divisions and 2,143,510,992 labelled pairs. Up to relabelling
+and reversal, [420,791 of the 425,401 pairs can give a 5,002](../5002/join-limits.md#fix-the-rows-allow-any-calling-on-each-side).
+Just 53 of the 67,743 divisions fall below this cut.
+
+Ringing one side straight after the other is a different question.
+From 882 upwards the third test forces the total counts of pattern 6,
+so we still have at least two circuits. A peal using those rows would
+have to leave and return to each side. These are limits of the
+calculations. A shorter length need not give a counterexample.
 
 For the first two tests use the same deletions as in
 [recovering the callings](#recovering-the-callings-from-the-rows).
@@ -286,14 +290,14 @@ In the third use all suffixes and remove the joint patterns with
 $b_q\ne 0$. If any counts remain undecided, try the surviving starts
 one at a time. Delete a start if choosing it leads to a contradiction.
 Repeat until there are no further deletions or all counts are forced.
-These are the numbers of **divisions** still needing examination
-at or above the cut.
+Here are the numbers of **divisions** still needing examination
+at or above the minimum for each test.
 
-| Test | After forced bits | After trial starts | Different counts possible |
-| --- | ---: | ---: | ---: |
-| Shorter | 0 | 0 | 0 |
-| Longer | 1,525 | 71 | 0 |
-| Whole with $b_q=0$ | 4,939 | 847 | 0 |
+| Test | Minimum shorter length | After forced bits | After trial starts | Different counts possible |
+| --- | ---: | ---: | ---: | ---: |
+| Shorter | All | 0 | 0 | 0 |
+| Longer | 720 | 1,979 | 440 | 0 |
+| Whole with $b_q=0$ | 882 | 5,266 | 1,174 | 0 |
 
 For the last column, start afresh on the remaining cases without
 the deletions. Require each selected start to have one incoming and
@@ -316,7 +320,7 @@ A partition here records just the two sets of rows.
 | 2,520 + 2,520 | 787 | 3,704,400 | 1 to 36 |
 | All 312 splits | 67,743 | 340,930,044 | 1 to 3,992,974 |
 
-Below a shorter length of 1,008 the calling counts here are restricted
+Below a shorter length of 720 the calling counts here are restricted
 to the known patterns. Exactly 21,765 divisions in the last line have
 one pair of callings at the known counts. The largest group of relabellings fixing each set
 of rows has order five. These three divisions are the ones in the
@@ -376,7 +380,19 @@ python3 -B python/half_paths.py "$data" /tmp/partitions.txt
 python3 -B python/half_jumps.py "$data" /tmp/partitions.txt
 python3 -B python/half_joins.py "$data" /tmp/partitions.txt --limit 6
 g++ -std=c++20 -O3 -march=native cpp/side_counts.cpp -o /tmp/sidec
-python3 -B python/side_counts.py "$data" /tmp/partitions.txt --program /tmp/sidec --minimum 168 --arcs
+python3 -B python/side_counts.py "$data" /tmp/partitions.txt --program /tmp/sidec --save /tmp/propagation.txt --propagation-only
+python3 -B python/side_summary.py /tmp/partitions.txt /tmp/propagation.txt
+~~~
+
+The [summary checker](../../python/side_summary.py) takes the divisions
+in their original order and checks the [solver results](../../data/side-counts.tsv)
+against every case left after propagation. The index starts at zero.
+The times are elapsed seconds per test. To repeat the longer solver
+runs, use the following commands. The length arguments are in sixes.
+
+~~~sh
+python3 -B python/side_counts.py "$data" /tmp/partitions.txt --resume /tmp/propagation.txt --minimum 120 --modes 1
+python3 -B python/side_counts.py "$data" /tmp/partitions.txt --resume /tmp/propagation.txt --minimum 147 --modes 2
 ~~~
 
 The [census driver](../../python/row_partitions.py) supplies the data for the
@@ -391,6 +407,7 @@ totalizer. Both encodings excluded all 787 cases at limit six.
 
 The [test on unequal blocks](../../python/side_counts.py) uses
 [forced bits and trial starts](../../cpp/side_counts.cpp) followed by a SAT
-test. The length argument is in sixes. Omitting `--arcs` uses the
-17 local selections and no individual call variables. Both choices
-gave the same 71 and 847 exclusions at the cut.
+test. The runs above use the 17 local selections at each joint.
+The alternative `--arcs` uses individual call variables. Where both
+sides have at least 1,008 changes we also checked this alternative.
+Both choices gave the same 71 and 847 exclusions there.

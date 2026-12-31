@@ -99,16 +99,19 @@ at least one successful pair.
 ## Fix the rows, allow any calling on each side
 
 The divisions here are the [67,743 divisions](../round-blocks/row-partitions.md)
-seen at the known counts. The smaller subsets on the last two
-lines have an additional completeness check. There all ways of
-ringing each given side are covered even if the joint counts are
-allowed to change.
+seen at the known counts. For [both sides at least 720](../round-blocks/row-partitions.md#unequal-blocks)
+the check covers all ways of ringing each given side, even allowing
+the joint counts to change.
 
 | Divisions included | Number | All pairs work | Some but not all | No pair works |
 | --- | ---: | ---: | ---: | ---: |
 | Whole census, known counts | 67,743 | 67,314 | 97 | 332 |
-| Both sides at least 1,008 | 67,236 | 66,846 | 82 | 308 |
+| Both sides at least 720 | 67,690 | 67,271 | 94 | 325 |
 | Both sides 2,520 | 787 | 781 | 0 | 6 |
+
+With at least 720 changes on each side, **420,791 of the 425,401
+inequivalent pairs** can be joined to give a 5,002. They account for
+1,931,698 of the 2,670,882 marked joins.
 
 On 324 of the 332 exceptions the longest join is 4,994, on seven
 it is 4,990 and on one it is 4,966. The last division splits

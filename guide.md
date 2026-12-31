@@ -477,9 +477,12 @@ On 362 there is only one way to ring each half. One division has
 [six choices on each side](callings/six-halves.txt). Even changing every start
 and call, a single peal would have to [enter each side at least seven
 times](notes/round-blocks/row-partitions.md#how-many-times-must-a-peal-cross).
-For the [67,236 divisions](notes/round-blocks/row-partitions.md#unequal-blocks) with at
-least 1,008 changes each, including unequal splits, the corresponding
-bound is twice on each side.
+For the [67,563 divisions](notes/round-blocks/row-partitions.md#unequal-blocks) with
+at least 882 changes each, including unequal splits, the corresponding
+bound is twice on each side. Ringing the sides separately forces the
+joint counts on all 67,690 known divisions with at least 720 changes
+each. On those rows the [425,401 pairs](notes/overview/two-blocks.md#how-many-pairs-are-there)
+up to relabelling and reversal are the complete list.
 
 For **any** true complementary pair of round blocks there are
 [at most 14 relabellings](notes/round-blocks/block-partition.md) preserving the division

@@ -171,10 +171,11 @@ a two-block cover takes every multiple of three from 393 to 477.
 
 Forgetting the order of ringing gives [787 divisions into halves](../round-blocks/row-partitions.md)
 and 67,743 divisions in all. The [cheapest equal pairs](../round-blocks/row-partitions.md#the-minimum-at-halfway)
-have 408 bobs, split 183 and 225. On the [67,236 divisions with
-both sides at least 1,008](../round-blocks/row-partitions.md#unequal-blocks), the rows
-on each side force its joint counts. There can be no further pairs
-on those divisions. Even allowing new starts and calls, a single
+have 408 bobs, split 183 and 225. On the [67,690 divisions with
+both sides at least 720](../round-blocks/row-partitions.md#unequal-blocks), the rows
+on each side force its joint counts. The 425,401 inequivalent pairs
+on these divisions are therefore all the possibilities. For the
+67,563 divisions with at least 882 changes on both sides, a single
 peal would have to enter each side at least twice.
 
 There is a direct comparison of the two cyclic words for all 35,060
