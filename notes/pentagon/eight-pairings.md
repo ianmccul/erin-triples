@@ -9,6 +9,10 @@ with a striking property. **All five occur, or all five are absent.**
 There are just three possibilities up to renaming the bells. Whether
 any of them can actually occur remains open.
 
+A further restriction is now known. [Five or ten when the starts
+have a symmetry](fewer-pairings.md) rules out eight and nine
+if any nonidentity even renaming preserves the 840 starts.
+
 ## What to look for in the rows
 
 Take the row immediately before each plain or bob. Keep the rows

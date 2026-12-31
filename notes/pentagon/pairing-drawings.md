@@ -229,5 +229,7 @@ newline to each and take SHA256.
 6c1c1ea37efb44562068d8b84f6606a3fd518fb55e1a08a009ad7644e3e8427a
 ~~~
 
-This is a calculation on five count tables. Whether a different
-table can contribute to the first question needs a separate argument.
+This is a calculation on five count tables. The [test without
+assuming a table](fewer-pairings.md) proves that ten pairings
+must have this shape when the starts have an even symmetry.
+Whether a different table can add to the 1,153 is a separate question.

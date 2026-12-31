@@ -13,6 +13,9 @@ be needed to close a 5,039 on paper. We have made no assumption
 that the [34 tables](../overview/count-patterns.md) exhaust the
 possibilities.
 
+With [a nonidentity even symmetry of the 840 starts](fewer-pairings.md)
+the five-or-ten conclusion now holds without assuming any count table.
+
 Finding **8, 9 or 12** pairings for even one bell, at either end
 of a six, would identify a **new table**. The [earlier
 test](sixth-place.md#could-it-be-six-or-seven) already excludes

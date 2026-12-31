@@ -325,6 +325,12 @@ Wren's, and a rule for rotating the front three gives all eleven
 versions of the 120 rows. [Argument](notes/pentagon/five-or-ten.md) ·
 [Compare the rows](data/pairing-rotations.tsv) · [Checks](downloads/five-or-ten.zip)
 
+[Five or ten when the starts have a symmetry](pdf/fewer-pairings.pdf).
+If a nonidentity change of names preserves the 840 starts, the same
+two answers are forced without assuming any count table. Every such
+renaming must fix the bell giving ten pairings or fewer.
+[Proof](notes/pentagon/fewer-pairings.md) · [Checks](downloads/fewer-pairings.zip)
+
 [Where the 1,153 come from](pdf/pairing-drawings.pdf). With the
 other ten, swap 2 with 4 and 3 with 6. A pentagon and a square
 explain the 1,153 sets of 840 starts preserved by the swap on the

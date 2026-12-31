@@ -14,6 +14,7 @@ are separate quantities.
 | How symmetric are the starts of a 5,039? | [By shape](5039-shapes.tsv) · [By cut](5039-shapes.txt) | [Eight drawings](../notes/pentagon/open-symmetries.md) |
 | What if a bell gives exactly eight pairings? | [7,146 solver results](eight-pairings.tsv) | [All five or none](../notes/pentagon/eight-pairings.md) |
 | What about the other ten pairings? | [All 476 tests](pairing-tables.tsv) · [The eleven versions](pairing-rotations.tsv) | [Wren’s five or the other ten](../notes/pentagon/five-or-ten.md) |
+| Does the result extend to new tables? | [Fixed bell](symmetric-pairings.tsv) · [Moving bell](moving-bell.tsv) · [Examples](symmetric-starts.xz) | [Five or ten when the starts have a symmetry](../notes/pentagon/fewer-pairings.md) |
 | How does the drawing give an extent? | [840 starts](table-27-starts.txt) · [60 round blocks](table-27-blocks.tsv) | [Where the 1,153 come from](../notes/pentagon/pairing-drawings.md) |
 | Can we combine the marks? | [Two sets of closed blocks](mark-blocks.tsv) | [Just eleven of 1,024 work](../notes/pentagon/combined-marks.md) |
 | Can we choose the thirty corners independently? | [25,193 classes after forced choices](paired-directions.tsv.xz) | [The two ways round a corner](../notes/pentagon/paired-directions.md) |

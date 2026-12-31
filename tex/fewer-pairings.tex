@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Five or ten when the starts have a symmetry}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/fewer-pairings.md}{Details and checks}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}\color{ink}
+\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{A TEST AT BOTH ENDS}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{23}{27}\selectfont\bfseries Five or ten when the starts have a symmetry\par}
+
+Take a complete set of round blocks of whole sixes. Suppose some
+nonidentity change of bell names leaves the set of 840 even six
+starts unchanged. Neither the order of the sixes nor the calls
+need have the symmetry.
+
+\sub{Choose a bell and call it 7}
+Look at the 120 starts with that bell in sixths. At each \row{abcde7g}
+write the pairing \row{ac bd eg}. If there are \textbf{ten or fewer
+different pairings}, every symmetry by renaming fixes the chosen
+bell, and up to a change of names we have one of just two answers.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}c cc@{}}
+\lab{WREN'S FIVE}&\multicolumn{2}{c}{\lab{OR THE OTHER TEN}}\\
+\midrule
+\row{15 24 36}&\row{12 34 56}&\row{14 26 35}\\
+\row{16 25 34}&\row{12 36 45}&\row{15 23 46}\\
+\row{14 23 56}&\row{13 24 56}&\row{15 26 34}\\
+\row{12 35 46}&\row{13 25 46}&\row{16 23 45}\\
+\row{13 26 45}&\row{14 25 36}&\row{16 24 35}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+A quick test is to count each \emph{pair of bells} in the distinct
+pairings. With five it occurs once. With ten it occurs twice.
+The five missing pairings then use each pair exactly once.
+
+\sub{How to prove it without assuming a count table}
+The bells in fifths and sevenths have to be paired. Every pair occurs
+there at some back four, so the pairings between them cover all
+fifteen pairs. With five, each pair is used once and we are done.
+
+\textbf{If the symmetry moves 7,} enlarge the list of pairings to
+any ten. There are 2,058 choices covering all pairs. Trying them up
+to changes of names for six possible forms of symmetry gives
+2,838 tests. \key{None can be completed.}
+
+\textbf{If the symmetry fixes 7,} a suitable power has order
+two, three or five. Only lists preserved by that power need be tried.
+First allow at most nine. Then allow ten, setting aside the three cases
+where the ten are just what we want, one for each order.
+Across the two steps there are \key{32 distinct tests}. Every
+completion in these tests uses just five pairings.
+
+\sub{What is left open?}
+This is a computer-assisted proof. It applies at either end of the
+six, and to a true 5,039 with the same symmetry of its 840 starts.
+The case with no nonidentity renaming of the starts is open.
+A reversal alone would not suffice for the argument.
+
+\smallskip\lab{READ MORE}\quad
+\site{notes/pentagon/fewer-pairings.md}{Why these tests suffice}\enspace $\cdot$\enspace
+\site{pdf/pairing-drawings.pdf}{Where the 1,153 come from}\enspace $\cdot$\enspace
+\site{downloads/fewer-pairings.zip}{Checks}
+\end{document}
