@@ -17,6 +17,7 @@ Tests on the 840 six starts, the counts and their symmetries.
 - [Symmetry of the integer counts alone](count-sections.md)
 - [Can the starts keep the symmetries of the counts?](keeping-symmetries.md) · [PDF](../../pdf/keeping-symmetries.pdf) · [ZIP](../../downloads/keeping-symmetries.zip)
 - [Four symmetries force a known table](fourfold-counts.md) · [ZIP](../../downloads/fourfold-counts.zip)
+- [Turning just three bells](single-turn.md) · [PDF](../../pdf/single-turn.pdf) · [ZIP](../../downloads/single-turn.zip)
 - [Symmetry of the counts without symmetry of the calls](parity-symmetry.md)
 - [Five bells going round and two standing still](five-cycle.md)
 - [Four symmetries at most, even for the odd counts](orbit-sections.md)

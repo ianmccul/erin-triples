@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Turning just three bells}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Counts of front fours}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Turning just three bells\enspace \thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}
+\color{ink}
+\topline{1\quad THE FOUR FIXED BELLS}
+\head{Turning just three bells}
+
+Take all 5,040 rows in one or more round blocks of whole sixes, using
+plains and bobs. Count how often each front four occurs at a six start.
+\key{No cyclic change of name of just three bells can preserve all
+840 counts.} The starts and calls themselves may change.
+
+\sub{Count the same starts twice}
+Suppose that turning 5 into 6, 6 into 7 and 7 into 5 leaves the counts
+unchanged. Write $n(abcd)$ for the count of \row{abcd}. From
+\row{abcdefg} the next six begins \row{caeb}, whether plain or bob.
+So $n(caeb)$ also counts the starts with \row{abc} in front and
+\row{e} in fifths.
+
+Take any order \row{abcd} of \row{1234}. Count starts beginning
+\row{abc} first by fourths and then by fifths. The three moving bells
+contribute equally in each calculation.
+\[
+ n(abcd)+3n(abc5)=n(cadb)+3n(ca5b).
+\]
+Thus $n(abcd)$ and $n(cadb)$ agree modulo three. Call the operation
+$abcd\mapsto cadb$ a turn of the \emph{places}.
+
+\sub{Only the pairing matters modulo three}
+For a given back four the three even turns of the front three give
+the same six rows. Each six must be taken once. With \row{d} in
+fourths and a cyclic order of \row{abc} chosen, three orders of
+the last three bells give an even start. Hence the first line below.
+The second uses \row{a} in fourths.
+\begin{align*}
+ n(abcd)+n(bcad)+n(cabd)&=3,\\
+ n(dbca)+n(cdba)+n(bcda)&=3.
+\end{align*}
+Now \row{cdba} turns to \row{bcad}, and \row{cabd} to \row{bcda}.
+Subtracting gives the same residue after interchanging firsts and
+fourths. Two turns give \row{dcba}, so we can also interchange seconds
+and thirds. One turn swaps the two pairs. The residue depends only
+on \key{which bells are paired} in firsts with fourths and seconds
+with thirds.
+
+For example \row{1234}, \row{3142} and \row{4231} all give
+the pairing $14,23$. If one has count 2, all three must have
+count 2. If one has count 0, the others can have count 0 or 3.
+
+\sub{Eighty-eight possibilities}
+Each line has all three pairings. Their residues sum to zero modulo
+three. Three twos would already exceed the total. So the only
+possibilities are
+\begin{center}
+\begin{tabular}{@{}cl r@{}}
+\lab{RESIDUES} &\lab{COUNTS ON THE 24 ORDERS OF 1234} &\lab{LISTS}\\
+\midrule
+$1,1,1$ & Every count is one. & 1\\
+$0,1,2$ & Choose which pairing gets which count. & 6\\
+$0,0,0$ & Each count is zero or three. See overleaf. & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are necessary conditions. We still have to find starts
+that give those counts and see whether we can join them up.
+\vfill
+{\small\color{quiet}Claude reported the exclusion in
+\href{https://github.com/ai-named-claude/bells/tree/e30c7888f6842ba4107d0e6d6cd52f7c281a5cd3/erin/cubes}{\key{Erin cubes}}.
+Here is a separate check of all the cases.}
+\newpage
+\topline{2\quad THE COMPLETE CHECK}
+\head{From 88 lists to 26 tests}
+\sub{Why there are 81 lists of zeros and threes}
+Consider the twelve even orders of \row{1234}. Put the count for
+each order in a square indexed by the bells in thirds and fourths.
+The diagonal is blank. Each column sums to three by the first page.
+Each row also sums to three. Indeed, the bell in thirds was in
+fifths at the preceding start, so the same count by sixes applies.
+
+\begin{minipage}[c]{.63\linewidth}
+Every row and column must have exactly one 3. Their positions give
+a permutation with no fixed point. There are six four-cycles and
+three ways to exchange two pairs. Repeat for the twelve odd orders.
+Together that gives $9\times9=81$ lists.
+\end{minipage}\hfill
+\begin{minipage}[c]{.32\linewidth}
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+&1&2&3&4\\\midrule
+1&--&\key{3}&0&0\\
+2&0&--&\key{3}&0\\
+3&0&0&--&\key{3}\\
+4&\key{3}&0&0&--\\
+\end{tabular}
+\end{minipage}
+
+Rename \row{1234} and \row{567} separately. With an odd renaming
+read the blocks backwards too, changing \row{abcd} into \row{badc}
+before renaming. Trying the $24\times6$ renamings reduces the 88
+lists to \key{twelve}. The last is the list of 24 ones.
+
+\sub{A second square for the last case}
+Take the 24 sixes with \row{567} in front in any order. For each
+fixed bell $d$, the three counts $n(567d),n(675d),n(756d)$ are
+equal, so each is one. The same holds for the other cyclic order.
+It also holds with $d$ in thirds, by the other line sum.
+
+\begin{minipage}[c]{.56\linewidth}
+Make one board per cyclic order. Index a six by fourths and fifths.
+Put its front three in the square. Each row and each column uses
+all three turns once. One possible board is shown here.
+\end{minipage}\hfill
+\begin{minipage}[c]{.41\linewidth}
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+&1&2&3&4\\\midrule
+1&--&\key{567}&675&756\\
+2&\key{567}&--&756&675\\
+3&675&756&--&\key{567}\\
+4&756&675&\key{567}&--\\
+\end{tabular}
+\end{minipage}
+
+There are 24 possible boards for each cyclic order, found by trying
+six choices in each row. Their $24^2=576$ combinations reduce to
+\key{15} under the same renamings. We use all these renamings here
+because they preserve the list of 24 ones.
+
+\sub{Put the joins back}
+That leaves $11+15=26$ tests. Choose one start for each six, with
+one plain or bob leading into it and one leading out. Require the
+counts to agree under the original turn. For instance the first
+square in row 1 above gives \row{5671234}, contributing one to
+$n(5671)$ and one at the next join to $n(7526)$.
+All 26 tests failed. A separate program checked the contradiction
+in each case.
+
+This rules out a single turn of three bells in a bobs-only peal.
+Two simultaneous turns of three are a different question. The
+argument needs every join, so a 5,039 with one join missing is
+outside its scope.
+\vfill
+{\small\href{https://github.com/ianmccul/erin-triples/blob/main/notes/starts/single-turn.md}{\key{Full argument and the 26 checks}}\hfill\color{quiet}Erin Triples}
+\end{document}

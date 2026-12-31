@@ -79,6 +79,7 @@ The [full count](two-singles.zip) also uses C++20.
 ## Starts and counts
 
 - [Four symmetries force a known table](fourfold-counts.zip) · [Note](../notes/starts/fourfold-counts.md)
+- [Turning just three bells](single-turn.zip) · [Note](../notes/starts/single-turn.md) · [PDF](../pdf/single-turn.pdf)
 - [Can the starts keep the symmetries of the counts?](keeping-symmetries.zip) · [Note](../notes/starts/keeping-symmetries.md)
 
 ## Lean proofs and checks
