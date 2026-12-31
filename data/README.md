@@ -16,6 +16,7 @@ are separate quantities.
 | What if the pairs in thirds differ? | [All 840 starts](starts-3147256.txt) | [Two singles in 30 blocks](../notes/singles/different-thirds.md) |
 | How many peals with two singles? | [Counts](peals-by-bobs.tsv) · [Minimum callings](peals-392-393.tsv) · [Complib examples](two-singles-complib.tsv) | [Two singles](../two-singles.md) |
 | What do the 34 patterns record? | [Groups of kinds](count-patterns.tsv) · [All 840 counts](first-four-counts.tsv) | [Counting the first four](../notes/overview/count-patterns.md) |
+| Which tables have four symmetries? | [Seven solver logs and 145 examples](fourfold-counts.json.xz) | [All groups of order four](../notes/starts/fourfold-counts.md) |
 | Can the same rows give different joint counts? | [1,614 solver results](side-counts.tsv) | [The 720 and 882 tests](../notes/round-blocks/row-partitions.md#unequal-blocks) |
 | Which 4,410s fit table 11? | [Choices of six starts](4410-starts.tsv) · [42 blocks of five bobs](4410-fives.tsv) | [The four answers](../notes/round-blocks/four-4410s.md) |
 | How do the 5,039s vary? | [Twenty starts](5039-twenty.tsv) · [Counts](5039-twenty-counts.tsv) · [Q-sets](5039-qsets.tsv) | [The open extent](../notes/overview/open-extent.md) |

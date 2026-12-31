@@ -16,8 +16,9 @@ belong to one of the [34 known patterns](../overview/count-patterns.md).
 Every symmetry of the marks then preserves the counts themselves,
 since their 8,301 labelled tables have distinct sets of marks.
 That leaves one way in which the two symmetries might differ.
-A new pattern could have up to four symmetries of its marks and
-fewer symmetries of its counts.
+A new pattern could have up to four symmetries of its marks.
+The [separate tests of order four](fourfold-counts.md) show
+that if it has four, it must have fewer symmetries of its counts.
 
 ## Why only eight cases remain
 

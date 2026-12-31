@@ -3,11 +3,13 @@
 Suppose a bell permutation preserves the 840 joint counts $n_q$.
 Can the starts break the symmetry enough to make a peal?
 
-**A peal could have at most four symmetries of its integer
+**A peal could have at most three symmetries of its integer
 counts, including the identity.** The order-six test below
 rules out all eight ways in which a group of that size can act.
-The [calculation with marks alone](orbit-sections.md) now gives the
-same bound even if only the parities are preserved.
+The [calculation with marks alone](orbit-sections.md) gives a
+bound of four when only the parities are preserved. For the
+integer counts the [seven groups of order four](fourfold-counts.md)
+reduce the bound to three.
 In counting symmetries an odd permutation acts with reversal,
 taking the joint `abcd` to the relabelled `badc`.
 
@@ -199,8 +201,8 @@ All surviving vectors belong to the 34 known patterns. The
 [sign and plain-course test](../block-parity/heptagon.md#proof-for-all-known-count-patterns)
 excludes a peal at every one of them, even with arbitrary choices of
 starts and calls. Thus order six is excluded. Order five could only
-come from a five-cycle, already excluded above. The argument leaves
-orders one through four open.
+come from a five-cycle, already excluded above. For order four
+see the [seven additional searches](fourfold-counts.md).
 
 ## Reproduction
 

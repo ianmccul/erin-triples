@@ -74,6 +74,10 @@ The [full count](two-singles.zip) also uses C++20.
 
 - [Can we exchange finishes at the same row?](both-ways.zip) · [Note](../notes/repetition/both-ways.md)
 
+## Starts and counts
+
+- [Four symmetries force a known table](fourfold-counts.zip) · [Note](../notes/starts/fourfold-counts.md)
+
 ## Lean proofs and checks
 
 - [The last possible exact repeat of Erin Triples](three-parts.zip) · [Note](../lean/three/README.md)
