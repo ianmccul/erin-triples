@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=11mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{quiet}{HTML}{435B66}
+\definecolor{copper}{HTML}{AD4823}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={Erin Triples. Four back fours give the mark}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries Five or ten}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\topline}[1]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{accent}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\picturefive}[2]{%
+\begin{tikzpicture}[x=1.45cm,y=1.45cm,baseline=(base)]
+  \coordinate (base) at (0,-1.25);
+  \foreach \i/\v in {0/1,1/2,2/6,3/3,4/4}
+      \coordinate (p\v) at (90-72*\i:1);
+  \draw[quiet,line width=.9pt] (p1)--(p2)--(p6)--(p3)--(p4)--cycle;
+  \ifnum#2=1
+    \draw[copper, line width=1.1pt] (p1)--(p3) (p2)--(p6) (p4)--(0,0);
+  \fi
+  \foreach \v in {1,2,6,3,4}
+     \node[draw=quiet,fill=white,thin,circle,inner sep=1.5pt,minimum size=16pt,font=\small\sffamily\bfseries] at (p\v) {\v};
+  \foreach \v in {#1}
+     \node[draw=accent,fill=accent,text=white,circle,inner sep=1.5pt,minimum size=16pt,font=\small\sffamily\bfseries] at (p\v) {\v};
+  \node[font=\sffamily\bfseries\small,fill=white,inner sep=1.7pt,text=copper] at (0,0) {5};
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\topline{THE TEN PAIRINGS}
+\head{Four back fours give the mark}
+For the ten pairings complementary to Wren's five there are \key{eleven known
+versions} of the 120 six starts with 7 in sixths. Each is marked by a bell
+or by one of the five missing pairings. Here is how to read the mark.
+
+\sub{Put 5 in the middle of the pentagon \texttt{1 2 6 3 4}}
+Use the even starts with Wren's numbering. Look for each back four in
+the table. Colour the corner if its bell is \key{in thirds}. Otherwise
+it will be in seconds. The column on the right gives the missing pairing
+through that corner and the centre.
+
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\lab{CORNER}&\lab{BACK FOUR}&\lab{COLOUR}&\lab{LEAVE BLANK}&\lab{PAIRING}\\
+\midrule
+1&\texttt{6574}&\texttt{23\key{1}6574}&\texttt{3126574}&\texttt{15 24 36}\\
+2&\texttt{3571}&\texttt{64\key{2}3571}&\texttt{4263571}&\texttt{16 25 34}\\
+6&\texttt{4572}&\texttt{31\key{6}4572}&\texttt{1634572}&\texttt{14 23 56}\\
+3&\texttt{1576}&\texttt{42\key{3}1576}&\texttt{2341576}&\texttt{12 35 46}\\
+4&\texttt{2573}&\texttt{16\key{4}2573}&\texttt{6412573}&\texttt{13 26 45}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\begin{minipage}[t]{.30\linewidth}\centering
+\picturefive{6}{0}\par
+\key{One corner}\\[-1pt]
+{\small Its bell, here 6.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}\centering
+\picturefive{3,4,1}{1}\par
+\key{Three consecutive}\\[-1pt]
+{\small The middle corner's pairing, here \mbox{\texttt{13 26 45}}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.30\linewidth}\centering
+\picturefive{1,2,6,3,4}{0}\par
+\key{All five}\\[-1pt]
+{\small The centre bell, 5.}
+\end{minipage}
+
+\sub{Any four tests are enough}
+Two different drawings always differ at two or more corners. So
+cover up any one corner and the mark can still be read. For example,
+suppose we look at the first four rows of the table and colour only 1
+and 3. The last corner, 4, must complete the run \texttt{3 4 1}. This
+gives the middle picture. Three yes-or-no tests could distinguish
+at most eight versions.
+
+\sub{Why the rule works}
+Starting at any corner, read the rim as \(p\,q\,r\,s\,t\). The back
+four is \(r\,5\,7\,t\). The
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/five-or-ten.md}{front-three rule}
+puts \(p\) in thirds for a bell mark of \(p\) or 5. For a pairing mark,
+it puts \(p\) in thirds if 5 is paired with \(t,p\) or \(q\). Thus
+a pairing colours its own corner and both neighbours.
+
+\sub{Where all eleven agree}
+Put the bell in fifths at the centre. Use the corresponding rim below.
+If the bells in fourths and sevenths are neighbours on this rim, the
+six start is the same in all eleven versions. If they are a diagonal,
+the mark decides it. There are 60 of each.
+
+\begin{center}
+\small\texttt{1 / 23645\quad 2 / 13465\quad 3 / 12456\quad 4 / 15326\quad 5 / 12634\quad 6 / 13524}
+\end{center}
+
+\smallskip
+{\small\color{quiet}This identifies a known version. To check all 120 rows use
+\href{https://github.com/ianmccul/erin-triples/blob/main/notes/pentagon/four-looks.md}{the six pentagons}.}
+\end{document}

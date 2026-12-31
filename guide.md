@@ -315,6 +315,11 @@ Wren's, and a rule for rotating the front three gives all eleven
 versions of the 120 rows. [Argument](notes/pentagon/five-or-ten.md) ·
 [Compare the rows](data/pairing-rotations.tsv) · [Checks](downloads/five-or-ten.zip)
 
+[Four back fours give the mark](pdf/four-looks.pdf). Colour a corner
+when its bell is in thirds. Four choices identify which of the eleven
+versions is in front of you. [Six pentagons](notes/pentagon/four-looks.md)
+give all 120 rows and explain which 60 agree.
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty
