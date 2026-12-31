@@ -1,0 +1,178 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Looking both ways at the two thirties}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/paired-thirties.md}{Details and checks}\hspace{1.5em}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}\color{ink}
+\newcommand{\banner}[2]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries #2\par}}
+\newcommand{\start}[1]{{\color{teal}\bfseries\texttt{#1}}}
+\newcommand{\aside}[1]{{\color{cool}\texttt{#1}}}
+\banner{THE PRECEDING SIX}{Looking both ways at the two thirties}
+In bobs-only Erin Triples suppose \row{1246375}, \row{4132675} and
+\row{1234675} are starts of sixes. \textbf{The first can bob to the
+second. Must it?} Look back from the other two.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\lab{THIS START} & \lab{FROM A PLAIN AT} & \lab{FROM A BOB AT}\\\midrule
+\row{4132675} & \row{1247356} & \start{1246375}\\
+\row{1234675} & \start{2417356} & \row{2416375}\\\bottomrule
+\end{tabular*}
+\end{center}
+
+The bottom right is another turn of \row{1246375}. Both ring the
+same six rows, since the last four bells agree. So the bottom line
+needs the plain. That rules out the plain above it, for the same
+reason. \key{The bob is forced.}
+
+\sub{Two circuits of five bobs}
+
+The \site{notes/pentagon/common-sixty.md}{22 lists} share sixty
+six starts. Under bobs these form twelve circuits of five, two for
+each ending \row{7g}. Suppose we keep the sixty, with complete
+freedom on the other 780 starts. Here are the two circuits
+ending \row{75}. Read down each bold column and back to the top.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\lab{STEP} & \lab{A COMMON} & \lab{A VARIABLE} & \lab{B COMMON} & \lab{B VARIABLE}\\\midrule
+0 & \start{1246375} & \aside{2346175} & \start{1423675} & \aside{4623175}\\
+1 & \start{4132675} & \aside{1632475} & \start{2164375} & \aside{1364275}\\
+2 & \start{3461275} & \aside{4261375} & \start{6231475} & \aside{2431675}\\
+3 & \start{6324175} & \aside{3124675} & \start{3642175} & \aside{6142375}\\
+4 & \start{2613475} & \aside{6413275} & \start{4316275} & \aside{3216475}\\\bottomrule
+\end{tabular*}
+\end{center}
+The blue columns are the \textbf{other} ten sixes ending \row{75}.
+For each choose a start by turning its front three \row{abc} to
+\row{bca} once, twice or not at all. These are the turns counted
+overleaf.
+
+\sub{Give each step two boxes}
+
+Take a bold start X and the next one Y. Among the ten chosen
+starts for the blue columns, all ending \row{75}, give a tick for
+each of the following matches.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[teal,thick] (0,0) rectangle (7.75,1.28);
+\draw[cool,thick] (8.15,0) rectangle (15.9,1.28);
+\node[teal,font=\sffamily\small\bfseries] at (3.875,.92) {WAY OUT OF X};
+\node at (3.875,.38) {Same bells in seconds and fourths as X};
+\node[cool,font=\sffamily\small\bfseries] at (12.025,.92) {WAY INTO Y};
+\node at (12.025,.38) {Same bells in thirds and fifths as Y};
+\end{tikzpicture}
+\end{center}
+A tick in either box forces the bob. Two ticks \textbf{in the
+same box} are impossible. For instance the proof above used the
+way into Y. To see both rules, look at the back four of each
+possible neighbour of \row{abcde7g}.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+& \lab{PLAIN} & \lab{BOB}\\\midrule
+Following start & \row{bgd7} & \row{bd7g}\\
+Preceding start & \row{7cge} & \row{ec7g}\\\bottomrule
+\end{tabular}
+\end{center}
+The common start and its competitor need the same two sixes.
+Only the common start can use the bob. So the other needs the
+plain. Two competitors would have to use it twice.
+
+\newpage
+\banner{BREAKING THE CIRCUITS}{Where can a plain go?}
+
+Each circuit needs \textbf{at least one step with both boxes empty}.
+Five forced bobs make a separate 30. Here is what happens when
+we mark the pairing \row{15 24 36} by the
+\site{notes/pentagon/two-thirties.md}{rule for tables 27 and 30}.
+In each blue column the turns are \row{1 2 2 1 1}. Fill in the
+boxes for either circuit.
+
+\begin{center}
+\begin{tikzpicture}[x=1.53cm,y=.68cm]
+\foreach \i in {0,1,2,3,4}{
+  \node at (1.54*\i,1.8) {\lab{STEP \i}};
+  \draw[teal] (1.54*\i-.51,.26) rectangle (1.54*\i+.51,1.2);
+  \draw[cool] (1.54*\i-.51,-.93) rectangle (1.54*\i+.51,.01);
+}
+\node[anchor=east,teal,font=\small\sffamily\bfseries] at (-.75,.73){OUT};
+\node[anchor=east,cool,font=\small\sffamily\bfseries] at (-.75,-.46){IN};
+\foreach \i in {1,2}{
+  \draw[teal,very thick,line cap=round,line join=round]
+    (1.54*\i-.17,.72)--(1.54*\i-.05,.46)--(1.54*\i+.19,1.02);
+}
+\foreach \i in {0,1,2}{
+  \draw[cool,very thick,line cap=round,line join=round]
+    (1.54*\i-.17,-.47)--(1.54*\i-.05,-.73)--(1.54*\i+.19,-.17);
+  \node at (1.54*\i,-1.52) {\textbf{Bob}};
+}
+\foreach \i in {3,4} \node[rust] at (1.54*\i,-1.52) {\textbf{Free}};
+\end{tikzpicture}
+\end{center}
+
+The missing tick in the top left explains why we needed to look
+backwards to settle the first bob. For A the first variable start
+is \row{3426175}, turning \row{2346175} once. The fourth is
+\row{1234675}, the competitor on the first page.
+
+\sub{What if a call is missing?}
+
+Take a true 5,039 from a six boundary, counting the initial row.
+If a plain or bob brings it round, close it. Otherwise the only
+possible link across the gap takes \row{abcdefg} to \row{caebfgd}.
+The bell in sixths changes, so at most \textbf{one} of the 120
+starts with 7 in sixths is at the gap.
+
+We can erase at most one tick. Losing the last call can help
+in one out box, losing the first incoming call in one in box.
+Thus steps 1 and 2 stay bobbed. At step 0 we might lose one
+incoming call. The \site{notes/pentagon/paired-thirties.md}{full argument}
+shows that only a gap after \row{1245367} can do it for A.
+Otherwise put a plain or the gap at step 3 or 4.
+
+\sub{Now allow all choices of the ten starts}
+
+Try all $3^{10}=59{,}049$ choices at each ending. Only \key{1,725}
+pass both tests for a peal. They have no clashing ticks and leave
+a way to break both circuits. For the one ending that could be
+at the gap in a 5,039, allowing one erasure gives 8,305 choices.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrr@{}}
+\lab{NECESSARY AT EACH ENDING} & \lab{AS USUAL} & \lab{AT A GAP}\\\midrule
+At least this many single turns & 2 & 1\\
+At least this many double turns & 2 & 1\\
+At most this many left unturned & 4 & 6\\
+Bobs among the ten common starts & 6 to 8 & 5 to 8\\\bottomrule
+\end{tabular}
+\end{center}
+
+With six endings, a peal keeping the common sixty would need
+\key{36 to 48 bobs} on those sixty starts. We could leave at most
+24 of the variable rows unturned. This is a necessary test only.
+The rest of the extent still has to fit.
+\end{document}

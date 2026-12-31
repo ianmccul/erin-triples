@@ -28,6 +28,8 @@ Recognising the twenty passages in the sixes and the calling.
 - [Keep just the sixty](common-sixty.md) · [One-page rule](../../pdf/common-sixty.pdf) · [Seven examples](../../data/common-blocks.tsv) · [Checks](../../downloads/common-sixty.zip)
 - [Which of the 22 lists is it?](five-questions.md) · [Print the key](../../pdf/five-questions.pdf) · [Offline checker](../../downloads/five-questions.zip)
 - [Name two bells and see where they are](repeat-starts.md) · [The six rules and the circle](../../pdf/repeat-starts.pdf) · [Checks](../../downloads/repeat-starts.zip)
+- [Two thirties for a marked bell](two-thirties.md) · [Why none of the 22 lists gives a peal or a 5,039](../../pdf/two-thirties.pdf) · [Checks](../../downloads/two-thirties.zip)
+- [Looking both ways](paired-thirties.md) · [A bob seen from behind](../../pdf/paired-thirties.pdf) · [Interactive page in the ZIP](../../downloads/two-thirties.zip)
 - [How close is a 5,039 to a round 5,002?](decision-sets.md) · [PDF](../../pdf/decision-sets.pdf) · [ZIP](../../downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](pentagon-census.md)
 - [How many singles break all twenty passages?](pentagon-cuts.md)

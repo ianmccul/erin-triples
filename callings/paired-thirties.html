@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Looking both ways · Erin Triples</title>
+<style>
+:root{--ink:#153343;--sea:#00695d;--mist:#e2f2eb;--line:#cbd8d5;--muted:#455e68;--brick:#983d1a;--sand:#fbeadb;--page:#f8f9f6;--blue:#244d82;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:1rem/1.45 system-ui,sans-serif;border-top:6px solid var(--sea)}
+main{max-width:72rem;margin:auto;padding:1.6rem 1.3rem 2.4rem}
+small{color:var(--sea);font-size:.74rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+h1,h2{font:700 1.55rem/1.12 Georgia,serif;letter-spacing:-.018em;margin:.4rem 0}
+h1{font-size:clamp(2.1rem,5vw,3rem);margin:.15rem 0 .5rem}
+p{margin:.4rem 0;max-width:52rem}
+code,td:not(:last-child),.word,#proof td:nth-child(n+2){font:1rem/1.45 ui-monospace,Consolas,monospace;white-space:nowrap;letter-spacing:.01em}
+b{font-weight:700}
+button{cursor:pointer;color:inherit;background:white;border:1px solid #a3b6b5;border-radius:.35rem;font:inherit;padding:.4rem .75rem}
+button:hover{border-color:var(--sea);background:var(--mist)}
+button:focus-visible,summary:focus-visible{outline:3px solid #285fa8;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:1.1rem 0 .9rem;font-size:.89rem}
+nav button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav b{margin-right:.35rem}
+#answer{border-left:4px solid var(--sea);background:var(--mist);padding:.75rem 1rem}
+#answer b{display:block;font-size:1.04rem}
+#answer.needs{background:#e5edf9;border-color:var(--blue)}
+#answer.fails{background:var(--sand);border-color:var(--brick)}
+#help{font-size:.95rem;margin:.9rem 0 .7rem}
+#circuits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+section,article{background:white;border:1px solid var(--line);border-radius:.65rem;padding:.85rem 1rem}
+section h2{margin-top:0;display:flex;align-items:center;justify-content:space-between}
+.word{color:var(--sea);font-size:1.25rem;letter-spacing:.11em}
+table{width:100%;border-collapse:collapse;text-align:center}
+th{font-size:.82rem;color:var(--muted);font-weight:650;padding:.35rem 0}
+td{border-top:1px solid var(--line);padding:.32rem 0}
+td:first-child,th:first-child{text-align:left}
+.step,.turn{padding:.2rem .38rem;min-width:2.1rem;font-weight:700}
+.turn{border-color:#85aaa2;color:var(--sea)}
+.step{border-color:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.step[aria-pressed=true]{background:var(--blue);color:white;text-decoration:none}
+tr.current{background:#edf3fb}
+.way{width:9%}
+td.tick,td.conflict{font-weight:800;font-family:system-ui,sans-serif;letter-spacing:-.08em}
+.good,.tick{color:var(--sea)}
+.danger,.conflict{color:var(--brick)}
+.conflict{background:var(--sand)}
+td:last-child{font-size:.87rem;font-weight:650}
+.summary{font-size:.91rem;margin-top:.65rem;margin-bottom:0}
+#proof{margin-top:1rem;display:grid;grid-template-columns:1.05fr 1fr;align-items:start;gap:1rem}
+#proof h2{margin:0 0 .55rem}
+#proof p,#proof td:first-child{font:normal .93rem/1.5 system-ui,sans-serif;white-space:normal}
+#proof table{margin:.3rem 0 .5rem}
+#proof th{padding:.2rem 0}
+#proof td:nth-child(n+2){padding:.22rem 0}
+#proof .common td{font-weight:700}
+#proof .common td:first-child{color:var(--blue)}
+footer{font-size:.92rem;color:var(--muted);margin:.9rem 0}
+footer p{max-width:60rem}
+summary{font-weight:650;color:var(--sea);cursor:pointer;margin:.8rem 0}
+details p{max-width:48rem}
+@media(max-width:60rem){#circuits,#proof{grid-template-columns:1fr}main{max-width:41rem}#proof{gap:.3rem}}
+@media(max-width:31rem){
+  main{padding:1rem .6rem}section,article{padding:.7rem .45rem}
+  nav{gap:.3rem}nav button{padding:.35rem .45rem}
+  th{font-size:.74rem}td:not(:last-child),#proof td:nth-child(n+2){font-size:clamp(.75rem,3.75vw,.94rem);letter-spacing:0}
+  .step,.turn{min-width:1.85rem;padding:.3rem .15rem}
+  td:last-child,#proof td:first-child{font-size:.78rem}
+  #proof h2{font-size:1.3rem}#proof h2 code{font-size:.95rem}
+  #proof td:first-child{width:24%}
+  .way{width:8.5%}
+}
+@media print{
+ html{font-size:13px}body{background:white;border:0;font-size:10pt}main{max-width:none;padding:0}nav,#help,details,small{display:none}h1{font-size:22pt}h2{font-size:15pt}
+ #circuits,#proof{display:block}section,#proof{margin:.45rem 0;break-inside:avoid;padding:.4rem .65rem}
+ th,td,.turn,.step{padding:.08rem 0}button{border:0;text-decoration:none!important;background:white!important;color:inherit!important}
+ #proof h2{margin-bottom:.2rem}#proof p,footer p{margin:.15rem 0}#proof td:nth-child(n+2){padding:.05rem 0}
+ #proof td:first-child{font-size:10pt}#answer{padding:.3rem .6rem;margin:.35rem 0}
+}
+</style>
+<main>
+<header>
+<small>Erin Triples &nbsp; / &nbsp; Twenty starts ending in 75</small>
+<h1>Looking both ways</h1>
+<p>Can we keep these twenty even six starts without forcing a separate 30? A bob takes each common start to the next one down, and the last back to the top. Each circuit needs a way out.</p>
+</header>
+<noscript>Enable JavaScript to turn the rows and try the test offline.</noscript>
+<nav id="examples" aria-label="Examples"><b>Try</b></nav>
+<div id="answer" role="status"></div>
+<p id="help">Press a <b>turn</b> to move the front three from <code>abc</code> to <code>bca</code>, then <code>cab</code>, then back. Press a <b>step</b> to see the competing starts below. One tick in either box forces a bob. Two in one box clash.</p>
+<div id="circuits"></div>
+<article id="proof" aria-labelledby="stepTitle" aria-live="polite">
+<div><h2 id="stepTitle"></h2><div id="reason"></div></div>
+<div><table>
+<thead><tr><th scope="col">Direction</th><th scope="col">Start</th><th scope="col">Plain</th><th scope="col">Bob</th></tr></thead>
+<tbody id="joins"></tbody></table>
+<p>For <b>out</b>, read the two possible next starts. For <b>in</b>, read where each start could have come from. In each group compare the back four.</p>
+</div>
+</article>
+<footer>
+<p>Only the joins touching these twenty starts have been tested. Passing here leaves the rest of the 5,040 to settle. Of the 59,049 choices, <b>1,725</b> pass for a peal. Allowing one missing call for a true 5,039 brings that to <b>8,305</b>.</p>
+<details><summary>Why the ticks work, and what the gap can change</summary>
+<p>Even starts with the same back four ring the same six rows. We can use just one of the three turns. For a common start X and its bob destination Y, another start ending in 75 with the same bells in seconds and fourths as X would bob to a wrong turn of Y. It must go plain. Then X cannot go plain because that would use the same six. Give X an out tick.</p>
+<p>Looking backwards, a start with the same bells in thirds and fifths as Y would have to take a plain into it. A bob would require a wrong turn of X. Give Y an in tick. Two competitors in the same box both need the same six.</p>
+<p>For an open 5,039 with 5,040 distinct rows, including the initial row, a missing call can excuse at most one tick in the twelve circuits for the six possible endings. The missing join changes the bell in sixths, so at most one end of that join can be among the starts with 7 there. A missing incoming call can excuse an in tick, and a missing outgoing call can excuse an out tick.</p>
+<p>To count the least number of erasures needed here, erase the second tick in every double box. Then find the step in each circuit with fewest ticks and erase those. This gives the test every possible advantage. A possible erasure here may still be impossible elsewhere.</p>
+</details>
+</footer>
+</main>
+<script>
+"use strict";
+const common = ["1246375","4132675","3461275","6324175","2613475","1423675","2164375","6231475","3642175","4316275"];
+const reference = ["2346175","1632475","4261375","3124675","6413275","4623175","1364275","2431675","6142375","3216475"];
+const next = i => i%5===4 ? i-4 : i+1;
+const label = i => (i<5?"A":"B")+(i%5);
+const rotate = (r,n) => r.slice(n,3)+r.slice(0,n)+r.slice(3);
+const call = (r,order) => Array.from(order,j=>r[j]).join("");
+const forward = r => [call(r,"2041635"),call(r,"2041356")];
+const backward = r => [call(r,"1305264"),call(r,"1304256")];
+function test(word) {
+  const rows=reference.map((r,i)=>rotate(r,Number(word[i])));
+  let extra=0, forced=0;
+  const boxes=common.map((x,i)=>{
+    const y=common[next(i)];
+    const out=rows.filter(r=>r[1]===x[1] && r[3]===x[3]);
+    const into=rows.filter(r=>r[2]===y[2] && r[4]===y[4]);
+    const cost=Number(out.length>0)+Number(into.length>0);
+    extra+=out.length+into.length-cost;
+    forced+=Number(cost>0);
+    return {out,into,cost};
+  });
+  const least=[0,5].map(j=>Math.min(...boxes.slice(j,j+5).map(b=>b.cost)));
+  return {rows,boxes,extra,forced,least,need:extra+least[0]+least[1]};
+}
+const examples=[
+ ["Pair 15 24 36","1221112211",0],["Bell 5","2222222222",0],["No turns","0000000000",0],
+ ["Table 31","0222102221",3],["One closed 30","1221122222",5],["A clash","0221112211",7]
+];
+const $=id=>document.getElementById(id);
+const code=r=>"<code>"+r+"</code>";
+let word=examples[0][1], selected=0;
+function loadExample(digits,i) { word=digits; selected=i; render(); }
+for (const [name,digits,i] of examples) {
+  const el=document.createElement("button");
+  el.textContent=name; el.onclick=()=>loadExample(digits,i); $("examples").append(el);
+}
+for (const k of [0,1]) {
+  const letter="AB"[k];
+  const panel=document.createElement("section");
+  panel.setAttribute("aria-label","Circuit "+letter);
+  panel.innerHTML='<h2>Circuit '+letter+'<span class="word" id="digits'+k+'"></span></h2>'+
+    '<table><thead><tr><th scope="col">Step</th><th scope="col">Common</th><th scope="col">Turn</th><th scope="col">Variable</th>'+
+    '<th scope="col" class="way">Out</th><th scope="col" class="way">In</th><th scope="col">Call</th></tr></thead><tbody></tbody></table>'+
+    '<p class="summary" id="summary'+k+'"></p>';
+  $("circuits").append(panel);
+  for (let i=5*k;i<5*k+5;i++) {
+    const row=panel.querySelector("tbody").insertRow();
+    row.id="row"+i;
+    row.innerHTML='<td><button class="step" aria-controls="proof">'+label(i)+'</button></td><td>'+common[i]+'</td>'+
+      '<td><button class="turn"></button></td><td></td><td></td><td></td><td></td>';
+    row.querySelector(".step").onclick=()=>{ selected=i; render(); };
+    row.querySelector(".turn").onclick=()=>{
+      word=word.slice(0,i)+((Number(word[i])+1)%3)+word.slice(i+1);
+      selected=i; render();
+    };
+  }
+}
+function explain(result) {
+  const i=selected, x=common[i], y=common[next(i)], z=result.boxes[i];
+  $("stepTitle").innerHTML="Step "+label(i)+" &nbsp; "+code(x)+" → "+code(y);
+  let why="", joins="";
+  for (const [name,r,others,fn] of [["Out",x,z.out,forward],["In",y,z.into,backward]]) {
+    const outgoing=name==="Out";
+    const desc=outgoing?"after "+code(x):"before "+code(y);
+    if (!others.length) {
+      why+="<p><b>"+name+"</b> &nbsp; No competition here for the plain "+desc+".</p>";
+    } else {
+      const ids=others.map(t=>label(result.rows.indexOf(t))+" "+code(t)).join(" and ");
+      const first=others.length===1;
+      const verb=outgoing?(first?" must go plain":" must both go plain"):(first?" needs a plain into it":" both need a plain into them");
+      why+="<p><b>"+name+"</b> &nbsp; "+ids+verb+". "+
+        (first?"A plain "+desc+" would use the same six, ending in "+code(fn(r)[0].slice(3))+".":"They would use the same six twice.")+"</p>";
+    }
+    for (const t of [r,...others]) {
+      const [p,b]=fn(t);
+      const title=t===r?name:name+" · "+label(result.rows.indexOf(t));
+      joins+='<tr class="'+(t===r?"common":"")+'"><td>'+title+'</td><td>'+t+'</td><td>'+p+'</td><td>'+b+'</td></tr>';
+    }
+  }
+  $("joins").innerHTML=joins;
+  const message=z.out.length>1||z.into.length>1?"A clash unless a call is missing.":z.cost===2?"Two reasons for this bob. Erasing one tick still leaves it compulsory.":z.cost===1?"One reason for this bob. A missing call might remove it.":"A possible place to break the circuit. Neither direction forces this bob.";
+  $("reason").innerHTML=why+"<p><b>"+message+"</b></p>";
+}
+function render() {
+  const result=test(word);
+  $("examples").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",word===examples[i][1]));
+  for (let i=0;i<10;i++) {
+    const tr=$("row"+i), tc=tr.cells, z=result.boxes[i];
+    tr.classList.toggle("current",i===selected);
+    tr.querySelector(".step").setAttribute("aria-pressed",i===selected);
+    const turn=tr.querySelector(".turn");
+    turn.textContent=word[i];
+    turn.title="Turn "+label(i)+" from "+reference[i]+" · now "+word[i]+"/2";
+    turn.setAttribute("aria-label",turn.title);
+    tc[3].textContent=result.rows[i];
+    [z.out,z.into].forEach((list,n)=>{
+      const cell=tc[4+n];
+      cell.textContent=["·","✓","✓✓"][list.length];
+      cell.className=["","tick","conflict"][list.length];
+      cell.title=list.length?list.join(", "):"No competitor";
+      cell.setAttribute("aria-label",list.length+" ticks. "+cell.title);
+    });
+    const clash=z.out.length>1||z.into.length>1;
+    tc[6].textContent=clash?"Clash":z.cost?"Bob":"Free";
+    tc[6].className=clash?"danger":z.cost?"":"good";
+  }
+  for (const k of [0,1]) {
+    $("digits"+k).textContent=word.slice(5*k,5*k+5);
+    const boxes=result.boxes.slice(5*k,5*k+5);
+    const free=boxes.flatMap((b,i)=>b.cost?[]:[label(5*k+i)]);
+    const conflicts=boxes.filter(b=>b.out.length>1||b.into.length>1).length;
+    $("summary"+k).textContent=(conflicts?conflicts+(conflicts===1?" step clashes. ":" steps clash. "):"")+
+      (free.length?"Possible break at "+free.join(", ")+".":"No free step. All five bobs would close a 30.");
+  }
+  const a=$("answer");
+  a.className=result.need>1?"fails":result.need?"needs":"";
+  const title=result.need>1?"Ruled out even for an open 5,039":result.need?"Needs the gap in a 5,039":"Passes this local test for a peal";
+  const detail=result.need?(result.extra?(result.extra===1?"Resolving the clash needs one erasure. ":"Resolving the clashes needs "+result.extra+" erasures. "):"")+
+    (result.least[0]+result.least[1]?"Opening the circuits needs "+(result.least[0]+result.least[1])+(result.extra?" more":"")+
+      (result.least[0]+result.least[1]===1?" erasure.":" erasures."):""):
+    result.forced+" of these ten bobs are forced. Both circuits have room for a plain.";
+  a.innerHTML="<b>"+title+"</b>"+detail;
+  explain(result);
+}
+render();
+</script>
+</html>

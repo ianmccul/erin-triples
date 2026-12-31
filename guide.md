@@ -397,6 +397,14 @@ The other 720 starts need have no symmetry.
 [Proof and circle test](notes/pentagon/repeat-starts.md) ·
 [Checks](downloads/repeat-starts.zip)
 
+[Two thirties for a marked bell](pdf/two-thirties.pdf). Twenty
+starts force two separate blocks of 30. A missing call can free
+only one of them. [All 22 lists](notes/pentagon/two-thirties.md)
+are impossible in a bobs-only peal or a true 5,039, even with
+the other 720 starts free. [Look both ways](pdf/paired-thirties.pdf)
+to see a bob forced by the preceding six.
+[Checks and interactive page](downloads/two-thirties.zip)
+
 [Ten of Saddleton’s groups](pdf/back-three.pdf) give a quick way to
 count fully bobbed Q-sets. At a bob look for 5 and 7 together in
 the back three, in Wren’s names. In the 393 each of the thirty

@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=18mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,zi4}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{cool}{HTML}{335884}
+\definecolor{quiet}{HTML}{445B67}
+\definecolor{rust}{HTML}{A34420}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={Two thirties for a marked bell}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\site}[1]{\href{https://github.com/ianmccul/erin-triples/blob/main/#1}}
+\fancyfoot[L]{\color{quiet}\sffamily\small Erin Triples\enspace /\enspace Wren's pentagon}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\site{notes/pentagon/two-thirties.md}{Details and checks}\hspace{1.5em}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{quiet}#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+\begin{document}\color{ink}
+\newcommand{\banner}[2]{\lab{ERIN TRIPLES\enspace /\enspace PLAINS AND BOBS}\hfill\lab{#1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries #2\par}}
+\newcommand{\start}[1]{{\color{teal}\bfseries\texttt{#1}}}
+\newcommand{\aside}[1]{{\color{cool}\texttt{#1}}}
+\banner{A PROOF BY HAND}{Two thirties for a marked bell}
+
+\textbf{Mark the 5th in Wren's pentagon.} Of the 840 six starts,
+the twenty ending in \row{75} are enough to stop a bobs-only peal. They even
+stop a true 5,039 starting at a six boundary, counting the first
+row as one of the 5,040. The other 820 starts can be anything.
+
+\sub{Three starts settle a call}
+Suppose \start{1246375}, \start{4132675} and \aside{4236175} are
+starts. Here is what the first and third can lead to.
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.77\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\lab{SIX START}&\lab{PLAIN}&\lab{BOB}\\\midrule
+\start{1246375}&\row{4132567}&\start{4132675}\\
+\aside{4236175}&\aside{3412567}&\row{3412675}\\\bottomrule
+\end{tabular*}\end{center}
+A bob from \aside{4236175} gives \row{3412675}, a wrong turn of
+\start{4132675}. These two starts give the very same six rows.
+So \aside{4236175} must go plain to \aside{3412567}.
+Now a plain from \start{1246375} would give \row{4132567}, a wrong
+turn of that. Hence \key{a bob from \row{1246375}}.
+
+\sub{Read down each of the two bold columns}
+Call a bob at each start in bold. It takes us to the next in its
+column, coming back to the top after the fifth. In each line the
+start beside it plays exactly the part of \aside{4236175} above.
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}ll@{\hskip 13mm}ll@{}}
+\lab{FIRST 30}&\lab{BESIDE IT}&\lab{SECOND 30}&\lab{BESIDE IT}\\\midrule
+\start{1246375}&\aside{4236175}&\start{1423675}&\aside{2463175}\\
+\start{4132675}&\aside{3162475}&\start{2164375}&\aside{6134275}\\
+\start{3461275}&\aside{6421375}&\start{6231475}&\aside{3241675}\\
+\start{6324175}&\aside{2314675}&\start{3642175}&\aside{4612375}\\
+\start{2613475}&\aside{1643275}&\start{4316275}&\aside{1326475}\\\bottomrule
+\end{tabular*}\end{center}
+To check every line at once, write the bold start as \row{abcde75}.
+The one beside it is \row{cbeda75}. A bob from the first gives
+\row{caebd75}, the next bold start. A bob from the second gives
+\row{ecabd75}, a wrong turn of it. The two plains give \row{caeb5d7}
+and \row{ecab5d7}, again two turns of the same six.
+
+\key{Each column of five bobs closes a separate block of 30.}
+In a 5,039 the last six has no call. This can spoil the argument
+in one line at most. The other 30 still closes on itself.
+
+\sub{Where did the twenty starts come from?}
+Take each even row \row{abcde75} whose pairs \row{ac bd e5}
+give one of Wren's five pairings.
+\begin{center}
+\row{15 24 36}\quad\row{16 25 34}\quad\row{14 23 56}\quad
+\row{12 35 46}\quad\row{13 26 45}
+\end{center}
+These are the rows ending in \row{75} in the
+\site{data/pairing-rotations.tsv}{column headed Five}.
+The \site{pdf/common-sixty.pdf}{marked-bell rule} turns the front
+three twice, to \row{cabde75}, since the marked 5th at the back
+cannot be first or fifth. Renaming gives the proof for any marked bell.
+\newpage
+\banner{THE OTHER RULES}{Can any of the 22 lists give a peal?}
+
+The \site{pdf/common-sixty.pdf}{22 lists} each give 120 starts with
+the 7th in sixths. All work in separate round blocks. \key{None can
+give a single 5,040, or even an open 5,039.} We need no assumption
+on the count table, the other 720 starts or the symmetry of the calls.
+
+\sub{Twelve chances to come round too soon}
+The sixty starts where the lists agree fall into twelve columns of
+five, like the two in bold overleaf. Each would ring a 30 with bobs.
+For \row{abcde7g} either \row{cbeda7g} or \row{ebadc7g} beside it
+will force the bob by the same argument. On the sixty variable rows
+these two alternatives are exactly the choices with two turns or
+none. A single turn is the one which gives neither.
+
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\lab{RULE ON THE VARIABLE ROWS}&\lab{LISTS}&\lab{SINGLE TURNS}&\lab{30s FORCED HERE}\\\midrule
+Leave alone & 1 & 0 & 12\\
+Mark a bell & 6 & 20 & 2\\
+Mark a pairing, table 32 & 5 & 0 & 12\\
+Mark a pairing, table 31 & 5 & 12 & 0\\
+Mark a pairing, tables 27 and 30 & 5 & 36 & 0\\\bottomrule
+\end{tabular*}\end{center}
+
+The first twelve lists therefore go out by hand. More generally, to
+keep the sixty common starts in a peal, we would have to turn at
+least twelve of the other sixty rows once. In a 5,039 at least
+eleven would have to turn once, since the gap can help in just one
+column. \site{pdf/paired-thirties.pdf}{Looking backwards} gives the same
+bounds for double turns.
+
+The table numbers identify the rules. We allow any table in the checks.
+
+\sub{Which starts can follow which?}
+From \row{abcdefg} we can go to \row{caebgdf} or \row{caebdfg}.
+The \site{notes/overview/open-extent.md\#recovering-the-first-four-bells}{argument by place weights}
+leaves only \row{caebfgd} as a possible third link at the gap.
+Allow at most one such link. Select one start at each back four,
+give every selected start a way in and a way out, and rule out five
+successive bobs bringing up the same start.
+
+\textbf{Table 31 rule.} Four of the five bobs in each column are
+already forced in a closed block. For the check with a gap, specify
+just the first two bells of the row after it. Up to renaming these
+are \row{12}, \row{13}, \row{15}, \row{17} or \row{71}. Even allowing
+extra gaps with those same first two bells, forced choices alone
+give a contradiction in all five cases.
+
+\textbf{Tables 27 and 30 rule.} Take the first bold column overleaf.
+To break it we need a plain at \row{6324175} or \row{2613475}, or
+a gap after one of those sixes or the six starting \row{1245367}.
+Renaming gives the same test in each column. Choosing one of two
+plains in every column gives $2^{12}$ cases, just 368 after renaming.
+A gap in place of one choice gives $3\times2^{11}$ more.
+A computer check excludes all 6,512 cases.
+
+\smallskip\lab{CHECK IT}\quad
+\site{notes/pentagon/two-thirties.md}{Proof and details}\enspace $\cdot$\enspace
+\site{downloads/two-thirties.zip}{Programs and results}
+\end{document}

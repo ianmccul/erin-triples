@@ -27,3 +27,9 @@ check the remaining sixes.
 [Name two bells and see where they are](../notes/pentagon/repeat-starts.md#reproduction)
 uses [repeat_starts.cpp](repeat_starts.cpp), including the same solver
 with its main program switched off.
+
+[Two thirties for a marked bell](../notes/pentagon/two-thirties.md#repeat-the-checks)
+uses [solve_lrat.cpp](solve_lrat.cpp) with the CaDiCaL library to
+generate proofs. [check_lrat.cpp](check_lrat.cpp) reads a proof
+as it is produced and checks it independently. Build instructions
+are in the [download](../downloads/two-thirties.zip).

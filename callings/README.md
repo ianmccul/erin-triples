@@ -14,6 +14,12 @@ Unpack the [offline key](../downloads/five-questions.zip) and open
 four or five sixes or compare all 120 starts with 7 in sixths.
 The file `five-questions.in` is the template for the page.
 
+[Looking both ways](../notes/pentagon/paired-thirties.md) tests twenty
+starts ending in `75`. Open [paired-thirties.html](paired-thirties.html) from
+the [ZIP](../downloads/two-thirties.zip) to try a different turn
+of any front three and see which bobs it forces. Choose a step to
+read the preceding and following starts.
+
 The other files are plain text except the [HTML grid](5002-393-complib.html)
 for entering the 393. For a tab-separated grid, look for the same
 stem in [the tables](../data/README.md).

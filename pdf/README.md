@@ -29,6 +29,8 @@ are in LaTeX. Some notes also have [downloads with checks](../downloads/README.m
 - [Draw any part of Wren’s pentagon](ten-lines.pdf) · [Note](../notes/pentagon/ten-lines.md)
 - [Which of the 22 lists is it?](five-questions.pdf) · [Using the key](../notes/pentagon/five-questions.md)
 - [Name two bells and see where they are](repeat-starts.pdf) · [Why 22 is the limit with any symmetry of the 120](../notes/pentagon/repeat-starts.md)
+- [Two thirties for a marked bell](two-thirties.pdf) · [Why the 22 lists fail for a peal or a 5,039](../notes/pentagon/two-thirties.md)
+- [Looking both ways](paired-thirties.pdf) · [How to see a bob from behind](../notes/pentagon/paired-thirties.md)
 - [Pick the ten exits by eye](ten-exits.pdf) · [Five drawings force the ten exits](../notes/pentagon/ten-lines.md#five-drawings-force-the-ten-exits)
 - [Eight drawings for 4,156,428 callings](open-symmetries.pdf) · [Which 5,039s have at least three symmetries?](../notes/pentagon/open-symmetries.md)
 - [The twenty passages in 5,039 of Erin Triples](twenty-open.pdf) · [Note](../notes/pentagon/twenty-open.md)

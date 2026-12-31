@@ -21,6 +21,11 @@ round blocks of whole sixes, with plains and bobs only. There is
 no missing join. They are examples of lists of six starts, and
 give no new peal in one block.
 
+In fact [none of these 22 lists](two-thirties.md) can occur in
+a bobs-only peal or a true 5,039. For a marked bell just twenty
+of the 120 starts force two separate 30s. [Looking both ways](paired-thirties.md)
+also gives restrictions on any further list that could give a peal.
+
 ## Three ways to get exactly 22
 
 1. Keep the 60 common starts. On the

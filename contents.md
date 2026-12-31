@@ -77,6 +77,8 @@ The PDF is the short printable version. A ZIP includes the checks.
 - [Keep just the sixty](notes/pentagon/common-sixty.md) · [One-page rule](pdf/common-sixty.pdf) · [Seven examples](data/common-blocks.tsv) · [Checks](downloads/common-sixty.zip)
 - [Which of the 22 lists is it?](notes/pentagon/five-questions.md) · [Print the key](pdf/five-questions.pdf) · [Offline checker](downloads/five-questions.zip)
 - [Name two bells and see where they are](notes/pentagon/repeat-starts.md) · [The six rules and the circle](pdf/repeat-starts.pdf) · [Checks](downloads/repeat-starts.zip)
+- [Two thirties for a marked bell](notes/pentagon/two-thirties.md) · [Why none of the 22 lists gives a peal or a 5,039](pdf/two-thirties.pdf) · [Checks](downloads/two-thirties.zip)
+- [Looking both ways](notes/pentagon/paired-thirties.md) · [A bob seen from behind](pdf/paired-thirties.pdf) · [Interactive page in the ZIP](downloads/two-thirties.zip)
 - [How close is a 5,039 to a round 5,002?](notes/pentagon/decision-sets.md) · [PDF](pdf/decision-sets.pdf) · [ZIP](downloads/decision-sets.zip)
 - [Where does Wren’s pentagon turn up on Complib?](notes/pentagon/pentagon-census.md)
 - [How many singles break all twenty passages?](notes/pentagon/pentagon-cuts.md)

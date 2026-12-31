@@ -19,6 +19,9 @@ It would need a new count table, by the
 And it would have to change under every nonidentity renaming,
 even if we look only at its 120 rows.
 
+[None of the 22](two-thirties.md) can occur in a true 5,039 or
+a bobs-only peal, even if we vary all the other 720 starts.
+
 ## A rule for two named bells
 
 Take a [reference row](../../data/pairing-rotations.tsv)
