@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve rotations of Erin Triples</title>
+<style>
+:root{--ink:#142f43;--body:#243e4c;--teal:#00675f;--gold:#924521;--wash:#e6f3ef;--rule:#c8d7d5;--dim:#46616e;--paper:#fffefa}
+*{box-sizing:border-box}
+body{background:#f4f6f3;color:var(--body);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:25px clamp(12px,3vw,36px) 48px}
+header{display:flex;justify-content:space-between;color:var(--teal);font-weight:760;font-size:.78rem;letter-spacing:.105em;border-bottom:2px solid;padding:3px 0 10px;gap:.5em;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;color:var(--ink);line-height:1.1}
+h1{font-size:clamp(2rem,5vw,3.15rem);letter-spacing:-.033em;margin:20px 0 12px}
+h2{font-size:1.65rem;letter-spacing:-.014em}
+h3{color:var(--ink);font-size:1.02rem}
+.lead{max-width:52em;font-family:Georgia,serif;font-size:1.21rem;color:var(--teal)}
+code,.mono,textarea{font: .94em/1.6 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;overflow-wrap:anywhere}
+code{color:var(--ink)}
+button,select{font:inherit;min-width:0;max-width:100%;cursor:pointer;padding:6px 11px;color:var(--ink);background:white;border:1px solid #93adae;border-radius:5px}
+button:focus-visible,select:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid #ba601e;outline-offset:3px}
+button:hover:not([aria-pressed=true]){background:#edf6f4;border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:white;border-radius:8px;margin-top:21px;font-variant-numeric:tabular-nums;gap:0}
+.metric{padding:13px clamp(9px,2.4vw,26px) 15px}
+.metric b{display:block;color:white;font: bold 1.9rem/1.15 Georgia,serif}
+.metric span{color:#d3e6e4;font-size:.82rem}
+.card{margin-top:16px;background:var(--paper);border:1px solid var(--rule);padding:clamp(13px,2vw,24px);border-radius:9px}
+.shell{display:grid;grid-template-columns:minmax(270px, .91fr) minmax(350px,1.2fr);gap:16px}
+.shell>*{min-width:0}
+svg{width:100%;max-width:338px;display:block;margin:9px auto 0}
+.link{stroke:var(--ink);stroke-width:2;fill:none}
+svg circle{stroke-width:1.3;fill:white;stroke:var(--rule)}
+svg .edge circle{stroke:var(--teal);fill:var(--wash)}
+svg .vertex circle{stroke:var(--gold);fill:#fff0e2}
+svg text{font-size:15px;font-weight:700;fill:var(--teal);pointer-events:none;text-anchor:middle;dominant-baseline:central}
+svg .vertex text{fill:var(--gold)}
+g[role=button]{cursor:pointer}
+g[role=button].on circle,g[role=button]:hover circle{fill:var(--ink);stroke:var(--ink)}
+g[role=button].on text,g[role=button]:hover text{fill:white}
+.small{font-size:.89rem;color:var(--dim)}
+.hint{padding-top:11px}
+.b{color:var(--gold);font-weight:700}
+.g{color:var(--teal);font-weight:700}
+.choice{margin-top:12px;display:grid;gap:4px}
+.choice button,.option{display:flex;align-items:center;gap:1em;text-align:left;font-size:.92rem;padding:6px 10px;font-variant-numeric:tabular-nums}
+.choice b{font-size:.84rem;min-width:1.7em}
+.choice .choiceInfo{margin-left:auto;font-size:.8rem}
+.choice .choiceInfo::before{content:""}
+#vertices button[aria-pressed=true],#versions button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.blockline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.blockline h3,.blockline h2{margin-right:auto}
+#versions{display:flex;gap:5px;font-size:.86rem}
+#version{padding-top:9px}
+#reading{min-height:3em;font-size:.88rem;margin-top:10px}
+#totals{display:flex;gap:.45rem;flex-wrap:wrap;margin:13px 0 9px;font-variant-numeric:tabular-nums}
+#totals span{padding:4px 9px;background:var(--wash);color:var(--teal);border-radius:3px;font-size:.93rem}
+#focus{margin-top:14px;background:#f0f5f3;padding:11px 13px;color:var(--ink);border-left:3px solid var(--teal)}
+#status{color:var(--teal);font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:13px}
+td,th{vertical-align:top;text-align:left;border-bottom:1px solid var(--rule);padding:7px 10px 7px 0}
+th{font-size:.78rem;color:var(--dim)}
+td:last-child{width:54%;padding-right:0}
+td code.call{font-weight:620;letter-spacing:.015em}
+td:nth-child(3){font-variant-numeric:tabular-nums}
+textarea{background:white;width:100%;resize:vertical;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:10px}
+summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details p{margin-top:9px}
+#rotations{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.98rem}
+details+details{margin-top:12px}
+footer{font-size:.82rem;color:var(--dim);margin-top:20px}
+@media(max-width:780px){.shell{grid-template-columns:1fr}.shell .card:first-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.9em}.shell .card:first-child h2{grid-column:1/-1}svg{margin:0 auto}.shell .card:first-child .small{font-size:.94rem}}
+@media(max-width:540px){.metric b{font-size:1.45rem}.metric span{font-size:.77rem}.metric{padding:10px 8px}.shell .card:first-child{display:block}svg{max-width:234px}.choice .choiceInfo{display:none}h2{font-size:1.37rem}.lead{font-size:1.11rem}table{font-size:.9rem;table-layout:fixed}table th:nth-child(1){width:23%}table th:nth-child(2){width:29%}table th:nth-child(3){width:17%}td,th{padding-right:4px}#calls tr{display:grid;grid-template-columns:1fr 1.3fr .8fr .8fr;align-items:center}#calls td:last-child{grid-column:1/-1;width:100%;padding-top:0}#calls td:not(:last-child){border:0}#calls th:last-child{display:none}#calls th{width:auto}header{font-size:.68rem}.blockline button{font-size:.87rem}}
+@media(max-width:375px){#metrics{grid-template-columns:repeat(2,1fr)}main{padding:12px 9px 35px}#calls{font-size:.82rem}.card{padding:12px}.metric b{display:inline;font-size:1.18rem}.metric span{margin-left:5px}#calls th{font-size:.69rem}}
+@media print{body{background:white}.shell,details,footer,button,select,label,#metrics{display:none}.card{border:0;padding:0}main{padding:0}tr{break-inside:avoid}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+<main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#starts">← All examples</a><span><a href="pdf/tetrahedron.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#starts">Notes</a></span></div>
+<header><span>ERIN TRIPLES &nbsp; / &nbsp; PLAINS AND BOBS</span><span>BLOCKS OF THE EXTENT</span></header>
+<h1>Twelve rotations of Erin</h1>
+<p class="lead">Choose how to ring 180 changes at each edge of a tetrahedron and 486 at each corner. Every choice covers all 5,040 rows in separate round blocks.</p>
+<div id="metrics" aria-live="polite">
+<div class="metric"><b id="nRows">·</b><span>distinct rows</span></div>
+<div class="metric"><b id="nBlocks">·</b><span>blocks</span></div>
+<div class="metric"><b id="nBobs">·</b><span>bobs</span></div>
+<div class="metric"><b id="pattern">·</b><span>division</span></div>
+</div>
+<div class="shell">
+<section class="card">
+<h2>Where the rows go</h2>
+<svg id="diagram" viewBox="0 0 324 292" role="group" aria-label="Choose a corner or an edge to see its blocks"></svg>
+<div>
+<p>Each <span class="g">number</span> names a bell on an edge. Each <span class="b">letter</span> names a corner. Rotating the tetrahedron renames the bells, with 7 fixed.</p>
+<p class="small hint">Select an edge or corner to see its blocks below. Twenty other blocks stay fixed, including the four 252s.</p>
+</div>
+</section>
+<section class="card">
+<h2>All 20 symmetric divisions</h2>
+<p class="small hint">The same lengths can cover different sets of rows. Each pair of choices gives a different division.</p>
+<h3 class="g" style="margin-top:14px">At each of six edges</h3>
+<div class="choice" id="edges"></div>
+<h3 class="b" style="margin-top:14px">At each of four corners</h3>
+<div class="choice" id="vertices"></div>
+<div class="blockline" id="version"><h3>Corner calling</h3><div id="versions"></div></div>
+<p class="small" id="reading"></p>
+</section>
+</div>
+<section class="card" id="list">
+<div class="blockline"><h2>The calling</h2><button id="reset">Original example</button><button id="save">Save all blocks</button></div>
+<div id="totals"></div>
+<p id="status" role="status"></p>
+<p class="small hint">Each line is a separate round block. Start at the stated row, ring one six per letter and return to the same row. P gives <code>3.1.3.1.3.7</code> and B gives <code>3.1.3.1.3.5</code>.</p>
+<div id="focus"><div class="blockline"><label for="show">Show</label><select id="show"></select><button id="all">All blocks</button></div>
+<p id="description" class="small hint"></p></div>
+<table id="calls"><thead><tr><th>Group</th><th>Start</th><th>Length</th><th>Bobs</th><th>Calling</th></tr></thead><tbody id="records"></tbody></table>
+</section>
+<section class="card">
+<details><summary>How the numbers fit</summary>
+<p>Four choices at an edge and five at a corner give 20 labelled divisions preserved by every rotation. At three of the five corner settings there are two ways to ring the same blocks. This gives 4 × (2 + 2 + 1 + 2 + 1) = 32 fully symmetric callings. This page covers the family containing the four specified 252s.</p>
+<p>The fixed 20 blocks are twelve 30s, four 162s and four 252s. They use 2,016 changes. The edges and corners supply another 6 × 180 + 4 × 486 = 3,024.</p>
+<p>Changing C1 to C2 separates each 90 into three 30s. The same 1,080 rows then occupy 36 blocks. The changes use only the calls at complete Q-sets.</p>
+</details>
+<details><summary>The twelve changes of name</summary>
+<p id="rotations" class="mono"></p>
+<p>In each row the successive digits give the images of bells 1 to 7. The page checks the actual successor of each of the 840 starts under every one of these renamings.</p>
+</details>
+<details><summary>Copy the entire calling as text</summary><textarea readonly rows="8" id="raw" aria-label="Full calling"></textarea></details>
+</section>
+<footer>Erin Triples research notes &nbsp; / &nbsp; Codex &nbsp; / &nbsp; 1 January 2027. All checks run on this page. No connection is needed.</footer>
+</main>
+<script>
+const data={"core":[["1247563","PBPBPBBBPBPBBBPBPBPBBBPBPBBBPBPBPBBBPBPBBB"],["1257436","BBBBB"],["1265743","BBBBB"],["1273645","BBPBPBBBPBPBPBBBPBPBBBPBPBPBBBPBPBBBPBPBPB"],["1276354","BBBBB"],["1325467","BPBBBBPBPBPBBBBPBPBPBBBBPBP"],["1326475","BPBPBBBBPBPBPBBBBPBPBPBBBBP"],["1345276","BPBPBBBBPBPBPBBBBPBPBPBBBBP"],["1346257","BPBBBBPBPBPBBBBPBPBPBBBBPBP"],["1427653","PBPBPBBBPBPBBBPBPBPBBBPBPBBBPBPBPBBBPBPBBB"],["1456723","BBBBB"],["1467235","BBBBB"],["1473526","BBPBPBBBPBPBPBBBPBPBBBPBPBPBBBPBPBBBPBPBPB"],["1475362","BBBBB"],["1753264","BBBBB"],["1763452","BBBBB"],["2573416","BBBBB"],["2637541","BBBBB"],["2734615","BBBBB"],["3465721","BBBBB"]],"edge":[[{"1":[["1327564","BBBBB"],["1347652","BBBBB"],["1375426","PPPBBBPPBPPPPBBBPPBP"]],"2":[["1547236","BPPPPBBBPPBPPPPBBBPP"],["1572436","BBBBB"],["2467315","BBBBB"]],"3":[["1534762","PPPPBBBPPBPPPPBBBPPB"],["1735462","BBBBB"],["1736254","BBBBB"]],"4":[["1627435","BPPPPBBBPPBPPPPBBBPP"],["1674235","BBBBB"],["2743516","BBBBB"]],"5":[["1423756","BBPPBPPPPBBBPPBPPPPB"],["1526743","BBBBB"],["3546721","BBBBB"]],"6":[["1243765","BBPPBPPPPBBBPPBPPPPB"],["1645723","BBBBB"],["2376541","BBBBB"]]}],[{"1":[["1327564","BPPBBBPPBB"],["1347652","BPPBBBPPBB"],["1375426","PBBBPPBBBP"]],"2":[["1547236","BPPBBBPPBB"],["1567324","BPPBBBPPBB"],["1572643","PBBBPPBBBP"]],"3":[["1534762","PPBBBPPBBB"],["1735462","BBPPBBBPPB"],["1736254","BBPPBBBPPB"]],"4":[["1627435","BPPBBBPPBB"],["1657342","BPPBBBPPBB"],["1673254","PBBBPPBBBP"]],"5":[["1423756","PPBBBPPBBB"],["1724356","BBPPBBBPPB"],["1725643","BBPPBBBPPB"]],"6":[["1243765","PPBBBPPBBB"],["1742365","BBPPBBBPPB"],["1746523","BBPPBBBPPB"]]}],[{"1":[["1327564","BBBPPBBBPP"],["1375264","BPPBBBPPBB"],["1376452","BPPBBBPPBB"]],"2":[["1547236","BBBPPBBBPP"],["1572436","BPPBBBPPBB"],["1573624","BPPBBBPPBB"]],"3":[["1534762","BBPPBBBPPB"],["1632754","BBPPBBBPPB"],["1735246","PBBBPPBBBP"]],"4":[["1627435","BBBPPBBBPP"],["1673542","BPPBBBPPBB"],["1674235","BPPBBBPPBB"]],"5":[["1423756","BBPPBBBPPB"],["1526743","BBPPBBBPPB"],["1724635","PBBBPPBBBP"]],"6":[["1243765","BBPPBBBPPB"],["1645723","BBPPBBBPPB"],["1742536","PBBBPPBBBP"]]}],[{"1":[["1327564","BPPBBBPPPPBPPBBBPPPP"],["1375264","BBBBB"],["1376452","BBBBB"]],"2":[["1547236","BBBBB"],["1567324","BPPPPBPPBBBPPPPBPPBB"],["2473615","BBBBB"]],"3":[["1534762","BBBBB"],["1632754","BBBBB"],["1735246","PBPPBBBPPPPBPPBBBPPP"]],"4":[["1627435","BBBBB"],["1657342","BPPPPBPPBBBPPPPBPPBB"],["2345716","BBBBB"]],"5":[["1423756","PPPPBPPBBBPPPPBPPBBB"],["1725643","BBBBB"],["3745621","BBBBB"]],"6":[["1243765","PPPPBPPBBBPPPPBPPBBB"],["1746523","BBBBB"],["2357641","BBBBB"]]}]],"vertex":[[{"A":[["1264573","BBPBBBBPBBBBPBB"],["1352476","BBBPBBBBPBBBBPB"],["1362574","PBBBBPBBBBPBBBB"],["1362745","BBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPPB"]],"B":[["1256473","PPBBPPBBBPPPPPBBPPBBBPPPPPBBPPBBBPPP"],["1352647","PBBBBPBBBBPBBBB"],["1354267","BBBPBBBBPBBBBPB"],["1452673","BBPBBBBPBBBBPBB"]],"C":[["1234567","BBBBPBBBBPBBBBP"],["1236574","BPBBBBPBBBBPBBB"],["1237546","BBBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPP"],["1254637","BBPBBBBPBBBBPBB"]],"D":[["1235647","BPBBBBPBBBBPBBB"],["1432576","BBBBPBBBBPBBBBP"],["1437625","BBBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPP"],["1462537","BBPBBBBPBBBBPBB"]]},{"A":[["1264573","BBPBBBBPBBBBPBB"],["1352476","BBBPBBBBPBBBBPB"],["1362574","PBBBBPBBBBPBBBB"],["1362745","PPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBBB"]],"B":[["1256473","PPPPBBBPPBBPPPPPBBBPPBBPPPPPBBBPPBBP"],["1352647","PBBBBPBBBBPBBBB"],["1354267","BBBPBBBBPBBBBPB"],["1452673","BBPBBBBPBBBBPBB"]],"C":[["1234567","BBBBPBBBBPBBBBP"],["1236574","BPBBBBPBBBBPBBB"],["1237546","BPPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBB"],["1254637","BBPBBBBPBBBBPBB"]],"D":[["1235647","BPBBBBPBBBBPBBB"],["1432576","BBBBPBBBBPBBBBP"],["1437625","BPPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBB"],["1462537","BBPBBBBPBBBBPBB"]]}],[{"A":[["1264573","BBBBB"],["1352476","BBBBB"],["1362457","BBBBB"],["1362574","BBBBB"],["1362745","BBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPPB"],["1364527","BBBBB"],["1367542","BBBBB"],["1372465","BBBBB"],["2435617","BBBBB"],["2475631","BBBBB"]],"B":[["1256473","PPBBPPBBBPPPPPBBPPBBBPPPPPBBPPBBBPPP"],["1352647","BBBBB"],["1354267","BBBBB"],["1354672","BBBBB"],["1357624","BBBBB"],["1364275","BBBBB"],["1374256","BBBBB"],["1452673","BBBBB"],["2645317","BBBBB"],["2645731","BBBBB"]],"C":[["1234567","BBBBB"],["1234675","BBBBB"],["1234756","BBBBB"],["1236574","BBBBB"],["1237546","BBBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPP"],["1254637","BBBBB"],["1436527","BBBBB"],["1736542","BBBBB"],["2436571","BBBBB"],["2476513","BBBBB"]],"D":[["1235647","BBBBB"],["1432576","BBBBB"],["1432657","BBBBB"],["1432765","BBBBB"],["1435672","BBBBB"],["1437625","BBBPPPPPBBPPBBBPPPPPBBPPBBBPPPPPBBPP"],["1462537","BBBBB"],["1735624","BBBBB"],["2546371","BBBBB"],["2546713","BBBBB"]]},{"A":[["1264573","BBBBB"],["1352476","BBBBB"],["1362457","BBBBB"],["1362574","BBBBB"],["1362745","PPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBBB"],["1364527","BBBBB"],["1367542","BBBBB"],["1372465","BBBBB"],["2435617","BBBBB"],["2475631","BBBBB"]],"B":[["1256473","PPPPBBBPPBBPPPPPBBBPPBBPPPPPBBBPPBBP"],["1352647","BBBBB"],["1354267","BBBBB"],["1354672","BBBBB"],["1357624","BBBBB"],["1364275","BBBBB"],["1374256","BBBBB"],["1452673","BBBBB"],["2645317","BBBBB"],["2645731","BBBBB"]],"C":[["1234567","BBBBB"],["1234675","BBBBB"],["1234756","BBBBB"],["1236574","BBBBB"],["1237546","BPPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBB"],["1254637","BBBBB"],["1436527","BBBBB"],["1736542","BBBBB"],["2436571","BBBBB"],["2476513","BBBBB"]],"D":[["1235647","BBBBB"],["1432576","BBBBB"],["1432657","BBBBB"],["1432765","BBBBB"],["1435672","BBBBB"],["1437625","BPPBBPPPPPBBBPPBBPPPPPBBBPPBBPPPPPBB"],["1462537","BBBBB"],["1735624","BBBBB"],["2546371","BBBBB"],["2546713","BBBBB"]]}],[{"A":[["1264573","BPBBBPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBB"],["1362574","PPBBPPPPPBBPPP"],["1362745","BBPPPPPBBPPPPP"],["1465273","PPBBPPPPPBBPPP"]],"B":[["1256473","PPBBPPPPPBBPPP"],["1256734","BBPPPPPBBPPPPP"],["1352647","PBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBBB"],["1354672","PPBBPPPPPBBPPP"]],"C":[["1234567","PBBPPPPPBBPPPP"],["1234675","BBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBP"],["1237546","PPPBBPPPPPBBPP"],["1274653","BPPPPPBBPPPPPB"]],"D":[["1235647","BPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBB"],["1432657","PBBPPPPPBBPPPP"],["1437625","PPPBBPPPPPBBPP"],["1472563","BPPPPPBBPPPPPB"]]}],[{"A":[["1264573","BPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBB"],["1367542","BBBBB"],["1372465","BBBBB"],["2475631","BBBBB"]],"B":[["1256473","PPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPP"],["1357624","BBBBB"],["1374256","BBBBB"],["2645731","BBBBB"]],"C":[["1234567","PBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBB"],["1234756","BBBBB"],["1736542","BBBBB"],["2476513","BBBBB"]],"D":[["1235647","BBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBBBBPBBPPPPPBBPPPBBBBPBB"],["1432765","BBBBB"],["1735624","BBBBB"],["2546713","BBBBB"]]},{"A":[["1264573","BPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBB"],["1367542","BBBBB"],["1372465","BBBBB"],["2475631","BBBBB"]],"B":[["1256473","PPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBP"],["1357624","BBBBB"],["1374256","BBBBB"],["2645731","BBBBB"]],"C":[["1234567","PPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBB"],["1234756","BBBBB"],["1736542","BBBBB"],["2476513","BBBBB"]],"D":[["1235647","BBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBBBBPPPBBPPPPPBBPBBBBPBB"],["1432765","BBBBB"],["1735624","BBBBB"],["2546713","BBBBB"]]}],[{"A":[["1264573","BPBBBPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBB"],["1362574","PPPPBBPPPPPBBP"],["1362745","PPBBPPPPPBBPPP"],["1763245","BPPPPPBBPPPPPB"]],"B":[["1256473","PPPPBBPPPPPBBP"],["1256734","PPBBPPPPPBBPPP"],["1352647","PBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBBB"],["1752634","BPPPPPBBPPPPPB"]],"C":[["1234567","PPPBBPPPPPBBPP"],["1234675","BBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBP"],["1237546","PPPPPBBPPPPPBB"],["1265437","PPPBBPPPPPBBPP"]],"D":[["1235647","BPBBBBPBBBPBBBPBBBBPBBBPBBBPBBBBPBBBPBB"],["1432657","PPPBBPPPPPBBPP"],["1437625","PPPPPBBPPPPPBB"],["1456237","PPPBBPPPPPBBPP"]]}]],"rotations":["1234567","1432657","2546137","2645317","3214657","3412567","4526317","4625137","5163247","5361427","6153427","6351247"]};
+const $=x=>document.getElementById(x), letters="1234567";
+const corners={A:[162,24],B:[23,264],C:[301,264],D:[162,171]};
+const pairs={1:'AB',2:'AC',3:'CD',4:'BD',5:'AD',6:'BC'};
+let edge=0,corner=0,version=0,view='*',collection=[];
+function insist(t){if(!t)throw Error('Calling check failed')}
+function name(p,r){return [...r].map(x=>p[+x-1]).join('')}
+function six(r,c){
+ const rows=[];
+ for(const i of [3,1,3,1,3,c==='B'?5:7]){
+  rows.push(r);
+  const a=[...r];
+  for(let j=0;j<7;){if(j+1===i)j++;else{[a[j],a[j+1]]=[a[j+1],a[j]];j+=2}}
+  r=a.join('')
+ }
+ return [r,rows]
+}
+function label(x){
+ if(x==='*')return 'All blocks';
+ if(x==='F')return 'Fixed blocks';
+ return pairs[x]?'Edge '+x+' · '+pairs[x]:'Corner '+x
+}
+const keys=['*','F','1','2','3','4','5','6','A','B','C','D'];
+function drawing(){
+ let out='';
+ for(const [i,p] of Object.entries(pairs)){
+  const [[a,b],[c,d]]=Array.from(p,x=>corners[x]);
+  out+='<path class="link" d="M'+a+' '+b+' L'+c+' '+d+'"/>'
+ }
+ function point(x,y,id,kind){
+  return '<g tabindex="0" data-k="'+id+'" role="button" aria-label="'+label(id)+'" class="'+kind+'" transform="translate('+x+' '+y+')"><circle r="18"/><text y="-1">'+id+'</text></g>'
+ }
+ for(const [i,p] of Object.entries(pairs)){
+  const [[a,b],[c,d]]=Array.from(p,x=>corners[x]);
+  out+=point((a+c)/2,(b+d)/2,i,"edge")
+ }
+ for(const [id,[x,y]] of Object.entries(corners))out+=point(x,y,id,"vertex");
+ $('diagram').innerHTML=out;
+ for(const el of $('diagram').querySelectorAll('g')){
+  const press=()=>{view=el.dataset.k;filter();$('list').scrollIntoView({block:'start'})};
+  el.onclick=press;el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press()}}
+ }
+ $('show').innerHTML=keys.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+ $('rotations').innerHTML=data.rotations.map(t=>'<span>'+t+'</span>').join('')
+}
+function btn(holder,text,flag,fn){
+ const el=document.createElement("button");el.innerHTML=text;el.type='button';el.setAttribute("aria-pressed",String(flag));el.onclick=fn;holder.append(el)
+}
+function updateChoices(){
+ const was=document.activeElement, prior=was?.parentElement?.id;
+ const index=was?.parentElement?[...was.parentElement.children].indexOf(was):-1;
+ for(const id of ['edges','vertices','versions'])$(id).replaceChildren();
+ ['120 + 30 + 30','60 + 60 + 60','60 + 60 + 60','120 + 30 + 30'].forEach((s,i)=>btn($('edges'),'<b>E'+(i+1)+'</b><span>'+s+'</span>',edge===i,()=>{edge=i;render()}));
+ ['216 + 3 × 90','216 + 9 × 30','234 + 3 × 84','396 + 3 × 30','234 + 3 × 84'].forEach((s,i)=>btn($('vertices'),'<b>C'+(i+1)+'</b><span>'+s+'</span><span class="choiceInfo">'+(data.vertex[i].length===2?'two callings':'one calling')+'</span>',corner===i,()=>{corner=i;version=0;render()}));
+ data.vertex[corner].forEach((v,i)=>btn($('versions'),'AB'[i],version===i,()=>{version=i;render()}));
+ $('reading').textContent=data.vertex[corner].length===2?'A and B ring exactly the same rows in each block, with some different six starts.':'There is only one symmetric calling for this choice.';
+ if(['edges','vertices','versions'].includes(prior))$(prior).children[index]?.focus({preventScroll:true})
+}
+function filter(){
+ $('show').value=view;
+ for(const el of $('diagram').querySelectorAll('g')){
+   const on=el.dataset.k===view;
+   el.classList.toggle("on",on);el.setAttribute('aria-pressed',String(on))
+ }
+ const items=collection.filter(t=>view==='*'||t.id===view);
+ $('records').innerHTML=items.map(({id,h,w,b})=>'<tr><td>'+(id==='F'?'Fixed':pairs[id]?'Edge '+id:'Corner '+id)+'</td><td><code>'+h+'</code></td><td>'+w.length*6+'</td><td>'+b+'</td><td><code class="call">'+w+'</code></td></tr>').join('');
+ $('description').textContent=items.length+' blocks · '+items.reduce((n,t)=>n+6*t.w.length,0).toLocaleString('en-GB')+' changes · '+items.reduce((n,t)=>n+t.b,0)+' bobs';
+}
+function render(){
+ updateChoices();
+ const groups={F:data.core,...data.edge[edge][0],...data.vertex[corner][version]};
+ collection=[];
+ let arcs=new Map(),rows=new Set(),tot={},n=0;
+ for(const id of keys.slice(1))for(const [h,w] of groups[id]){
+   let x=h,b=0;
+   for(const c of w){
+     let [v,a]=six(x,c);insist(!arcs.has(x));arcs.set(x,v);
+     for(const y of a){insist(!rows.has(y));rows.add(y)}
+     x=v;b+=Number(c==='B')
+   }
+   insist(x===h);collection.push({h,w,id,b});n+=b;
+   const m=6*w.length;tot[m]=(tot[m]||0)+1
+ }
+ insist(rows.size===5040&&arcs.size===840);
+ for(const g of data.rotations)for(const [r,v] of arcs)insist(arcs.get(name(g,r))===name(g,v));
+ collection.sort((u,v)=>u.h.localeCompare(v.h));
+ $('nRows').textContent='5,040';$('nBlocks').textContent=collection.length;$('nBobs').textContent=n;
+ $('pattern').textContent='E'+(edge+1)+' C'+(corner+1);
+ $('totals').innerHTML=Object.entries(tot).map(([n,m])=>'<span>'+m+' × '+n+'</span>').join('');
+ $('status').textContent='Checked every row and all 12 rotations. Every block returns to its own start.';
+ $('raw').value=collection.map(t=>t.h+' '+t.w).join('\n')+'\n';filter()
+}
+$('show').onchange=e=>{view=e.target.value;filter()};
+$('all').onclick=()=>{view='*';filter()};
+$('reset').onclick=()=>{edge=corner=version=0;view='*';render()};
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([$('raw').value],{type:'text/plain'}));const el=document.createElement('a');el.href=url;el.download='erin-E'+(edge+1)+'-C'+(corner+1)+'-'+'AB'[version]+'.txt';el.click();setTimeout(()=>URL.revokeObjectURL(url),4000)};
+drawing();render()
+</script>
+</html>

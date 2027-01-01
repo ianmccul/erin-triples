@@ -1,6 +1,6 @@
 # Which of the 22 lists is it?
 
-[Print the key](../../pdf/five-questions.pdf) · [Download the offline page](../../downloads/five-questions.zip) · [How the lists arise](common-sixty.md) · [Check the key](../../python/five_questions.py)
+[Try the five questions online](https://ianmccul.github.io/erin-triples/five-questions.html) · [Print the key](../../pdf/five-questions.pdf) · [Download the offline page](../../downloads/five-questions.zip) · [How the lists arise](common-sixty.md) · [Check the key](../../python/five_questions.py)
 
 Suppose someone hands you one of the **22 known lists** of 120
 six starts with 7 in sixths and the [common sixty](common-sixty.md).

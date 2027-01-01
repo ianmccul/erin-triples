@@ -9,6 +9,13 @@ use the commands in the linked note from the repository root.
 The [small 392 package](peal-392.zip) needs only standard Python.
 The [full count](two-singles.zip) also uses C++20.
 
+## Interactive examples
+
+[Open the collection in a browser](https://ianmccul.github.io/erin-triples/) or download the examples with their checks.
+
+- [Rows, starts and calls, including the splits in a 5,039](../docs/downloads/rows-and-starts-checks.zip) · [Results and guide to the proofs](../notes/starts/rows-and-starts.md)
+- [Irregular parts and 64 designs from a pair of 696s](../docs/downloads/irregular-parts-checks.zip) · [Three-page note](../docs/pdf/irregular-parts.pdf)
+
 ## Callings for ringers
 
 - [392 bobs and two singles, the calling and row check](peal-392.zip) · [Note](../two-singles.md)

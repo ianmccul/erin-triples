@@ -4,6 +4,7 @@
 
 Tests on the 840 six starts, the counts and their symmetries.
 
+- [Rows, starts and calls, with interactive examples and checked bounds](rows-and-starts.md)
 - [How far would a peal have to move from the known covers?](peal-bounds.md)
 - [How many sixes must start differently?](leading-distance.md)
 - [It takes 24 changes of start to alter the counts](count-exchange.md)

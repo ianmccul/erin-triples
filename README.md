@@ -8,6 +8,11 @@ argument, with [proofs in Lean](lean/three/README.md).
 [Guide to the research](guide.md) · [All notes by subject](contents.md) ·
 [How to check the callings](#reproduction)
 
+**[Explore Erin Triples in your browser](https://ianmccul.github.io/erin-triples/)**
+· [Try the cuts in a 5,039](https://ianmccul.github.io/erin-triples/open-splits.html)
+· [Move the part ends](https://ianmccul.github.io/erin-triples/irregular-parts.html)
+· [Rows, starts and calls](notes/starts/rows-and-starts.md)
+
 ## Find your way around
 
 | If you want to… | Start here |

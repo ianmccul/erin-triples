@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rows, starts and calls · Erin Triples</title>
+<style>
+:root{--ink:#142e40;--dark:#173347;--muted:#496069;--teal:#006b63;--light:#e3f2ee;--rust:#994822;--peach:#fce9da;--line:#c4d3d2;--mono:ui-monospace,'DejaVu Sans Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:var(--ink);font:16px/1.5 'Lato',system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:34px 34px 58px}
+header{border-top:3px solid var(--teal)}
+.kicker,.tag{font:bold 11.6px/1.4 'Lato',system-ui,sans-serif;text-transform:uppercase;color:var(--teal);letter-spacing:.14em}
+.kicker{display:flex;justify-content:space-between;padding-top:13px;gap:12px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:'PT Serif',Georgia,serif;line-height:1.13;letter-spacing:-.027em}
+h1{font-weight:normal;font-size:clamp(34px,4.6vw,52px);margin:17px 0 10px}
+h2{font-size:26px;margin:4px 0 13px}
+h3{font-size:16.5px}
+.lead{font:19px/1.5 'PT Serif',Georgia,serif;max-width:835px;color:#2d505b}
+p+p{margin-top:10px}
+.tabbar,.split,.row,.controls,.legend,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tabbar{margin:24px 0 17px;justify-content:space-between}
+.tabs{display:flex;align-items:stretch;background:#e5ece8;padding:4px;border-radius:10px;gap:3px}
+button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;color:var(--ink);line-height:1.25}
+button:hover{background:#daeae6;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d87933;outline-offset:3px}
+button[aria-pressed="true"]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.tabs button{background:transparent;border-color:transparent;padding:9px 15px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:white}
+.tabs button:hover{border-color:var(--muted)}
+code,b.data,.code{font:600 .94em var(--mono);letter-spacing:.01em}
+.card{padding:25px;border-radius:13px;border:1px solid var(--line);background:#fff}
+.stack{display:grid;gap:19px;grid-template-columns:minmax(0,1fr)}.card,figure,.legend{min-width:0}
+.two{display:grid;grid-template-columns:1.16fr 1fr}
+.two>div{min-width:0}
+.two>div+div{border-left:1px solid var(--line);margin-left:23px;padding-left:23px}
+.note,small{font-size:14px;line-height:1.45;color:var(--muted)}
+.ring{display:grid;grid-template-columns:1.08fr 1fr;gap:11px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.legend{align-content:center;gap:6px}
+.leg{display:grid;grid-template-columns:10px 1fr;gap:8px;align-items:baseline;width:100%;font-size:14px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.leg strong{font-size:17px;font-variant-numeric:tabular-nums}
+.minor{font-size:12px;color:var(--muted)}
+.summary{font-weight:600;color:var(--teal);background:var(--light);border-radius:7px;padding:10px 13px;margin:8px 0 0;min-height:68px;display:flex;align-items:center}
+.summary.warn{background:var(--peach);color:#803914}
+#sets{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}
+.setpair{padding:11px 10px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbf9}
+.setpair>div+div{margin-top:8px}
+.setpair button{padding:6px 9px;width:66px;font-size:13px}
+.setpair button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+.setpair button[aria-pressed=false]{color:#005a56;border-color:#a3c9c1}
+.setpair .row{justify-content:space-between;gap:5px}
+.buttons{gap:6px}
+.buttons button{font-size:13px;padding:7px 10px}
+.mini{font-size:13px;color:var(--muted);margin-top:11px}
+.divider{border-top:1px solid var(--line);margin-top:19px;padding-top:20px}
+.matrix{display:grid;grid-template-columns:40px repeat(4,minmax(37px,1fr));grid-auto-rows:auto;align-items:center;gap:6px;text-align:center;font-size:13px}
+.matrix button{border:1px solid transparent;background:var(--light);color:#005c54;padding:8px 0;position:relative}
+.matrix button.fail{color:#83411f;background:var(--peach)}
+.matrix button.active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.matrix button:hover{border-color:var(--ink)}
+.pill{color:#005951;border-radius:5px;background:var(--light);padding:2px 6px}
+.pill.warn{color:#83411f;background:var(--peach)}
+.metrics{display:grid;grid-template-columns:1fr 35px 1fr;align-items:center;text-align:center;margin:17px 0}
+.metrics div{padding:14px 6px;background:#f2f5f3;border-radius:7px}
+.metrics b{font:600 21px var(--mono)}
+.metrics span{display:block;font-size:14px;font-weight:700;color:var(--teal);margin-top:3px}
+.metrics .zero span{color:var(--rust)}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:12px 0 11px}
+.head{border-top:3px solid var(--teal);padding:11px 12px 13px;background:var(--light);border-radius:5px}
+.head.inside{border-color:var(--rust);background:#fcf0e7}
+.head code{font-size:17px}.head strong{display:block;font-size:14px;line-height:1.45;margin-top:2px}
+.head small{font-size:13px}.head.inside strong{color:#843d1e}
+@media(max-width:400px){.heads{grid-template-columns:repeat(2,1fr)}.head{padding:9px 8px}.head code{font-size:15px}.head strong{font-size:13px}.head small{font-size:12px}}
+.proof{font-size:15px;line-height:1.55}
+.proof p{margin-bottom:11px}
+.word{font:14px/1.8 var(--mono);overflow-wrap:anywhere;letter-spacing:.04em;margin:6px 0 16px;color:var(--dark)}
+details{margin-top:15px}
+summary{font-weight:700;color:var(--teal);cursor:pointer}
+.wordbox{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+.tablewrap{overflow-x:auto;border-radius:7px;border:1px solid var(--line);max-height:366px}
+table{font:14px/1.4 var(--mono);border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:left;padding:8px 13px;border-bottom:1px solid #e1e8e5}
+th{font:700 13px/1.4 'Lato',system-ui,sans-serif;position:sticky;top:0;background:#e8eeec;z-index:1}
+tr:last-child td{border-bottom:0}
+tr.diff td:nth-child(3){color:var(--rust)}
+tr.diff td{background:#fff8f1}
+td b{font-weight:800}
+#filter{justify-content:space-between;gap:12px;margin:0 0 12px}
+.caption{max-width:670px}
+footer{margin:24px 0 16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:820px){
+main{padding:22px 18px 40px}.two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid var(--line);margin:19px 0 0;padding:19px 0 0}.ring{max-width:520px;margin:auto}.card{padding:19px}#switchpanel,#matpanel{max-width:520px}.tabs button{padding:8px 12px}.summary{min-height:auto}
+}
+@media(max-width:450px){
+body{font-size:15px}main{padding:16px 12px 32px}.kicker,.tag{font-size:10px}.lead{font-size:17px}.card{padding:15px}.ring{grid-template-columns:1fr .95fr;gap:3px}.leg{font-size:12px}.leg strong{font-size:14px}.minor{font-size:11px}
+.leg .code{font-size:12px}#sets{gap:8px}.setpair{padding:8px}.setpair button{width:53px;padding:6px 0}.tabs button{padding:8px 10px}.word,table{font-size:13px}.buttons button{font-size:12px}.summary{font-size:14px}.matrix{gap:4px}td,th{padding:7px 9px}
+}
+@media(max-width:355px){.card{padding:11px}.setpair{padding:6px}.kicker{font-size:9px}.setpair button{width:47px}.leg{gap:4px}.leg strong{font-size:13px}.minor{font-size:10px}.tabs button{font-size:13px}}
+@media print{body{background:#fff}.card{break-inside:avoid}main{max-width:none;padding:0}.tablewrap{max-height:none}button{print-color-adjust:exact}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+<main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#starts">← All examples</a><span><a href="pdf/rows-and-starts.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#starts">Notes</a></span></div>
+<header>
+<div class="kicker"><span>Erin Triples &nbsp; / &nbsp; Plains and bobs</span><span>1 January 2027</span></div>
+<h1 id="title">One set of rows, twenty callings</h1>
+<p id="lead" class="lead"></p>
+</header>
+<div class="tabbar">
+<div class="tabs" aria-label="Example"><button id="one">The 1,008</button><button id="pair">Two 876s</button></div>
+<div class="row"><span class="note">Six starts</span><div class="tabs" aria-label="Set of starts"><button id="a">Set A</button><button id="b">Set B</button></div></div>
+</div>
+<div class="stack">
+<section class="card">
+<div class="two">
+<div>
+<div class="tag" id="blocktag"></div>
+<h2 id="status" aria-live="polite"></h2>
+<div class="ring">
+<figure id="plot"></figure>
+<div id="legend" class="legend"></div>
+</div>
+<div class="summary" id="summary"></div>
+</div>
+<div id="switchpanel">
+<div id="switches">
+<h2>Change the four Q-sets</h2>
+<p class="note">Each switch turns three plains into three bobs or back again. The half-turn interchanges the two Q-sets in each box.</p>
+<div id="sets"></div>
+<div class="buttons"><button id="origin">Original 63 bobs</button><button id="plains">All four plain</button><button id="bobs">All four bob</button></div>
+<p class="mini" id="tip"></p>
+</div>
+<div id="pairpanel" hidden>
+<h2>Follow the two blocks</h2>
+<p>From rounds, rename the bells by <code>3517462</code>. This takes the first block onto its partner. Applying the same renaming again gives <code>1432765</code> and brings the first set of rows back.</p>
+<div id="side" class="tabs" style="margin:16px 0"><button id="first">First 876</button><button id="second">Its partner</button></div>
+<p class="note">Each side admits only two choices of entries. The half-turn interchanges these sets. On either one the calls are forced. Try switching from Set A to Set B.</p>
+</div>
+</div>
+</div>
+<details id="details"><summary id="wordsLabel"></summary><div id="words"></div><p class="note">Read each word once from its own starting row. Each P is 313137 and each B is 313135. Finish the last six at the starting row. Spaces are in tens of sixes.</p></details>
+</section>
+<section class="card two" id="tablepanel">
+<div>
+<div class="tag">The sixteen settings</div>
+<h2>Which ones join up?</h2>
+<p class="proof">The first pair of Q-sets names a row of the table, the second a column. Select a cell to ring it. The number is the number of circuits.</p>
+<p style="margin:13px 0"><span class="pill">1 &nbsp; One round block</span> &nbsp; <span class="pill warn">3 &nbsp; Three circuits</span></p>
+<p class="note">The four corners keep the half-turn. They all give three circuits. Ten other cells give a single 1,008. The second set of starts gives another ten.</p>
+</div>
+<div id="matpanel"><div class="matrix" id="matrix"></div></div>
+</section>
+<section class="card">
+<div class="tag">Part ends</div>
+<h2>Where do the heads fall?</h2>
+<p class="proof" id="cutIntro"></p>
+<div id="heads" class="heads"></div>
+<p class="note" id="cutNote"></p>
+</section>
+<section class="card two">
+<div>
+<div class="tag">The obstruction</div>
+<h2 id="prefixhead">Two front fours</h2>
+<p class="proof" id="how"></p>
+<div class="metrics" id="prefixes"></div>
+<p class="proof" id="conclusion"></p>
+</div>
+<div class="proof" id="localproof"></div>
+</section>
+<section class="card">
+<div class="tag">Compare entries</div>
+<h2>Where the starts differ</h2>
+<div class="row" id="filter"><p class="note caption" id="compare"></p><label class="note"><input id="only" type="checkbox" checked> Only the 24 differences</label></div>
+<div class="tablewrap" tabindex="0"><table>
+<thead><tr><th>Suffix</th><th>Current entry</th><th>Renamed entry</th><th>Same entry?</th></tr></thead>
+<tbody id="differences"></tbody></table></div>
+</section>
+</div>
+<footer>These examples are true on their own rows. The unused rows in each case cannot be divided into round blocks of bobs-only Erin. Neither example is a division of the whole extent. All calculations here are made offline from the supplied words.</footer>
+<noscript>Open with JavaScript enabled to ring the examples.</noscript>
+</main>
+<script>
+'use strict';
+const examples={"1008": {"start": "1234567", "u": "2341765", "word": "BPPBPBBPPPBPBPPBPPBBBBPPPPBBPBPPBBPPPPBBBPPPPBBPBPPBBPPPBPBPPBPPPPBBPPPPPBPPBPPBPBBPPPBPBPPBPPPPBBPPPPPBPPBPPPBBBPPPPBBPBBPBBPPPPPBPPBPPPBBBPPPPBBPBPPBPPBPPPPBBPPPPPBPP"}, "876": {"start": "1234567", "u": "1432765", "word": "BPPBPBBPPPBPBPPBPPPPBBPPPPPBPPBPPBPBBPPPBPBPPBPPPPBBPPPPPPBPBPPPPPPBBPPBPPPPPBPPBPPBPBBPPPBPBPPBPPPPBBPPPPPBPPBPPBPBBPPPBPBPPBPPPPPBPBPPPPPPBBPPPP"}};
+const R="1234567",P="3517462",Q=["5267","5467","7165","7365"],labels=["PP","PB","BP","BB"];
+const $=id=>document.getElementById(id);
+const colors=["#006b63","#b25b27","#4a658c"];
+const state={pair:false,set:0,side:0,sw:'PBPP'};
+const ts=(r,p)=>[...r].map(x=>p[+x-1]).join('');
+const suffix=x=>x.slice(3),front=x=>x.slice(0,4);
+function next(r,c){const [a,b,d,e,f,g,h]=r;return d+a+f+b+(c==="B"?e+g+h:h+e+g)}
+function ring(ex,rename,sw) {
+ let r=ts(ex.start,rename),original=r,edges=[],at=new Map();
+ for(const c of ex.word){
+  const y=next(r,c),t=front(y);let call=c;
+  if(sw&&Q.includes(t))call=sw[Q.indexOf(t)];
+  edges.push([r,call,next(r,call)]);
+  r=y;
+ }
+ if(r!==original)throw Error("Word does not close");
+ for(const [x,c,y] of edges)at.set(x,[c,y]);
+ if(new Set([...at.keys()].map(suffix)).size!==edges.length)throw Error("Repeated six");
+ const seen=new Set(),blocks=[];
+ for(const [a] of edges){
+  if(seen.has(a))continue;
+  const z=[];let x=a;
+  while(!seen.has(x)){z.push(x);seen.add(x);x=at.get(x)[1]}
+  if(a!==x)throw Error("Circuit has the wrong finish");
+  const word=z.map(t=>at.get(t)[0]).join("");
+  blocks.push({start:a,z,word,n:6*z.length,bobs:word.split("B").length-1});
+ }
+ return {blocks,starts:edges.map(a=>a[0]),bobs:blocks.reduce((n,b)=>n+b.bobs,0)};
+}
+function get(){
+ const ex=examples[state.pair?876:1008];
+ const side=state.pair&&state.side?P:R;
+ const perm=state.set?ts(side,ex.u):side;
+ const cur=ring(ex,perm,state.pair?null:state.sw);
+ return {ex,...cur,side,perm};
+}
+function paintPlot(d){
+ let paths='',legend='',i=0;const N=d.starts.length*6;
+ for(const [j,b] of d.blocks.entries()){
+  const length=b.n*100/N;
+  paths+=`<circle cx="110" cy="110" r="85" pathLength="100" fill="none" stroke="${colors[j]}" stroke-width="23" stroke-dasharray="${length-(d.blocks.length>1?.75:0)} ${100}" stroke-dashoffset="${-i}" transform="rotate(-90 110 110)"/>`;
+  i+=length;
+  legend+=`<div class="leg"><i class="dot" style="background:${colors[j]}"></i><div><strong>${b.n.toLocaleString("en-US")} changes</strong><div class="minor">From <span class="code">${b.start}</span> · ${b.bobs} bobs</div></div></div>`
+ }
+ $('plot').innerHTML=`<svg viewBox="0 0 220 220" role="img" aria-label="${d.blocks.length} circuits covering ${N} rows"><circle cx="110" cy="110" r="65" fill="#f3f7f5"/>${paths}<g text-anchor="middle"><text x="110" y="113" font-family="Georgia,serif" font-size="34" fill="#142e40">${N.toLocaleString("en-US")}</text><text x="110" y="135" font-size="11" letter-spacing="1.5" fill="#496069">ROWS</text></g></svg>`;
+ $('legend').innerHTML=legend;
+}
+function render(){
+ const d=get(),p=state.pair,k=d.blocks.length,sw=state.sw;
+ const exact=sw[0]===sw[1]&&sw[2]===sw[3];
+ const txt=(id,x)=>$(id).textContent=x;
+ for(const [id,x] of [['one',!p],['pair',p],['a',!state.set],['b',state.set],['first',!state.side],['second',state.side]])$(id).setAttribute('aria-pressed',Boolean(x));
+ $('switches').hidden=p;$('tablepanel').hidden=p;$('pairpanel').hidden=!p;
+ txt('title',p?'A pair of 876s that exchange places':'One set of rows, twenty callings');
+ txt('lead',p?'A quarter-turn exchanges the two sets of rows. A half-turn returns each set to itself but changes where 24 of its sixes start.':'The rows have four symmetries, the six starts have two, and a single round block keeps only the identity. Try changing the calls.');
+ txt('blocktag',(p?(state.side?'Second 876':'First 876'):'Erin Triples')+'   /   Set '+(state.set?'B':'A')+'   /   '+d.bobs+' bobs');
+ txt('status',k===1?'One round block':'Three separate circuits');
+ paintPlot(d);
+ $('summary').className='summary'+(k===1?'':' warn');
+ txt('summary',p?'There are no complete Q-sets on these starts. Every plain and bob is forced.':exact?'Both pairs agree under the half-turn. The three circuits cannot join with these choices.':k===1?'The calls break the half-turn. All 168 sixes join into one circuit.':'The calls break the half-turn, but this choice still gives three circuits.');
+ txt('tip','Half-turn '+(p?d.ex.u:ts(d.ex.u,d.ex.u))+'   ·   '+(exact?'Both pairs agree.':sw[0]!==sw[1]&&sw[2]!==sw[3]?'Both pairs differ.':'One pair differs.'));
+ if(!p){
+  $('sets').innerHTML=[0,2].map(i=>'<div class="setpair">'+[i,i+1].map(j=>`<div class="row"><code>${Q[j]}</code><button data-q="${j}" aria-label="Bob at ${Q[j]}" aria-pressed="${sw[j]==="B"}">${sw[j]==="B"?"Bob":"Plain"}</button></div>`).join('')+'</div>').join('');
+  const cell=z=>{const v=ring(d.ex,d.perm,z).blocks.length;return `<button data-word="${z}" class="${v!==1?"fail":""} ${z===sw?"active":""}" aria-label="${z} gives ${v} circuit${v===1?"":"s"}" aria-current="${z===sw}">${v}</button>`};
+  $('matrix').innerHTML='<span></span>'+labels.map(x=>`<b class="code">${x}</b>`).join('')+labels.map(x=>`<b class="code">${x}</b>`+labels.map(y=>cell(x+y)).join('')).join('')
+ }
+ txt('wordsLabel',k===1?'Read this calling':'Read the three separate callings');
+ $('words').innerHTML=d.blocks.map((b,j)=>`<div class="wordbox"><span class="dot" style="background:${colors[j]}"></span> &nbsp;<strong>${b.n.toLocaleString("en-US")} from <code>${b.start}</code></strong> &nbsp; <span class="note">${b.bobs} bobs</span><p class="word">${b.word.match(/.{1,10}/g).join(" ")}</p></div>`).join('');
+ const rowsHere=p?2:4;
+ const positions=new Map();
+ for(const [k,b] of d.blocks.entries()){
+  for(const [i,r] of b.z.entries()){
+   const [a,t,c,u,e,f,v]=r;
+   positions.set(r,[k,6*i,0]);
+   positions.set(t+c+a+u+e+f+v,[k,6*i+2,2]);
+   positions.set(c+a+t+u+e+f+v,[k,6*i+4,4]);
+  }
+ }
+ let hh=d.side,marked=0,view='';
+ for(let j=0;j<rowsHere;j++){
+  const [k,i,extra]=positions.get(hh);
+  if(extra===0)marked++;
+  if(extra!==0&&extra!==2)throw Error('Unexpected place in six');
+  view+='<div class="head'+(extra?' inside':'')+'"><code>'+hh+'</code><strong>'+(extra?'Two changes in':'Start of a six')+'</strong><small>'+(d.blocks.length>1?'Circuit '+(k+1)+' · ':'')+'Change '+i.toLocaleString("en-US")+'</small></div>';
+  hh=ts(hh,d.ex.u);
+ }
+ if(marked*2!==rowsHere)throw Error('Wrong number at six boundaries');
+ $('heads').innerHTML=view;
+ txt('cutIntro',p?'These heads are exchanged by the half-turn. Only one of them can begin a six.':'The quarter-turn takes each of these heads to the next. Only alternate heads can begin a six. Set B exchanges the roles they play in Set A.');
+ txt('cutNote','Count the starting row of each calling as change 0.'+(d.blocks.length>1?' The circuits are numbered in the order shown above.':'')+(p?'':' Other choices of four related heads can all fall on six boundaries.'));
+ const q=(p?['1324','1342']:['3412','4123']).map(t=>ts(t,d.side));
+ const nums=q.map(t=>d.starts.filter(x=>front(x)===t).length);
+ if(nums[0]+nums[1]!==1)throw Error("Wrong prefix counts");
+ txt('how','The renaming '+d.ex.u+' takes '+q[0]+' to '+q[1]+'. If it preserved the starts, those two front fours would occur equally often.');
+ $('prefixes').innerHTML=q.map((w,j)=>`<div class="${nums[j]?"":"zero"}"><b>${w}</b><span>${nums[j]?"Once":"Never"}</span></div>`).join('<strong>→</strong>');
+ txt('conclusion','Switch between Set A and Set B. The counts exchange places. Exactly one occurrence between them is forced by the rows.');
+ let goal=p?['1342567','3416257','4153','3416']:['1346257','3412567','1346','1354'];
+ const mapname=x=>ts(x,d.side);
+ const [a,b,t,u]=goal.map(mapname);
+ $('localproof').innerHTML=`<h3>Why can’t they agree?</h3><p>Remove entries without a possible way in or out, ${p?"once":"twice"}. The six ending in <code>${mapname("6572")}</code> has just two possibilities, <code>${mapname("1346572")}</code> or <code>${mapname("3416572")}</code>.</p><p>At joint <code>${t}</code> the first is an alternative to <code>${a}</code>. At <code>${u}</code> the second is an alternative to <code>${b}</code>. Each joint is used once.</p><p>Exactly one of <code>${a}</code> and <code>${b}</code> must therefore be used. These account for the two front fours shown here, one as a source and one as a target.</p>`;
+ const proposed=new Map(d.starts.map(r=>ts(r,d.ex.u)).map(r=>[suffix(r),r]));
+ const comp=d.starts.map(x=>({x,y:proposed.get(suffix(x))})).sort((a,b)=>suffix(a.x).localeCompare(suffix(b.x)));
+ if(comp.some(v=>!v.y)||comp.filter(v=>v.x!==v.y).length!==24)throw Error("Bad entry comparison");
+ txt('compare',`Rename every bell by ${d.ex.u} and match the sixes by suffix. ${d.starts.length-24} of the ${d.starts.length} entries agree. The front three turn in the others.`);
+ $('differences').innerHTML=comp.filter(v=>!$('only').checked||v.x!==v.y).map(({x,y})=>`<tr class="${x!==y?"diff":""}"><td>${suffix(x)}</td><td><b>${x.slice(0,3)}</b>${suffix(x)}</td><td><b>${y.slice(0,3)}</b>${suffix(y)}</td><td>${x===y?"Yes":"No"}</td></tr>`).join('');
+}
+function choose(b){
+ if(state.set!==b&&!state.pair){
+  const u=examples[1008].u;
+  const v=b?u:ts(ts(u,u),u);
+  const old=state.sw;
+  state.sw=Q.map(t=>old[Q.map(q=>ts(q,v)).indexOf(t)]).join('');
+ }
+ state.set=b;render()
+}
+$('sets').onclick=e=>{const t=e.target.closest('button');if(!t)return;const j=+t.dataset.q;state.sw=state.sw.split('').map((v,i)=>i===j?(v==='P'?'B':'P'):v).join('');render();document.querySelector(`[data-q="${j}"]`).focus({preventScroll:true})};
+$('matrix').onclick=e=>{const t=e.target.closest('button');if(!t)return;state.sw=t.dataset.word;render();document.querySelector(`[data-word="${state.sw}"]`).focus({preventScroll:true})};
+$('one').onclick=()=>{state.pair=false;state.set=0;state.sw='PBPP';render()};
+$('pair').onclick=()=>{state.pair=true;state.set=0;state.side=0;render()};
+$('origin').onclick=()=>{state.set=0;state.sw='PBPP';render()};
+$('bobs').onclick=()=>{state.sw='BBBB';render()};$('plains').onclick=()=>{state.sw='PPPP';render()};
+$('first').onclick=()=>{state.side=0;render()};$('second').onclick=()=>{state.side=1;render()};
+$('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1);$('only').onchange=render;
+render();
+</script>
+</html>

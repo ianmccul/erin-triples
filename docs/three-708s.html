@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three 708s make a 2,124 · Erin Triples</title>
+<style>
+:root{--ink:#122f44;--text:#273f4d;--sea:#006b62;--leaf:#008176;--warm:#9c421b;--sun:#c5632c;--light:#e5f4ee;--peach:#fff1e3;--rule:#bacfcd;--slate:#45626d;--wash:#f2f6f3}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--wash);color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:1090px;padding:25px clamp(11px,3vw,35px) 44px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.number{font-family:Georgia,serif;letter-spacing:-.027em;color:var(--ink);line-height:1.09}
+h1{font-size:clamp(2.05rem,5vw,3.35rem);margin:21px 0 10px}h2{font-size:clamp(1.52rem,3.8vw,2rem)}
+h3{font-size:1rem;color:var(--ink);margin-bottom:5px}
+header,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;justify-content:space-between}header,.cap,.key{font-size:.76rem;letter-spacing:.084em;font-weight:770;color:var(--sea);text-transform:uppercase}
+header{border-bottom:2px solid;padding-bottom:10px}footer{font-size:.83rem;color:var(--slate);padding-top:16px}
+.lede{font:1.14rem/1.43 Georgia,serif;max-width:85ch}.fit{max-width:76ch}
+section{background:#fffefa;border:1px solid var(--rule);padding:clamp(12px,2.2vw,23px);margin-top:19px;border-radius:12px;box-shadow:0 4px 20px #1b3a3a05}
+.block{padding:12px 16px;border-radius:8px;background:var(--wash)}
+button,select,input{font:inherit;color:var(--ink);accent-color:var(--sea);padding:7px 11px;border:1px solid #94b5b2;border-radius:6px;min-height:39px;background:white;max-width:100%}
+button,select{cursor:pointer;font-size:.91rem;font-weight:625}
+button:hover,select:hover{background:var(--light)}button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+:focus-visible{outline:3px solid #c57e25;outline-offset:3px}
+label{color:var(--slate);font-weight:660;font-size:.87rem}label select,label input{font-size:.99rem;margin-left:4px}
+button:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0}
+
+[hidden]{display:none!important}code,.mono,.calls,textarea{font-family:ui-monospace,Consolas,monospace;font-variant-ligatures:none}
+section p+p,.note{margin-top:9px}.note,details,footer{color:var(--slate);font-size:.9rem}.bar{margin-top:12px}
+.switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.switches button{background:var(--wash);border:1px solid var(--rule);color:var(--ink);text-align:left;padding:13px 15px}
+.switches button:hover{border-color:var(--sea)}.switches button[aria-pressed=true]{color:var(--ink);background:var(--light);box-shadow:inset 0 0 0 1px var(--sea)}
+.switches .state{font-size:.77rem;text-transform:uppercase;color:var(--slate);letter-spacing:.05em}.switches [aria-pressed=true] .state,.teal{color:var(--sea)}
+.switches code{font-size:.96rem;display:block;line-height:1.45;font-weight:510;margin:7px 0 0}
+small{font-size:.86em}.sub{font-size:1.02rem;letter-spacing:0;font-weight:730}
+#outcome{font-size:clamp(1.55rem,4vw,2.05rem);font-weight:bold;margin:4px 0 7px}
+#count,#verify,#sym{font-weight:700;color:var(--sea);font-size:.91rem}
+.origin{display:inline-flex;align-items:center;gap:5px;font-size:.83rem;font-weight:620}
+.swatch{height:11px;width:14px;display:inline-block;border-radius:2px}
+#tracks{margin:10px 0;display:grid;gap:6px}
+#tracks button{padding:5px 6px;background:transparent;width:100%;border:1px solid transparent;color:var(--ink);display:grid;align-items:center;gap:15px;grid-template-columns:55px minmax(0,1fr) 68px;font-size:.84rem;text-align:right}
+#tracks button[aria-pressed=true]{background:#f0f5f6;border-color:#abc0c4}
+.band{display:flex;height:23px;background:#e5eeed;border-radius:3px;overflow:hidden}
+.chunk{height:100%;min-width:0;display:block}.ruler{font-size:.9rem;color:var(--slate)}
+hr{border:0;border-top:1px solid var(--rule);margin:15px 0}
+#show{display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:18px;margin:8px 0 16px}
+#word{margin:13px 0;display:flex;gap:3px 11px;flex-wrap:wrap}
+#word button{font: 15px/1.56 ui-monospace,Consolas,monospace;min-height:0;border:none;border-radius:1px;padding:0;width:1.14ch;color:var(--ink);background:transparent}
+#word button:hover{background:#e7ecf5}#word button.changed{border-bottom:2px solid var(--warm);color:var(--warm);font-weight:750}
+#word button[aria-pressed=true]{background:var(--sea);color:white}
+#steps{font-size:1rem;text-align:left}.kicker{font-weight:700;font-size:.9rem;color:var(--sea)}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:2px 7px;margin:.4em 0}
+#detail code{font-size:1.01rem;letter-spacing:.04em;text-align:right}
+#detail span{font-size:.88rem;color:var(--slate)}
+#orig{font-size:.85rem;margin-top:10px;color:var(--slate)}
+summary{font-weight:680;color:var(--sea);cursor:pointer}
+details p{margin-top:8px}
+textarea{display:block;resize:vertical;margin-top:8px;width:100%;height:136px;font-size:14px;overflow-wrap:anywhere;line-height:1.45}
+#outcopy{margin-top:10px}select{max-width:100%}
+.sky{color:var(--slate);font-size:.84rem;min-width:0}
+#grid{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:2px;margin:12px 0 7px}
+#grid span{display:block;min-width:0;border-radius:1.4px;aspect-ratio:1.13}
+#range{box-shadow:none;flex:1;padding:0;max-width:100%;height:16px;min-height:22px}
+.growth{display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin:13px 0 0}
+.legend{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.step{width:auto;padding:6px 9px;font-size:.85rem}
+@media(max-width:770px){#show{grid-template-columns:1fr}.switches button{padding:10px}.switches{gap:6px}.switches code{font-size:.85rem}#grid{grid-template-columns:repeat(42,minmax(0,1fr))}#detail{max-width:190px}.origin{font-size:.82rem}}
+@media(max-width:614px){.switches code .before,.switches code .arrow{display:none}.switches button{text-align:center}.switches code{font-size:.9rem}#grid{grid-template-columns:repeat(30,minmax(0,1fr));gap:1px}.switches .sub{font-size:.95rem}.switches .state{font-size:.67rem}#tracks button{grid-template-columns:44px minmax(0,1fr) 60px;gap:7px}.band{height:19px}#word button{font-size:14.5px}}
+@media(max-width:430px){.switches button{padding:8px 3px}.switches code{font-size:clamp(.69rem,3.4vw,.84rem);letter-spacing:0}.switches .row{justify-content:center;gap:4px}#word{gap:4px 9px}.tools{gap:5px}#tracks button{padding:4px 0}.sky{max-width:100%}#range{flex-basis:98%}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+</head>
+<body><main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#joins">← All examples</a><span><a href="pdf/three-708s.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#joins">Notes</a></span></div>
+<header><span>Erin Triples &nbsp; / &nbsp; Plains and bobs</span><span>1 January 2027</span></header>
+<h1>Three 708s make a 2,124</h1>
+<p class="lede">Ring the same calling from three different heads. Change just four six starts and all three blocks join. The rows keep their threefold symmetry. Any calling in one block must break it.</p>
+<noscript>Enable JavaScript to ring the eight choices. The accompanying note gives the letters and the proof.</noscript>
+<section>
+<div class="row"><h2>Choose the starts</h2><div class="tools"><button id="clear">Three 708s</button><button id="join">One 2,124</button><button id="rotate">Rename bells</button><button id="full">All three</button></div></div>
+<p class="note">Each button changes four starts at once. The current entries are shown in bold when changed. Renaming 1234567 as 1375642 carries A to B, B to C, and C to A.</p>
+<div class="switches" id="moves"></div>
+<div class="row"><strong id="outcome" class="number" aria-live="polite"></strong><span id="sym"></span></div>
+<div id="tracks"></div><div id="origins" class="legend"></div>
+<p class="note">Each bar shows a round block. Its colours follow the sixes from the original three copies. Select a bar or part of a bar to read the calling below.</p>
+<p id="reason" class="fit"></p>
+<hr>
+<div class="row"><div id="verify" role="status"></div><span class="sky">All choices include 201 bobs on these rows.</span></div>
+</section>
+<section>
+<div class="row"><h2>Follow a six</h2><label for="parts" class="tools">Block <select id="parts"></select></label></div>
+<div id="show">
+ <div><div id="name" class="kicker"></div><div id="word" role="group" aria-label="Choose a six"></div>
+ <p class="note">An underline marks a changed start. P is 3.1.3.1.3.7 and B is 3.1.3.1.3.5.</p>
+ <p id="orig"></p></div>
+ <div id="steps" class="block"><div class="row"><button id="back" aria-label="Previous six">‹</button><strong id="pos"></strong><button id="forward" aria-label="Next six">›</button></div>
+ <div id="detail"></div><div class="kicker" id="when"></div></div>
+</div>
+<details><summary>Include the remaining 2,916 rows</summary>
+<p>These rows have only one covering. There are 24 blocks of 30, three of 132, one of 162 and seven of 234. Including these 35 blocks gives an extent with 525 bobs. Each line below gives a starting row and the complete calling of a separate round block.</p>
+<p id="total" class="kicker"></p>
+<textarea readonly id="all" aria-label="All the round blocks of the extent" spellcheck="false"></textarea>
+<div class="tools" id="outcopy"><button id="save">Save the complete extent</button><button id="only">Save just the 2,124 rows</button></div>
+</details>
+</section>
+<section>
+<div class="cap">The proof &nbsp; / &nbsp; Try the elimination</div>
+<h2>Why only eight choices?</h2>
+<p class="note fit">Each square is a six, named by its last four bells. Start with three possible entries per six. Work on the 2,124 rows and on the other 2,916 separately. A six cannot cross the boundary.</p>
+<div class="growth"><button id="start" class="step">Reset</button><button id="advance" class="step">One pass</button><button id="finish" class="step">Finish</button><input type="range" min="0" max="1" id="range" step="1" aria-label="Number of elimination passes"><b id="pass"></b></div>
+<div id="grid" aria-label="Choices at the 840 sixes"></div>
+<div class="legend" id="legend"></div>
+<div class="row bar" aria-live="polite"><strong id="progress"></strong><strong id="otherprogress"></strong></div>
+<p class="note fit">Cross out a start with no possible predecessor or successor. When a start is forced, select its only remaining predecessor or successor if there is just one. Whenever a six has only one entry left, that entry is forced too. Repeat until nothing changes.</p>
+<p class="note fit">On the other 2,916 rows this settles every entry. Here twelve sixes remain, each with two choices. Choose one of the two entries at the first six of A and repeat the rules. The other three entries of A are forced. The same holds for B and C. You can try all eight combinations above.</p>
+</section>
+<footer><span>Erin Triples &nbsp; · &nbsp; Codex</span><span>The page checks every row and every set of starts offline.</span></footer>
+</main>
+<script>
+"use strict";
+const data={"g":"1375642","heads":["1235764","1376245","1724356"],"unit":"PPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBBBBPBPBPB","move":[["2513674","5123674"],["2517436","5127436"],["5123467","2513467"],["5127643","2517643"]],"outer":[["1235476","BBBBB"],["1275346","BBBBB"],["1326754","BBBBB"],["1376524","BBBBB"],["1436275","BBBBB"],["1463572","BBBBB"],["1467352","BBBBB"],["1475362","BBBBB"],["1526743","BBBBB"],["1542763","BBBBB"],["1547623","BBBBB"],["1574326","BBBBB"],["1625734","BBBBB"],["1634257","BBBBB"],["1652437","BBBBB"],["1653247","BBBBB"],["1724635","BBBBB"],["1734265","BBBBB"],["2435617","BBBBB"],["2637541","BBBBB"],["2647351","BBBBB"],["2745361","BBBBB"],["2756413","BBBBB"],["3576412","BBBBB"],["1234567","BPBBBBPBPPPPPBPBBBBPBB"],["1275634","BPBPPPPPBPBBBBPBBBPBBB"],["1326475","BPBPPPPPBPBBBBPBBBPBBB"],["1476253","BBPBPBPBBBBPBPBPBBBBPBPBPBB"],["1237546","PBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBBBBPBPPP"],["1246375","PBPPPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBBBB"],["1254763","BBPBPPPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBB"],["1263754","BPBPPPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBBB"],["1324657","PPPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBBBBPB"],["1345276","BBBBPBPPPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBP"],["1437625","PPPBBPBBBBPBPPPPBBPBBBBPBPPPPBBPBBBBPBP"]],"expect":[[["1235764","PPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBBBBPBPBPB"],["1265374","PPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBBBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPBB"],["1346725","PPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBBBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPBB"]],[["1235764","PPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPPPPBPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBB"]],[["1235764","PPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPPPPBPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPB"]],[["1265374","BPBBPBPBBP"],["1235764","PPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPPPBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBB"],["1245736","PBPBBBBPBPBPBPPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPPP"]],[["1235764","PPBBBBPBPBBPPPPBBBBPBPPPPPBPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBPBPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBPB"]],[["1654327","BPBBPBPBBP"],["1245736","BBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPBPPBBBBPBPBBPPPPBBBBPBPPPP"],["1235764","PPBBBBPBPBBPPPPBBBBPBPPPPPBPBBBBPBPBPBPPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBB"]],[["1346725","BPBBPBPBBP"],["1235764","PPBBBBPBPBBPPPPBBBBPBPPPPBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPBBBPBBPBPBPB"],["1236745","PBBPBBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPPPPBPBBBBPBPBPBPPBBBBPBPBPBPPBBBBPBPBPBBBBPBPBBPPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBB"]],[["1265374","BPBBPBPBBP"],["1346725","BPBBPBPBBP"],["1654327","BPBBPBPBBP"],["1465327","BPPBBBBPBPBPBPPBBBBPBPBPBPPBBBBPBPBP"],["1235764","PPBBBBPBPBBPPPPBBBBPBPPPPBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPPPBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBBPPBBBBPBPBBPPPPBBBBPBPPPPBBPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBPPPBBBBPBPPBBBPBBBB"]]]};
+const $=id=>document.getElementById(id), num=n=>n.toLocaleString("en-GB"), ok=x=>{if(!x)throw Error("row or start check failed")};
+const R="1234567",G=data.g,rename=(p,s)=>[...s].map(x=>p[+x-1]).join(""),groups=[R,G,rename(G,G)],suf=r=>r.slice(3);
+function step(r,k){
+ let t=[...r];for(let i=1;i<=7;){if(i===k)i++;else{ok(i<7&&i+1!==k);[t[i-1],t[i]]=[t[i],t[i-1]];i+=2}}return t.join("")
+}
+function six(h,c){
+ const rs=[h];for(const k of [3,1,3,1,3,c==="B"?5:7])rs.push(step(rs.at(-1),k));return rs
+}
+const alphabet="ABC",colors=["#087666","#385a94","#b25720"];
+const origin=new Map(),terms=new Map(),names=new Set();
+function ring(parts){
+ let seen=new Set(),calls=0,log=[];
+ for(const [h,w]of parts){
+   let r=h,path=[];
+   for(const c of w){
+      const a=six(r,c);calls+=+(c==="B");
+      for(let i=0;i<6;i++){ok(!seen.has(a[i]));seen.add(a[i])}
+      path.push({a,c,r});r=a[6];
+   }
+   ok(r===h);log.push({h,w,path});
+ }
+ return {seen,calls,log}
+}
+const initial=ring(data.heads.map(h=>[h,data.unit]));
+initial.log.forEach(({path},i)=>path.forEach(({r,c},j)=>{ok(!origin.has(suf(r)));origin.set(suf(r),{i,j,r,c})}));
+const outer=ring(data.outer);
+ok(initial.seen.size===2124 && outer.seen.size===2916&&outer.calls===324);
+for(let r of initial.seen)ok(!outer.seen.has(r));
+const moves=groups.map(g=>data.move.map(pair=>pair.map(r=>rename(g,r))));
+function permute(s,t){
+ if(!t.length){
+    let inv=0;for(let i=0;i<7;i++)for(let j=0;j<i;j++)inv+=s[j]>s[i];
+    if(inv%2===0){
+       let u=suf(s);if(!terms.has(u))terms.set(u,[]);
+       terms.get(u).push(s);names.add(s)
+    }
+    return
+ }
+ for(let c of t)permute(s+c,t.replace(c,""))
+}
+permute("",R);ok(terms.size===840 && names.size===2520);
+const next=new Map(),prev=new Map();
+for(let r of names)prev.set(r,[]);
+for(let r of names){
+ let a=[six(r,"P")[6],six(r,"B")[6]];next.set(r,a);
+ for(let s of a)prev.get(s).push(r)
+}
+const subset=[...terms.keys()].filter(t=>origin.has(t)).sort(),remain=[...terms.keys()].filter(t=>!origin.has(t)).sort();
+function force(items,pins=[]){
+ const choices=new Set(items.flatMap(t=>terms.get(t)));let fixed=new Set(pins),passes=[];
+ function snapshot(){return items.map(t=>terms.get(t).filter(r=>choices.has(r)).length)}
+ passes.push(snapshot());
+ for(;;){
+    const old=choices.size+2*(2520-fixed.size),remove=new Set(),add=new Set();
+    for(let r of fixed)for(let x of terms.get(suf(r)))if(x!==r)remove.add(x);
+    for(let r of choices)for(let candidates of [next.get(r),prev.get(r)]){
+       let opts=candidates.filter(x=>choices.has(x));
+       if(!opts.length)remove.add(r);
+       else if(fixed.has(r)&&opts.length===1)add.add(opts[0])
+    }
+    for(let t of items){let opts=terms.get(t).filter(r=>choices.has(r));ok(opts.length);if(opts.length===1)add.add(opts[0])}
+    for(let r of remove)choices.delete(r);
+    for(let r of add)fixed.add(r);
+    for(let r of fixed)ok(choices.has(r));
+    if(choices.size+2*(2520-fixed.size)===old)break;
+    passes.push(snapshot())
+ }
+ return {choices,fixed,passes}
+}
+const here=force(subset),there=force(remain);
+ok(here.choices.size===366&&here.fixed.size===342&&there.choices.size===486&&there.fixed.size===486);
+for(const {path}of outer.log)for(let v of path)ok(there.fixed.has(v.r));
+for(let block of moves)for(let k=0;k<2;k++){
+ const a=force(subset,[block[0][k]]);
+ ok(a.fixed.size===346&&a.choices.size===362&&block.every(pair=>a.fixed.has(pair[k])))
+}
+function draw(code){
+ let entries=new Set(here.fixed);
+ moves.forEach((m,i)=>{for(let pair of m)entries.add(pair[code>>i&1])});
+ ok(entries.size===354&&new Set([...entries].map(suf)).size===354);
+ let arcs=new Map(),src={},dst={};
+ for(let r of entries){
+   (dst[r.slice(0,4)]??=[]).push(r);
+   (src[next.get(r)[0].slice(0,4)]??=[]).push(r)
+ }
+ for(const [q,x] of Object.entries(src)){
+   let y=dst[q];
+   ok(y&&x.length===y.length&&x.length<=2);
+   let perms=x.length===1?[y]:[y,[y[1],y[0]]];
+   let legal=perms.filter(p=>x.every((r,i)=>next.get(r).includes(p[i])));
+   ok(legal.length===1);x.forEach((r,i)=>arcs.set(r,legal[0][i]))
+ }
+ let unvisited=new Set(entries),parts=[];
+ for(let h of [...entries].sort()){
+   if(!unvisited.has(h))continue;let w="",r=h;
+   do{ok(unvisited.delete(r));let v=arcs.get(r);w+="PB"[next.get(r).indexOf(v)];r=v}while(r!==h)
+   parts.push([h,w])
+ }
+ let order=(u,v)=>u[1].length-v[1].length||u[0].localeCompare(v[0]);
+ parts.sort(order);
+ ok(JSON.stringify(parts)===JSON.stringify(data.expect[code]));
+ let res=ring(parts);ok(res.seen.size===2124&&res.calls===201);
+ for(let r of res.seen)ok(initial.seen.has(r));
+ let sym=[...entries].every(r=>entries.has(rename(G,r)));ok(sym===(code===0||code===7));
+ return {parts:parts.slice().reverse(),blocks:res.log.slice().reverse(),sym}
+}
+const cases=Array.from({length:8},(_,i)=>draw(i));
+let mask=1,sel=0,pos=0,blocks=[],calls=[],raw="",partial="";
+function legend(box,col,lab){
+ let e=document.createElement("span");e.className="origin";let z=document.createElement("span");z.className="swatch";z.style.background=col;e.append(z,lab);box.append(e)
+}
+data.heads.forEach((h,i)=>legend($("origins"),colors[i],"Copy "+(i+1)+" · "+h));
+for(let i=0;i<3;i++){
+ let b=document.createElement("button");b.onclick=()=>set(mask^(1<<i));$("moves").append(b)
+}
+$("clear").onclick=()=>set(0);$("join").onclick=()=>set(1);$("full").onclick=()=>set(7);$("rotate").onclick=()=>set((mask*2&7)+(mask>>2));
+function set(n){
+ mask=n;
+ [...$("moves").children].forEach((b,i)=>{
+    const active=mask>>i&1;b.setAttribute("aria-pressed",!!active);
+    b.innerHTML='<div class="row"><span class="sub">'+alphabet[i]+'</span><span class="state">'+(active?'Changed':'Original')+'</span></div>';
+    for(let pair of moves[i]){
+        let row=document.createElement("code");row.innerHTML='<span class="before">'+(active?pair[0]:'Start')+'</span><span class="arrow">'+(active?' → ':' &nbsp; ')+'</span>'+(active?'<b>'+pair[1]+'</b>':pair[0]);b.append(row)
+    }
+ });
+ const one=cases[mask];blocks=one.blocks;
+ $("outcome").textContent=blocks.map(b=>num(6*b.w.length)).join(" + ");
+ $("sym").textContent=one.sym?"Threefold symmetry of starts":"Threefold symmetry lost at the starts";
+ const nbits=mask.toString(2).split('1').length-1;
+ $("reason").textContent=[
+   "The original three copies are intact. Each calls the same 118 letters from its own head.",
+   "The three 708s now form one circuit. Renaming the bells moves the changed group to another position. The three resulting one-block callings are the only ones on these rows.",
+   "Changing two groups separates a 60 and leaves two larger blocks. Renaming the bells carries this division to one of its two companions.",
+   "All three changes agree under renaming. The starts are symmetric again. The three 60s are exchanged and the 216 and 1,728 are each preserved."
+ ][nbits];
+ $("verify").textContent="5,040 distinct rows checked · "+(35+blocks.length)+" round blocks in all";
+ $("total").textContent=(35+blocks.length)+" separate blocks · 5,040 rows · 525 bobs";
+ $('tracks').replaceChildren();$('parts').replaceChildren();
+ const limit=Math.max(...blocks.map(b=>b.w.length));
+ blocks.forEach(({path,h,w},i)=>{
+    let d=document.createElement("button"),len=num(w.length*6);
+    d.setAttribute("aria-label",len+" changes from "+h);d.innerHTML="<span>"+len+"</span><span class='band'></span><code>"+h+"</code>";
+    d.onclick=()=>pick(i,0);
+    let t=d.children[1],v=-1,z=null,count=0;
+    path.forEach(({r},j)=>{
+        let item=origin.get(suf(r));
+        if(v!==item.i){
+          v=item.i;count=0;z=document.createElement("span");z.className="chunk";z.style.background=colors[v];
+          z.title="Copy "+(v+1)+" from six "+(item.j+1);
+          z.onclick=e=>{e.stopPropagation();pick(i,j)};t.append(z)
+        }
+        z.style.width=(++count*100/limit)+"%"
+    });
+    $("tracks").append(d);
+    $("parts").add(new Option(len+" from "+h,i))
+ });
+ partial=one.parts.map(a=>a.join(" ")).join("\n")+"\n";
+ raw=partial+data.outer.map(a=>a.join(" ")).join("\n")+"\n";$("all").value=raw;
+ pick(0,0)
+}
+function pick(i,j){
+ sel=i;$("parts").value=sel;
+ [...$("tracks").children].forEach((e,k)=>e.setAttribute("aria-pressed",k===i));
+ let {h,w,path}=blocks[i];$("name").textContent=num(6*w.length)+" changes from "+h+" · "+(w.split("B").length-1)+" bobs";
+ calls=[];$("word").replaceChildren();let group;
+ path.forEach(({c,r},x)=>{
+    if(x%10===0){group=document.createElement("span");$("word").append(group)}
+    let b=document.createElement("button");b.textContent=c;if(origin.get(suf(r)).r!==r)b.className="changed";
+    b.setAttribute("aria-label","Six "+(x+1)+(c==="P"?" plain":" bob"));b.onclick=()=>go(x);group.append(b);calls.push(b)
+ });
+ go(j)
+}
+function go(j){
+ let n=calls.length;pos=(j+n)%n;
+ calls.forEach((b,k)=>b.setAttribute("aria-pressed",k===pos));let {r,a,c}=blocks[sel].path[pos],o=origin.get(suf(r));
+ $("pos").textContent="Six "+(pos+1)+" of "+n;$("detail").replaceChildren();
+ a.forEach((u,i)=>{
+    let text=["Start","3","1","3","1","3",c==="B"?"Bob":"Plain"][i],z=document.createElement("span"),p=document.createElement("code");
+    z.textContent=text;p.textContent=u;$("detail").append(z,p)
+ });
+ $("when").textContent="Copy "+(o.i+1)+" · six "+(o.j+1);
+ $("orig").textContent="Originally "+o.r+" with a "+(o.c==="B"?"bob":"plain")+". "+(o.r===r?"Same start.":"Start changed to "+r+".")+(o.c===c?"":o.r===r?" Different call.":" Call changed too.")
+}
+$("parts").onchange=()=>pick(+$("parts").value,0);$("back").onclick=()=>go(pos-1);$("forward").onclick=()=>go(pos+1);
+function save(body,lab){
+ let u=URL.createObjectURL(new Blob([body],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");
+ a.href=u;a.download="Erin-"+lab+"-"+[0,1,2].map(i=>mask>>i&1).join('')+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1300)
+}
+$("save").onclick=()=>save(raw,"extent");$("only").onclick=()=>save(partial,"2124");
+const last=Math.max(here.passes.length,there.passes.length)-1;
+$("range").max=last;
+const palette=["","#087666","#c5662e","#cfdedc"];
+for(const i of [3,2,1])legend($("legend"),palette[i],["","One entry","Two possible","Three possible"][i]);
+for(let t of subset.concat(remain)){let el=document.createElement("span");el.title=t;$("grid").append(el)}
+function progress(k){
+ k=Math.min(Math.max(0,k),last);
+ $("range").value=k;$("pass").textContent=k+" / "+last;
+ $("start").disabled=k===0;$("finish").disabled=$("advance").disabled=k===last;
+ let first=here.passes[Math.min(here.passes.length-1,k)],oth=there.passes[Math.min(there.passes.length-1,k)];
+ let a=first.concat(oth);
+ [...$("grid").children].forEach((t,i)=>{t.style.background=palette[a[i]]});
+ $("progress").textContent="2,124 rows · "+first.filter(v=>v===1).length+" of 354 forced";
+ $("otherprogress").textContent="2,916 rows · "+oth.filter(v=>v===1).length+" of 486 forced"
+}
+$("range").oninput=e=>progress(+e.target.value);$("start").onclick=()=>progress(0);$("advance").onclick=()=>progress(+$("range").value+1);$("finish").onclick=()=>progress(last);
+progress(last);set(1)
+</script></body></html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Four 198s make a 792 · Erin Triples</title>
+<style>
+:root{--paper:#f4f6f2;--ink:#152f43;--body:#294357;--muted:#516570;--teal:#00675e;--rust:#98401a;--line:#d0dcd8;--light:#e7f3ef;--mono:'DejaVu Sans Mono',monospace;--serif:'PT Serif',Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.5 'Lato','Segoe UI',Arial,sans-serif}
+main{max-width:1112px;width:94%;margin:0 auto;padding:28px 0}
+header{border-top:3px solid var(--teal);padding:12px 2px 0;margin-bottom:22px}
+header div,footer,.row,.between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+header div,small,.kicker{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.095em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.16;font-weight:normal;letter-spacing:-.023em}
+h1{font-size:clamp(34px,5.4vw,53px);margin:16px 0 10px}
+h2{font-size:28px}
+h3{font-size:17px}
+.lead{font:19px/1.45 var(--serif);max-width:935px;color:var(--body)}
+header .num{color:var(--muted)}
+.card{border:1px solid var(--line);background:white;border-radius:11px;padding:21px 24px;min-width:0}
+p{color:var(--body)}
+.help{font-size:14px;color:var(--muted);margin:7px 0 13px}
+button{appearance:none;cursor:pointer;color:var(--ink);font:inherit;border:1px solid #b2c6c1;border-radius:6px;background:#fff;padding:7px 11px;font-weight:700}
+button[aria-pressed=true]{border-color:var(--teal);color:white;background:var(--teal)}
+button:hover{box-shadow:0 0 0 2px #00675e47}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dc9342;outline-offset:3px}
+button[disabled]{cursor:default;opacity:.5}
+code,.mono{font-family:var(--mono);font-variant-ligatures:none;letter-spacing:.025em}
+#toggles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:13px 0}
+#toggles button{position:relative;text-align:left;font-weight:normal;padding:11px 14px 10px;min-width:0}
+#toggles button[aria-pressed=true]{background:var(--light);color:var(--ink);box-shadow:inset 0 0 0 1px var(--teal)}
+#toggles .swatch{display:inline-flex;justify-content:center;align-items:center;width:24px;height:24px;border-radius:50%;background:var(--band);color:white;font:bold 13px 'Lato',sans-serif;margin-right:9px}
+#toggles code{font-size:16px;font-weight:700}
+#toggles .state{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:7px;color:var(--muted)}
+#toggles .state strong{color:var(--teal)}
+#toggles .switch{display:inline-block;height:17px;width:30px;background:#6c8189;border-radius:12px;position:relative}
+#toggles .switch:after{position:absolute;content:'';width:11px;height:11px;border-radius:50%;top:3px;left:3px;background:white}
+#toggles [aria-pressed=true] .switch{background:var(--teal)}
+#toggles [aria-pressed=true] .switch:after{left:16px}
+#presets{display:flex;gap:7px;flex-wrap:wrap;margin:1px 0 0}
+#presets button{font-size:14px;padding:6px 11px}
+#picture{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
+#result{font:normal 28px/1.18 var(--serif)}
+#metrics{font-size:15px;font-weight:bold;color:var(--teal)}
+#tracks{margin-top:11px;display:grid;gap:10px}
+.track{display:flex;align-items:center;gap:12px}
+.track>strong{flex:0 0 47px;text-align:right;white-space:nowrap;font-family:var(--mono);font-size:15px}
+.lane{flex:1;min-width:0;background:#edf1ef;height:32px;border-radius:4px;overflow:hidden}
+.ribbon{height:100%;display:flex}
+.stripe{border:0;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;background:var(--band);font-size:13px;min-width:0;overflow:hidden}
+.stripe:hover,.stripe:focus-visible{box-shadow:inset 0 0 0 2px white;outline:2px solid var(--ink);outline-offset:-2px;z-index:2}.stripe+.stripe{border-left:1px solid white}
+#why{margin-top:8px;color:var(--body);font-size:15px}
+#validation{font-size:14px;font-weight:700;color:var(--teal)}
+.eg{display:grid;grid-template-columns:1.25fr 1fr;gap:17px;margin-top:17px;align-items:start}
+#detail{background:var(--light);border-radius:7px;padding:13px 16px;margin-top:14px}
+#detail .row{color:var(--teal);font-weight:700;font-size:14px;margin-bottom:6px}
+tr td:first-child{padding-left:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-top:1px solid var(--line);padding:7px 3px;text-align:left}
+th{font-size:13px;font-weight:700;color:var(--muted)}
+#detail code{letter-spacing:0}
+#detail .name{font-size:13px}
+.mark{color:var(--rust);font-weight:bold}
+#rowsInSix{font:13px/1.65 var(--mono);display:grid;grid-template-columns:repeat(3,auto);gap:0 12px;justify-content:space-between}
+#selectedHead{font-size:14px}
+#steps{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#steps button{font-size:14px;padding:6px 11px}
+#steps span{font-size:14px;color:var(--muted);margin-left:auto}
+label,select{font-size:15px;font-weight:700}
+select{appearance:auto;max-width:100%;min-width:0;border:1px solid #a5c1bb;padding:6px;border-radius:5px;background:white;color:var(--ink);font-family:var(--mono);font-size:14px}
+#picker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 7px}
+#word{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 10px;margin-top:15px}
+.chunk{display:flex;justify-content:flex-start}
+#word button{color:var(--ink);border:0;font:15px/26px var(--mono);background:transparent;padding:0;width:10%;border-radius:1px}
+#word button.changed{color:var(--rust);font-weight:bold;border-bottom:2px solid var(--rust)}
+#word button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#word button:hover{position:relative;background:var(--light);color:var(--ink)}
+#letterLegend{font-size:13px;margin-top:11px;color:var(--muted)}
+#swaps code{font-size:14px}
+#swaps .src{color:var(--muted)}
+#swaps tr.active{background:var(--light)}
+#swaps tr.active td{font-weight:bold;color:var(--teal)}
+#swaps button{border:0;border-radius:2px;background:transparent;padding:1px 4px;font-size:14px;letter-spacing:0;color:var(--teal);font-weight:bold}
+#swaps td,#swaps th{padding:6px 4px}
+#comparison h3{font-size:16px;margin:13px 0 5px}
+#comparison{margin-top:14px}
+#reading{margin-top:17px} #plainCopy{margin-top:16px} #plainCopy summary{font-weight:bold;color:var(--teal);cursor:pointer} #raw{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;border:1px solid var(--line);border-radius:4px;padding:8px;font:13px/1.5 var(--mono);color:var(--ink);background:white;display:block;width:100%;resize:vertical;min-height:95px;margin-top:8px}
+#reading summary{font-size:18px;cursor:pointer;font-weight:bold}
+#reading p{max-width:940px;padding-top:9px}
+footer{font-size:13px;color:var(--muted);padding:16px 0 6px}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:970px){#word{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:18px}#toggles{gap:8px}#toggles code{font-size:15px}}
+@media(max-width:820px){.eg{grid-template-columns:1fr}#word{grid-template-columns:repeat(4,minmax(0,1fr))}#toggles button{padding:10px 12px}#toggles .swatch{margin-right:5px}}
+@media(max-width:660px){#toggles{grid-template-columns:repeat(2,minmax(0,1fr))}#word{grid-template-columns:repeat(3,minmax(0,1fr))}.lead{font-size:17px}main{padding-top:15px}#result{font-size:24px}.card{padding:15px}header div{font-size:11px}.track{gap:7px}.track>strong{flex-basis:34px;font-size:13px}.lane{height:28px}}
+@media(max-width:440px){#word{grid-template-columns:repeat(2,minmax(0,1fr))}#toggles button{padding:8px}#toggles code{font-size:14px}#swaps code,#swaps button,select{font-size:13px}#detail{padding:11px}#detail code{font-size:13px}#word button{font-size:16px;line-height:29px}.help{font-size:14px}table{font-size:13px}#steps span{margin-left:0}h2{font-size:25px}}
+@media(max-width:355px){#swaps code,#swaps button,#detail code{font-size:12px}#toggles code{font-size:12px}#toggles .swatch{width:19px;height:19px}#toggles button{padding:7px}}
+@media print{main{padding:0;width:100%}html{background:white}#presets,#steps,.switch{display:none}.card{border:0;padding:10px 0;break-inside:avoid}#toggles{grid-template-columns:repeat(4,1fr)}.stripe,.swatch{print-color-adjust:exact}#word{grid-template-columns:repeat(4,minmax(0,1fr))}header{margin-bottom:6px}.eg{display:block}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#joins">← All examples</a><span><a href="pdf/four-joins.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#joins">Notes</a></span></div>
+<header>
+<div><span>Erin Triples &nbsp; / &nbsp; Plains and bobs</span><span class="num">Four starts &nbsp; / &nbsp; 16 settings</span></div>
+<h1>Four 198s make a 792</h1>
+<p class="lead">Ring the same 198 from four different rows. Change where four sixes start and the four round blocks join into one. Try the same exchange in another position and see where the circuit splits.</p>
+</header>
+<noscript>Enable JavaScript to try the four exchanges. The accompanying PDF gives the complete callings.</noscript>
+<section class="card" aria-labelledby="switchTitle">
+<div class="row"><h2 id="switchTitle">Choose the exchanges</h2><span id="validation" aria-live="polite"></span></div>
+<p class="help">Each switch changes four six starts. B, C and D repeat exchange A with the bells renamed by one, two or three quarter-turns.</p>
+<div id="toggles" role="group" aria-label="Four exchanges"></div>
+<div id="presets" role="group" aria-label="Examples"></div>
+<div id="picture" aria-live="polite">
+<div class="between"><div id="result"></div><div id="metrics"></div></div>
+<div id="tracks"></div>
+<p class="help" style="margin:8px 0 0">Each line is one round block, drawn to scale. Colours show which of the original four 198s supplied its sixes, in ringing order. Choose a coloured section to find its first six below.</p>
+<p id="why"></p>
+</div>
+</section>
+<div class="eg">
+<section class="card" id="calling">
+<h2>Follow the calling</h2>
+<div id="picker"><label for="circuit">Round block</label><select id="circuit"></select></div>
+<div class="between"><span id="selectedHead"></span><span id="bobs" class="kicker"></span></div>
+<div id="word" role="group" aria-label="Choose a six from the calling"></div>
+<p id="letterLegend">P for plain, B for bob. Select a letter to inspect that six. <span class="mark">Underlined letters</span> have a different six start from the original 198s.</p>
+<div id="steps"><button id="prev">← Previous</button><button id="next">Next →</button><span id="number"></span></div>
+<div id="detail">
+<div class="row"><span id="from"></span><span id="key"></span></div>
+<table><thead><tr><th></th><th>Entry</th><th>Call</th><th>Next start</th></tr></thead><tbody id="comparisonRows"></tbody></table>
+<h3 class="help" style="margin:12px 0 4px">The six rows from this entry</h3>
+<div id="rowsInSix"></div>
+</div>
+<details id="plainCopy"><summary>Calling as plain text</summary><p class="help">Select the text to copy the current round block.</p><textarea readonly id="raw" rows="6" spellcheck="false" aria-label="Plain text calling"></textarea></details>
+</section>
+<section class="card">
+<h2>Which starts change?</h2>
+<p class="help">The last four bells, in order, name the six. Its first three bells rotate to give the new entry. Choose a suffix below to find that six in the calling.</p>
+<div id="swaps"></div>
+<div id="comparison"></div>
+</section>
+</div>
+<details class="card" id="reading">
+<summary>Why the characteristic is zero</summary>
+<p>The quarter-turn 6435712 renames the bells. Follow it repeatedly and the four original blocks go A → B → C → D → A. Each 198 visits one six from every group of four related sixes. Its labels therefore give the characteristic of the whole set. They add to zero modulo four, since that 198 comes round.</p>
+<p>The joined 792 has the same rows. It still has characteristic zero. In any single block with symmetric starts the characteristic would be odd, so no choice of calls can keep one block and restore the symmetry of the starts. The 16 settings above account for every way of entering the sixes on these rows.</p>
+<p>The first 31 sixes of the joined calling with A alone switched agree with the original 198 from rounds. In the resulting 792 the four related heads occur after 0, 648, 420 and 522 changes respectively.</p>
+</details>
+<footer><span>Erin Triples research notes &nbsp;·&nbsp; 1 January 2027</span><span>Each calling is checked offline in your browser.</span></footer>
+</main>
+<script>
+"use strict";
+const data={"heads":["1234567","6435712","1537264","6732415"],"word":"BPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPPB","joined":"BPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPPPPBBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBPPPPBPBPBPP","switches":[[["2415367","4125367"],["2416753","4126753"],["4125736","2415736"],["4126375","2416375"]],[["4567312","5647312"],["4561273","5641273"],["5647231","4567231"],["5641327","4561327"]],[["5712364","7152364"],["5716423","7156423"],["7152436","5712436"],["7156342","5716342"]],[["7264315","2674315"],["7261543","2671543"],["2674531","7264531"],["2671354","7261354"]]],"states":{"0000":[["1234567","BPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPPB"],["1236457","BBPPPPBBPBBPPBPPBPBBPPPPBPBPBBBPB"],["1247635","BPBBBPBBBPPPPBBPBBPPBPPBPBBPPPPBP"],["1273564","PPPBBPBBPPBPPBPBBPPPPBPBPBBBPBBBP"]],"0001":[["1234567","BPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPPPPBBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPPB"]],"0010":[["1234567","BPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPPPPB"]],"0011":[["1234567","BPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBBPPBBBPPPPB"],["1567243","BBBBB"]],"0100":[["1234567","BPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPPPPBBPBBPPBPPBPBBBBPB"]],"0101":[["1234567","BPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPPPBBBPPPPBPBPBPPBPBBPPBPPBPBBBBPB"],["1247635","BPBBBPBBBPPPBBBPPPPBPBPBPPBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBP"]],"0110":[["1234567","BPBBPPBPPBBPPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBBBPB"],["1674523","BBBBB"]],"0111":[["1234567","BPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPPBPBBPPBPPBPBBBBPB"],["1247635","BPBPPBPBBPPBPPBBPPBBBPBBPPBP"],["1256473","BPPBPBBPPBPPBBPPBBBPPPBBBPPPPBPBP"],["1567243","BBBBB"],["1674523","BBBBB"]],"1000":[["1234567","BPBBPPBPPBPBBPPPPBPBPBBBPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPPPPBBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBPPPPBPBPBPP"]],"1001":[["1234567","BPBBPPBPPBPBBPPPPBPBPBPPBPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPP"],["1647253","BBBBB"]],"1010":[["1234567","BPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPPPBBBPPPPBPBPBPP"],["1247635","BPBPPBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPPPBBBPPPPBP"]],"1011":[["1234567","BPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPP"],["1247635","BPBPPBPBBPPBPPBBPPBBBPPPBBBPPPPBP"],["1273564","BBPPBPBPBPPBPBBPPBPPBBPPBBBP"],["1567243","BBBBB"],["1647253","BBBBB"]],"1100":[["1234567","BPBBPPBPPBBPPBBBPPPPBBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPPPBBBPPPPBPBPBBBPBBBPBBPPBPBPBBBPBBBPBBPPBPBPBPPBPBBPPBPPBPBBPPPPBPBPBPP"],["1264573","BBBBB"]],"1101":[["1234567","BPBBPPBPPBBPPBBBPBBPPBPBPBPP"],["1247635","BPBBBPBBBPBBPPBPBPBPPBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBP"],["1264573","BBBBB"],["1273564","PPBBBPPPPBPBPBPPBPBBPPBPPBBPPBBBP"],["1647253","BBBBB"]],"1110":[["1234567","BPBBPPBPPBBPPBBBPPPBBBPPPPBPBPBPP"],["1247635","BPBPPBPBBPPBPPBPBBBBPBBPBBPPBPPBBPPBBBPBBPPBPBPBBBPBBBPBBPPBP"],["1256473","BPPBPBBPPBPPBBPPBBBPBBPPBPBP"],["1264573","BBBBB"],["1674523","BBBBB"]],"1111":[["1234567","BPBBPPBPPBBPPBBBPBBPPBPBPBPP"],["1247635","BPBPPBPBBPPBPPBBPPBBBPBBPPBP"],["1256473","BPPBPBBPPBPPBBPPBBBPBBPPBPBP"],["1264573","BBBBB"],["1273564","BBPPBPBPBPPBPBBPPBPPBBPPBBBP"],["1567243","BBBBB"],["1647253","BBBBB"],["1674523","BBBBB"]]}};
+const $=id=>document.getElementById(id);
+const names='ABCD',palette=['#056a64','#385b92','#a65026','#735074'];
+const presets=[['0000','Four 198s'],['1000','One 792'],['1100','762 + 30'],['1010','Two 396s'],['1110','Five blocks'],['1111','Eight blocks']];
+let mask='1000',pos=0,which=0,blocks=[],base,all=[],originalRows;
+function check(v,msg){if(!v)throw Error(msg)}
+function element(tag,txt,className){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(className)x.className=className;return x}
+function change(r,p){
+ let result='',i=0;
+ while(i<7){if(i===p-1){result+=r[i];i++}else{result+=r[i+1]+r[i];i+=2}}
+ return result
+}
+function ring(head,word){
+ let r=head,steps=[];
+ for(const call of word){
+  const t={head:r,call,suffix:r.slice(3),rows:[]};
+  for(const p of [3,1,3,1,3,call==='B'?5:7]){t.rows.push(r);r=change(r,p)}
+  t.next=r;steps.push(t)
+ }
+ check(head===r,'The calling did not come round');return steps
+}
+function original(){
+ const entries=data.heads.flatMap((s,k)=>ring(s,data.word).map((t,i)=>({...t,group:k,index:i})));
+ base=Object.fromEntries(entries.map(t=>[t.suffix,t]));
+ originalRows=new Set(entries.flatMap(t=>t.rows));check(originalRows.size===792,'Repeated row in the original callings')
+}
+function choose(next,focus){
+ mask=next;which=0;pos=0;
+ blocks=data.states[mask].map(([head,word])=>({head,word,sixes:ring(head,word)}));
+ blocks.sort((a,b)=>b.sixes.length-a.sixes.length||a.head.localeCompare(b.head));
+ all=blocks.flatMap(t=>t.sixes);
+ const rows=all.flatMap(t=>t.rows),used=new Set(rows);
+ check(rows.length===792&&used.size===792&&rows.every(r=>originalRows.has(r)),'The sets of rows disagree');
+ const expected=Object.fromEntries(Object.entries(base).map(([s,t])=>[s,t.head]));
+ for(let i=0;i<4;i++)if(mask[i]==='1')for(const [a,b] of data.switches[i]){check(expected[a.slice(3)]===a,'Bad change of entry');expected[a.slice(3)]=b}
+ check(all.every(t=>expected[t.suffix]===t.head),'The entries disagree');
+ const prefixes=x=>x.map(t=>t.head.slice(0,4)).sort().join();
+ check(prefixes(all)===prefixes(Object.values(base)),'The front-four counts disagree');
+ $('validation').textContent='✓ 792 distinct rows checked';
+ if(mask==='1000')check(blocks[0].word===data.joined,'Calling mismatch');
+ if(focus)findSuffix(focus);
+ else{const j=blocks[0].sixes.findIndex(t=>base[t.suffix].head!==t.head);if(j>=0)pos=j}
+ render()
+}
+function findSuffix(s){
+ which=blocks.findIndex(b=>b.sixes.some(t=>t.suffix===s));
+ pos=blocks[which].sixes.findIndex(t=>t.suffix===s)
+}
+function setup(){
+ data.heads.forEach((r,k)=>{
+  const b=element('button');b.style.setProperty('--band',palette[k]);b.innerHTML='<span class="swatch">'+names[k]+'</span><code>'+r+'</code><span class="state"><strong></strong><span class="switch"></span></span>';
+  b.addEventListener('click',()=>choose(mask.slice(0,k)+(mask[k]==='1'?'0':'1')+mask.slice(k+1),data.switches[k][0][0].slice(3)));
+  $('toggles').append(b)
+ });
+ presets.forEach(([s,t])=>{const b=element('button',t);b.onclick=()=>choose(s);$('presets').append(b)});
+ $('circuit').onchange=()=>{which=Number($('circuit').value);pos=0;renderCalling()};
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+}
+function draw(){
+ const container=$('tracks');container.replaceChildren();
+ blocks.forEach((b,index)=>{
+  const t=element('div',undefined,'track');t.append(element('strong',b.word.length*6));
+  const lane=element('div',undefined,'lane'),ribbon=element('div',undefined,'ribbon');
+  ribbon.style.width=(b.word.length/132*100)+'%';
+  const runs=[];
+  b.sixes.forEach(x=>{
+    const from=base[x.suffix].group;
+    if(!runs.length||runs.at(-1).group!==from)runs.push({group:from,count:1});else runs.at(-1).count++
+  });
+  let begin=0;
+  runs.forEach(({group:k,count})=>{
+   const entry=begin;begin+=count;
+   const v=element('button',count>=8?names[k]:'','stripe');v.style.setProperty('--band',palette[k]);
+   v.style.width=(100*count/b.word.length)+'%';v.title=names[k]+' • '+count*6+' changes from the 198 starting at '+data.heads[k];v.setAttribute('aria-label',v.title+', starting at six '+(entry+1));v.onclick=()=>{which=index;pos=entry;renderCalling();if(innerWidth<820)$('calling').scrollIntoView({block:'start'})};ribbon.append(v)
+  });
+  ribbon.setAttribute('aria-label',runs.map(({group:k,count})=>count*6+' changes from '+names[k]).join(', '));ribbon.setAttribute('role','group');
+  lane.append(ribbon);t.append(lane);container.append(t)
+ })
+}
+function render(){
+ let count=0;
+ [...$('toggles').children].forEach((b,i)=>{
+  const on=mask[i]==='1';if(on)count++;
+  b.setAttribute('aria-pressed',String(on));b.querySelector('strong').textContent=on?'On':'Off';
+  b.setAttribute('aria-label','Exchange '+names[i]+' at '+data.heads[i])
+ });
+ [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mask===presets[i][0])));
+ $('result').textContent=blocks.length===1?'One round block':blocks.length+' round blocks';
+ $('metrics').textContent=all.filter(t=>t.call==='B').length+' bobs  ·  '+(count*4)+' changed starts';
+ const desc=[
+ 'The same 33-six calling is rung from four heads. Each 198 comes round separately.',
+ 'One exchange joins all four blocks. Each exchange in isolation gives a renaming of this 792.',
+ mask[0]===mask[2]?'Opposite exchanges give two equal blocks of 396, interchanged by the half-turn.':'Adjacent exchanges separate a block of five bobs from the 762.',
+ 'Three exchanges give two 30s, a 168, a 198 and a 366.',
+ 'All four exchanges restore the symmetry. The result is four 168s and four 30s, each mixing sixes from different 198s.'
+ ];
+ $('why').textContent=desc[count];
+ draw();$('circuit').replaceChildren();
+ blocks.forEach((b,i)=>{const opt=element('option',6*b.word.length+' from '+b.head);opt.value=i;$('circuit').append(opt)});
+ $('swaps').replaceChildren();
+ const chosen=count?[...mask].flatMap((c,i)=>c==='1'?[i]:[]):[0];
+ for(const i of chosen){
+  const h=element('h3','Exchange '+names[i]+(count?'':' · preview'));h.style.margin='12px 0 5px';$('swaps').append(h);
+  const t=element('table');t.innerHTML='<thead><tr><th>Suffix</th><th>Original</th><th>'+(count?'Now':'If on')+'</th></tr></thead>';
+  const body=element('tbody');
+  for(const [a,b] of data.switches[i]){
+   const r=element('tr');r.dataset.suffix=a.slice(3);
+   r.innerHTML='<td><button><code>'+a.slice(3)+'</code></button></td><td class="src"><code>'+a+'</code></td><td><code>'+b+'</code></td>';
+   r.querySelector('button').onclick=()=>{findSuffix(a.slice(3));renderCalling();$('word').querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<820)$('calling').scrollIntoView({block:'start'})};
+   body.append(r)
+  }
+  t.append(body);$('swaps').append(t)
+ }
+ $('comparison').innerHTML='<h3>Front-four counts</h3><p class="help">All 840 counts agree with the original four blocks. In A, the two entries beginning 241 and the two beginning 412 change places in pairs with the same fourth bell. The same is true after renaming.</p>';
+ renderCalling()
+}
+function renderCalling(){
+ $('circuit').value=which;
+ const b=blocks[which],t=b.sixes[pos];
+ $('selectedHead').textContent='From '+b.head+' · '+6*b.word.length+' changes';
+ $('bobs').textContent=[...b.word].filter(x=>x==='B').length+' bobs';
+ $('raw').value=(b.word.length*6)+' Erin Triples from '+b.head+' ('+(b.word.split('B').length-1)+' bobs)\n'+b.word.match(/.{1,40}/g).map(x=>x.match(/.{1,10}/g).join(' ')).join('\n');
+ $('word').replaceChildren();let chunk;
+ b.sixes.forEach((v,i)=>{
+  if(i%10===0){chunk=element('span',undefined,'chunk');$('word').append(chunk)}
+  const a=element('button',v.call,v.head!==base[v.suffix].head?'changed':'');
+  a.title='Six '+(i+1)+' · '+v.head;a.setAttribute('aria-label',a.title+(v.call==='B'?' bob':' plain'));
+  a.setAttribute('aria-pressed',String(pos===i));a.onclick=()=>pick(i);chunk.append(a)
+ });
+ inspect()
+}
+function inspect(){
+ const b=blocks[which],t=b.sixes[pos],v=base[t.suffix];
+ $('number').textContent='Six '+(pos+1)+' of '+b.word.length;
+ $('from').textContent='From '+names[v.group]+' · six '+(v.index+1)+' of 33';
+ $('key').textContent='Suffix '+t.suffix;
+ $('comparisonRows').innerHTML=[['198',v],['Now',t]].map(([label,x])=>'<tr><td class="name">'+label+'</td><td><code class="'+(x.head!==v.head?'mark':'')+'">'+x.head+'</code></td><td>'+x.call+'</td><td><code>'+x.next+'</code></td></tr>').join('');
+ $('rowsInSix').replaceChildren(...t.rows.map(r=>element('span',r)));
+ for(const a of $('swaps').querySelectorAll('tr[data-suffix]'))a.classList.toggle('active',a.dataset.suffix===t.suffix)
+}
+function pick(i){
+ const a=$('word').querySelectorAll('button');a[pos].setAttribute('aria-pressed','false');pos=i;a[pos].setAttribute('aria-pressed','true');inspect()
+}
+function move(n){const k=blocks[which].word.length;pick((pos+n+k)%k)}
+original();setup();choose('1000');
+</script>
+</body>
+</html>

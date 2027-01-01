@@ -1,6 +1,6 @@
 # Looking both ways at the two thirties
 
-[Two pages](../../pdf/paired-thirties.pdf) · [The common sixty](common-sixty.md) · [The 22 lists](two-thirties.md) · [Check the arithmetic](../../python/paired_thirties.py) · [Download](../../downloads/two-thirties.zip)
+[Turn the rows online](https://ianmccul.github.io/erin-triples/paired-thirties.html) · [Two pages](../../pdf/paired-thirties.pdf) · [The common sixty](common-sixty.md) · [The 22 lists](two-thirties.md) · [Check the arithmetic](../../python/paired_thirties.py) · [Download](../../downloads/two-thirties.zip)
 
 Why look only at what a six can lead to? Asking what it **came
 from** sometimes settles a bob that looking forwards would miss.

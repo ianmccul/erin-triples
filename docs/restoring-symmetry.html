@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restoring the symmetry · Erin Triples</title>
+<style>
+:root{--paper:#f5f6f1;--teal:#006961;--ink:#142f43;--rust:#994421;--warm:#fff1e6;--lite:#eaf5f2;--rule:#cedbd6;--muted:#4b616c;--serif:'PT Serif',Georgia,serif;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Lato',system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:30px 34px 42px}
+header{border-top:3px solid var(--teal);padding-top:13px}
+header .tag,.line,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.15;letter-spacing:-.023em}
+h1{font-size:clamp(35px,4.6vw,53px);margin:14px 0 11px}
+h2{font-size:27px;margin-bottom:11px}
+h3{font-size:17px}
+.lead{max-width:916px;font:19px/1.5 var(--serif)}
+.tag{font-size:11.5px;text-transform:uppercase;letter-spacing:.135em;color:var(--teal);font-weight:800}
+header .tag span:last-child{color:var(--muted)}
+code{font:.95em var(--mono)}
+p+p{margin-top:10px}
+button,select{border:1px solid #bbcfc8;border-radius:7px;background:white;color:var(--ink);padding:9px 13px;font:700 14px 'Lato',system-ui,sans-serif;cursor:pointer}
+select{max-width:100%}
+button:hover{background:#e7f4f0;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dd863f;outline-offset:3px}
+button:disabled{cursor:default;opacity:.55}
+.hot,.hot:hover{background:var(--teal);border-color:var(--teal);color:white}
+.hot:hover{background:#085852}
+.controls{justify-content:flex-start;gap:7px;margin:20px 0 15px}
+.controls button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.card{background:white;border-radius:14px;border:1px solid var(--rule);padding:23px 24px;min-width:0}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:stretch}
+main>.card{margin-top:16px}
+.note,footer{font-size:14.5px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+table{width:100%;border-spacing:0}
+td,th{text-align:center}
+th{font-size:13px;font-weight:bold;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+.choices{table-layout:fixed;margin:12px auto 0}
+.choices th:first-child{width:35%}
+.choices td:first-child{font:15px var(--mono)}
+.choices td{padding:3px}
+.choices th{line-height:1.3;padding-bottom:4px;color:var(--ink)}
+.choices th small{display:block;font-weight:normal;font-size:12px;color:var(--muted)}
+.choices button{min-height:33px;display:block;border-color:#c9d8d4;width:100%;padding:5px;font:700 16px var(--mono);background:#f2f7f4}
+.choices button[aria-pressed=true]{background:#156c64;color:white;border-color:#156c64}
+.choices button:hover{box-shadow:inset 0 0 0 2px #e3a356}
+.choices button.edit{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust)}
+.choices button.edit[aria-pressed=true]{background:#a74d24;color:white}
+.choices button.edit[aria-pressed=false]{background:var(--warm);color:var(--rust)}
+.choices tfoot th,.choices tfoot td{border-top:1px solid var(--rule);font:700 14px 'Lato',system-ui,sans-serif;padding:7px 0 0}
+.choices tfoot td{color:var(--teal);font:700 15px var(--mono)}
+.choices tfoot td.tie{color:var(--rust)}
+.result{display:flex;flex-direction:column}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 14px}
+.metric{padding:12px 15px;border-radius:9px;background:var(--warm);color:var(--rust);font-size:14px;line-height:1.35}
+.metric+div{background:var(--lite);color:var(--teal)}
+.num{font:normal 43px/1.15 var(--serif);display:block;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.fig{font:17px/1.5 var(--serif)}
+.sums{margin:12px 0 13px;line-height:1.6}
+.sums td,.sums th{padding:5px;border-bottom:1px solid #e3e9e6;font-variant-numeric:tabular-nums}
+.sums td:last-child{font-weight:700;color:var(--teal)}
+.sums td:first-child{font-weight:700}
+.ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:13px}
+.ops button:first-child{flex:1}
+.check{font-size:14px;color:var(--teal);font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px}
+.check:before{content:'✓';display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:white;background:var(--teal)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.eg{background:#f5f8f6;border:1px solid #d3e2dc;border-radius:10px;padding:12px 16px}
+.eg .line{gap:5px}
+.eg h3{font-size:14px}
+.eg td{font:14px var(--mono);padding:7px 0}
+.eg th{padding:10px 0 3px}
+.eg td+td{background:white;border-bottom:2px solid #f5f8f6}
+.eg td.moved{background:var(--warm);color:var(--rust)}
+.eg td:nth-child(3){color:var(--teal)}
+.eg .note{margin-top:8px;color:var(--ink)}
+.legend{color:var(--rust);font-weight:700}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}
+summary h2{display:inline;margin-left:7px;font-size:24px}
+details[open] summary{margin-bottom:15px}
+pre{background:#f3f6f3;border-radius:7px;padding:14px;white-space:pre-wrap;font:13.5px/1.65 var(--mono);overflow-wrap:anywhere;margin-bottom:0}
+footer{padding:17px 1px 3px}
+footer p{max-width:920px}
+@media(max-width:895px){main{padding:22px 18px 42px}.card{padding:18px}.grid{grid-template-columns:1fr 1fr}.choices th:first-child{width:37%}.controls button{padding:9px 11px}.choices td:first-child{font-size:14px}.metric{padding:10px}.lower{gap:18px}.choices th small{font-size:11px}.choices tfoot th{font-size:13px}}
+@media(max-width:755px){.grid,.lower{grid-template-columns:100%}.metric .num{font-size:36px}.lead{font-size:17px}.card{padding:18px}header .tag{gap:5px}.choices th:first-child{width:37%}.controls button{padding:9px 10px;font-size:13.5px}.choices button{min-height:37px}h2{font-size:24px}.metrics{margin-top:0}}
+@media(max-width:410px){main{padding:15px 10px 32px}.card{padding:15px 12px}.choices th,.choices tfoot th{font-size:12px}.choices td{padding:3px}.choices td:first-child{font-size:13.5px}.choices th small{font-size:11px}.eg{padding:12px 8px}.eg td{font-size:12.2px}.eg th{font-size:11.5px}.controls{gap:5px}.controls button{padding:9px}.metric{font-size:13px}.ops button{font-size:13px;padding:11px}.sums td,.sums th{font-size:13px}.check{font-size:12.4px;gap:4px}.tag{font-size:10px}pre{font-size:11.8px}}
+@media print{main{padding:0}.card{break-inside:avoid}.ops,.controls,#save{display:none}*{print-color-adjust:exact}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+<main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#starts">← All examples</a><span><a href="pdf/rows-and-starts.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#starts">Notes</a></span></div>
+<header>
+<div class="tag">Erin Triples &nbsp; / &nbsp; Plains and bobs<span>Forty round blocks</span></div>
+<h1>How many six starts have to change?</h1>
+<p class="lead">These forty blocks contain all 5,040 rows once. Renaming the bells by <code>2341657</code> carries each block’s rows onto another’s. Try changing the entries to the sixes, then find the shortest way back to symmetry.</p>
+</header>
+<div class="controls" aria-label="Examples">
+<button data-preset="0">The hardest case</button>
+<button data-preset="1">Only the 468s differ</button>
+<button data-preset="2">Two beside two</button>
+<button data-preset="3">One switch</button>
+<button data-preset="4">All agree</button>
+</div>
+<div class="grid">
+<section class="card">
+<h2>Choose the callings</h2>
+<p class="note">Read each line as one block. Change any 0 or 1. The number above each column tells you how many sixes change entry when you flip that switch.</p>
+<div id="picks"></div>
+<hr>
+<p class="note"><strong class="legend">Orange</strong> marks the switches to change. Keep a majority in each column. In a tie we use the first line of that group.</p>
+</section>
+<section class="card result">
+<h2>Compare, then restore</h2>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span id="diff" class="num"></span>sixes entered differently after renaming</div>
+<div class="metric"><span id="fix" class="num"></span>fewest entries to change to restore symmetry</div>
+</div>
+<p class="fig" id="why"></p>
+<table class="sums"><thead><tr><th>Blocks</th><th>Disagree</th><th>To change</th></tr></thead><tbody id="sum"></tbody></table>
+<p class="note" id="target"></p>
+<div class="ops"><button class="hot" id="apply">Restore symmetry</button><button id="undo">Undo</button></div>
+<div id="check" class="check"></div>
+</section>
+</div>
+<section class="card lower">
+<div>
+<h2>Look at one six</h2>
+<p class="fig">The same six rows can start in three places. The last four bells of the even start name that six. On these blocks at most two of the three entries are available.</p>
+<p class="note">Choose a suffix to see the entries made at that six and its three images. Rename each entry back to the first set of bell names to read its vote. The last column gives one nearest symmetric choice.</p>
+</div>
+<div class="eg">
+<div class="line"><h3>First suffix</h3><select id="pick" aria-label="First suffix"></select></div>
+<table><thead><tr><th>Entry</th><th>Vote</th><th>Restored entry</th></tr></thead><tbody id="entries"></tbody></table>
+<p class="note" id="voting"></p>
+</div>
+</section>
+<section class="card">
+<details id="words"><summary><h2>Ring all forty blocks</h2></summary>
+<div class="line"><p class="note">Start at the row shown and ring the word once. Each letter gives one six.<br>P means <code>313137</code> and B means <code>313135</code>. Spaces separate groups of ten.</p><button id="save">Save calling as text</button></div>
+<pre id="calling"></pre>
+</details>
+</section>
+<footer>
+<p><b>The worst case on the 34 known tables.</b> Among 64,150 labelled divisions whose blocks are permuted by this renaming, the most entries ever required to change is 44. “The hardest case” attains that bound. Every one of the 65,536 settings here rings each block on the same rows with the same counts of front fours. Only 32 settings agree all the way round under the renaming.</p>
+<p>Here a change of entry means ringing the same six from a different starting row. The calls and the order of ringing may change too. The renaming sends 1 to 2, 2 to 3, 3 to 4 and 4 to 1, swaps 5 and 6, and leaves 7 fixed.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=[[4, "1265743", {"000": "BPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPBBPPBBBBPPPBBPPPPPBBBBPPPBBPPBPPPPPPBBPBPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPBPBP", "001": "BPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPBBPPBBBBPPPBBPPPPPBBBBPPPBBPPBPPPPPPBBPBPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPBPBP", "010": "BPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPBBPPBBBBPPPBBPPPPPBBBBPPPBBPPBPPPPPPBBPBPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPBPBP", "011": "BPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPBBPPBBBBPPPBBPPPPPBBBBPPPBBPPBPPPPPPBBPBPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPBPBP", "100": "BPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPBBPPPPPPBPPBBPPPBBBBPPPPPBBPPPBBBBPPBBPBPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPBPBP", "101": "BPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPBBPPPPPPBPPBBPPPBBBBPPPPPBBPPPBBBBPPBBPBPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPBPBP", "110": "BPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPBBPPPPPPBPPBBPPPBBBBPPPPPBBPPPBBBBPPBBPBPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPBPBP", "111": "BPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPBBPPPPPPBPPBBPPPBBBBPPPPPBBPPPBBBBPPBBPBPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPBPBP"}], [2, "1246375", {"00": "PBPBPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPBPBPBPPBPBBPPBBBBPPPPPBBBPPPPPPBBPBPPBPB", "01": "PBPBPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPBPBPBPPBPBBPPBBPPBBBPPPPPBBPPPPBBPBPPBPB", "10": "PBPBPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPBPBPBPPBPBBPPPPBBPPPPPBBBPPBBPPBBPBPPBPB", "11": "PBPBPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPBPBPBPPBPBBPPPPPPBBBPPPPPBBBBPPBBPBPPBPB"}], [2, "1247356", {"-": "PPPBBPPPPPBBPP"}], [4, "1245367", {"-": "PBBPPPPPBBPPPP"}], [4, "1627435", {"-": "PPPPPPP"}], [4, "1237546", {"-": "BBBBB"}], [4, "1274653", {"-": "BBBBB"}], [4, "1362745", {"-": "BBBBB"}], [4, "1326754", {"-": "BBBBB"}], [4, "1576423", {"-": "BBBBB"}], [4, "1675243", {"-": "BBBBB"}]];
+const $=id=>document.getElementById(id);
+const R='1234567',G='2341657';
+const preset=['000 111 000 111 00 11','000 000 000 000 00 11','000 000 111 111 00 00','000 100 000 000 00 00','000 000 000 000 00 00'].map(s=>s.split(' '));
+const weights=[[4,4,8],[4,8]];
+const groups=[['678','A','B','C'],['468','D','E']];
+function turn(r,n=1){for(let j=0;j<n;j++)r=Array.from(r,x=>G[Number(x)-1]).join('');return r}
+function pn(r,k){let s='';for(let i=0;i<7;){if(i+1===k)s+=r[i++];else{s+=r[i+1]+r[i];i+=2}}return s}
+function require(x){if(!x)throw Error('Calling verification failed')}
+function ring(bits){
+ const rows=new Set(), starts=new Map(), blocks=[];
+ let calls=0;
+ for(let i=0;i<data.length;i++){
+  const [d,r,words]=data[i];
+  for(let j=0;j<d;j++){
+   const head=turn(r,j),word=words[i<2?bits[i*4+j]:'-'];
+   let x=head;
+   for(const a of word){
+    require(!starts.has(x.slice(3)));starts.set(x.slice(3),x);
+    calls+=Number(a==='B');
+    for(const k of [3,1,3,1,3,a==='P'?7:5]){
+     require(!rows.has(x));rows.add(x);
+     x=pn(x,k);
+    }
+   }
+   require(x===head);
+   blocks.push({head,word});
+  }
+ }
+ require(rows.size===5040&&starts.size===840&&calls===408&&blocks.length===40);
+ return {starts,blocks};
+}
+function solve(bits){
+ const entries=ring(bits);
+ let err=0,fix=0,parts=[],repair=[],targets=[];
+ for(let i=0;i<2;i++){
+  const d=data[i][0],a=bits.slice(4*i,4*i+d);
+  let newbits='',changes=0,delta=0;
+  for(let k=0;k<weights[i].length;k++){
+   const n=a.filter(b=>b[k]==='1').length;
+   const val=2*n===d?a[0][k]:String(2*n>d?1:0);
+   newbits+=val;
+   const w=weights[i][k];
+   changes+=w*Math.min(n,d-n);
+   delta+=w*a.filter((v,j)=>v[k]!==a[(j+1)%d][k]).length;
+  }
+  repair.push(...Array(d).fill(newbits));
+  targets.push(newbits);
+  parts.push([delta,changes]);err+=delta;fix+=changes;
+ }
+ const after=ring(repair);
+ let unequal=0,changed=0,lower=0;
+ for(const [s,r] of entries.starts){
+  unequal+=Number(entries.starts.get(turn(s))!==turn(r));
+  changed+=Number(after.starts.get(s)!==r);
+  require(after.starts.get(turn(s))===turn(after.starts.get(s)));
+  let a=[s,turn(s),turn(s,2),turn(s,3)];
+  if(a.every(t=>s<=t)){
+   const votes=a.map((t,i)=>turn(entries.starts.get(t),(4-i)%4));
+   lower+=4-Math.max(...votes.map(t=>votes.filter(x=>x===t).length));
+  }
+ }
+ require(err===unequal&&fix===changed&&fix===lower);
+ return {err,fix,parts,targets,entries,after,repair};
+}
+let bits=preset[0].slice(),historyStack=[],result;
+function build(){
+ $('picks').innerHTML=groups.map(([n,...names],i)=>{
+  const [d,r]=data[i];
+  return `<table class="choices"><thead><tr><th>${n} from</th>${names.map((l,j)=>`<th>${l}<small>${weights[i][j]} sixes</small></th>`).join('')}</tr></thead><tbody>${Array.from({length:d},(_,j)=>`<tr><td>${turn(r,j)}</td>${names.map((l,k)=>`<td><button id="b${4*i+j}${k}" data-line="${4*i+j}" data-col="${k}" aria-label="${l} on ${turn(r,j)}"></button></td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Common word</th>${names.map((l,k)=>`<td id="t${i}${k}"></td>`).join('')}</tr></tfoot></table>`
+ }).join('<hr>');
+ document.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{
+  let j=Number(b.dataset.line),k=Number(b.dataset.col),s=bits[j];
+  let v=bits.slice();v[j]=s.slice(0,k)+(s[k]==='1'?'0':'1')+s.slice(k+1);
+  change(v)
+ });
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>change(preset[Number(b.dataset.preset)]));
+ $('apply').onclick=()=>change(result.repair);
+ $('undo').onclick=()=>{if(historyStack.length){bits=historyStack.pop();show()}};
+ $('pick').onchange=details;
+ $('save').onclick=()=>{
+  const link=document.createElement('a');
+  const uri=URL.createObjectURL(new Blob([$('calling').textContent+'\n'],{type:'text/plain'}));
+  link.href=uri;link.download='erin-'+bits.join('-')+'.txt';link.click();
+  setTimeout(()=>URL.revokeObjectURL(uri),3000);
+ };
+ // One selectable representative per orbit with a choice of entry.
+ const x=ring(preset[4]).starts;
+ const z=ring('111 111 111 111 11 11'.split(' ')).starts;
+ let keys=[];
+ for(let k=0;k<2;k++){
+  const ix=k?4:0,r=data[k][1],w=data[k][2][preset[4][ix]];
+  let s=r;
+  for(const a of w){
+   let t=s.slice(3);
+   if(x.get(t)!==z.get(t)&&!keys.some(q=>[0,1,2,3].some(i=>turn(q[0],i)===t)))keys.push([t,groups[k][0]]);
+   for(const p of [3,1,3,1,3,a==='P'?7:5])s=pn(s,p);
+  }
+ }
+ require(keys.length===22);
+ $('pick').innerHTML=keys.map(([s,n])=>`<option value="${s}">${s} · ${n}</option>`).join('');
+}
+function change(v){
+ if(bits.join()===v.join())return;
+ historyStack.push(bits);if(historyStack.length>100)historyStack.shift();
+ bits=v.slice();show();
+}
+function details(){
+ const s=$('pick').value,original=result.entries.starts,after=result.after.starts;
+ const rows=[0,1,2,3].map(i=>{
+  const r=turn(s,i),entry=original.get(r);
+  return [entry,turn(entry,(4-i)%4),after.get(r)];
+ });
+ $('entries').innerHTML=rows.map(([r,v,a])=>`<tr><td>${r}</td><td class="${a===r?'':'moved'}">${v}</td><td>${a}</td></tr>`).join('');
+ const n=rows.filter(a=>a[0]!==a[2]).length;
+ $('voting').textContent=n?[null,'Three agree. Change the remaining entry.','Two votes each. Either entry works here if the whole switch follows it.'][n]:'All four entries already agree.';
+}
+function show(){
+ result=solve(bits);
+ $('diff').textContent=result.err;$('fix').textContent=result.fix;
+ $('check').textContent='5,040 distinct rows · 408 bobs · all 40 come round';
+ document.querySelectorAll('[data-line]').forEach(b=>{
+  const j=Number(b.dataset.line),k=Number(b.dataset.col),v=bits[j][k];
+  b.textContent=v;b.setAttribute('aria-pressed',v==='1');b.classList.toggle('edit',v!==result.repair[j][k]);
+ });
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',bits.join()===preset[Number(b.dataset.preset)].join()));
+ for(let i=0;i<2;i++)for(let j=0;j<weights[i].length;j++){
+  const curr=bits.slice(i*4,i*4+data[i][0]);
+  const v=$('t'+i+j);
+  v.textContent=result.targets[i][j];
+  let tie=2*curr.filter(a=>a[j]==='1').length===curr.length;
+  v.classList.toggle('tie',tie);
+ }
+ $('sum').innerHTML=result.parts.concat([[0,0]]).map(([x,y],j)=>`<tr><td>${['4 × 678','2 × 468','Other 34'][j]}</td><td>${x}</td><td>${y}</td></tr>`).join('');
+ let why=result.fix===0?'The renaming now preserves all the starts and the calls.':
+  result.err===88?'Each 678 disagrees with the next at 16 sixes. The two 468s differ at 12. Keep two of the 678s and one of the 468s, then change 32 + 12 entries.':
+  result.fix===result.err?'Equal settings sit beside each other. A switch can disagree at two boundaries yet need changing on two blocks.':
+  'Compare the four 678s cyclically. Each unequal pair of switches adds its weight. On the 468s a disagreement is counted in both directions.';
+ $('why').textContent=why;
+ $('target').textContent=`To agree, use ${result.targets[0]} on all four 678s and ${result.targets[1]} on both 468s. The other 34 blocks are unchanged.`;
+ $('apply').disabled=result.fix===0;
+ $('undo').disabled=historyStack.length===0;
+ $('calling').textContent=['5,040 rows of Erin Triples in 40 round blocks, 408 bobs','Settings '+bits.join(' ')+'   /   g = 2341657','P = 313137   B = 313135',''].concat(result.entries.blocks.map(({head,word},i)=>`${String(i+1).padStart(2,'0')}  ${head}  ${word.match(/.{1,10}/g).join(' ')}`)).join('\n');
+ details();
+}
+build();show();
+</script>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven 150s and the Fano plane · Erin Triples</title>
+<style>
+:root{--ink:#142f43;--body:#243e4c;--sea:#00675f;--rust:#98401a;--wash:#e7f5f0;--warm:#fff0e3;--rule:#c4d5d3;--dim:#44616e;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--body);font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1050px;padding:25px clamp(12px,3vw,35px) 50px;margin:auto}
+h1,h2,p,h3{margin:0}
+h1,h2{font-family:Georgia,serif;color:var(--ink);line-height:1.14;letter-spacing:-.022em}
+h1{font-size:clamp(2rem,4.8vw,3.06rem);margin:20px 0 9px}
+h2{font-size:1.52rem}
+header{display:flex;justify-content:space-between;font-size:.78rem;letter-spacing:.095em;font-weight:770;color:var(--sea);border-bottom:2px solid;padding:3px 0 10px;flex-wrap:wrap;gap:6px}
+.lead{color:var(--sea);font:1.22rem/1.5 Georgia,serif;max-width:48em}
+.small,footer{font-size:.9rem;color:var(--dim)}
+.mono,code,textarea{font: .95em/1.6 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;overflow-wrap:anywhere;font-variant-ligatures:none}
+code{color:var(--ink)}
+button,select{font:inherit;background:white;color:var(--ink);border:1px solid #89a9a7;border-radius:6px;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover{background:var(--wash)}
+button:focus-visible,summary:focus-visible,select:focus-visible,g:focus-visible{outline:3px solid #c36822;outline-offset:2px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#presets{margin:17px 0 14px}
+#presets button{font-size:.92rem;padding:6px 11px}
+#presets button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+#meter{background:var(--ink);color:white;display:flex;flex-wrap:wrap;align-items:center;gap:9px 24px;padding:16px 20px;border-radius:7px}
+#meter b{font:bold 1.58rem/1.25 Georgia,serif;margin-right:auto}
+#meter span{color:#dbefec;font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:.92fr 1.13fr;gap:16px;margin:16px 0}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:clamp(14px,2vw,24px);min-width:0}
+.card p{margin-top:8px}
+svg{display:block;width:100%;max-width:347px;margin:8px auto 3px}
+svg text{fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-weight:750;font-size:16px;pointer-events:none}
+g[role=button]{cursor:pointer}
+.line{stroke:#829b9e;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.line.on{stroke:var(--rust);stroke-width:4;stroke-dasharray:none}
+.line.peek{stroke:var(--sea);stroke-width:5}
+.point circle{fill:white;stroke:var(--ink);stroke-width:1.6}
+.point.on circle,.point:hover circle{fill:var(--sea);stroke:var(--sea)}
+.point.on text,.point:hover text{fill:white}
+.pale{background:var(--wash);color:var(--sea);padding:11px 14px;border-radius:5px;font-size:.94rem}
+.gridline{display:grid;grid-template-columns:1fr 1.45fr .89fr;gap:4px;align-items:center}
+#toggles{display:grid;gap:5px}
+#toggles button{padding:8px 10px;text-align:left;font-size:.95rem;width:100%;border-color:#b3cccd}
+#toggles button[aria-pressed=true]{background:var(--warm);color:var(--rust);border-color:#b77757}
+#toggles b{text-align:right}
+#toggles .mono{letter-spacing:.06em}
+.cols{font-size:.8rem;color:var(--dim);font-weight:660;padding:10px 11px 6px}
+.cols span:last-child{text-align:right}
+#legend{color:var(--ink)}
+#tracks{display:grid;gap:7px;margin-top:14px}
+#tracks button{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;text-align:left;border-color:var(--rule)}
+#tracks .track{display:flex;flex:1;height:16px;min-width:125px;border-radius:3px;overflow:hidden}
+#tracks button[aria-pressed=true]{border-color:var(--sea);background:var(--wash)}
+#tracks strong{width:72px;text-align:right;font-weight:680}
+.numbers{display:flex;gap:7px;flex-wrap:wrap;font-size:.9rem}
+.numbers span{font-weight:720;color:white;border-radius:4px;min-width:1.5em;display:inline-block;text-align:center;margin-right:4px}
+.heading{margin-top:20px;margin-bottom:8px;justify-content:space-between}
+#word{display:flex;flex-wrap:wrap;gap:4px 2px;max-width:100%;margin-bottom:9px}
+#word button{border:0;border-bottom:4px solid;border-radius:0;padding:2px 3px;font-size:.98rem;min-width:1em;background:transparent;line-height:1.36}
+#word button.new{color:var(--rust);font-weight:bold;background:var(--warm)}
+#word button[aria-pressed=true]{background:var(--ink);color:white}
+#detail{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.94rem}
+#detail p{margin:0}
+#detail button{padding:4px 11px}
+#rows{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .65rem;margin:10px 0 0}
+#rows b{font-weight:400}
+#rows b:last-child{font-weight:700;color:var(--sea)}
+textarea{width:100%;resize:vertical;border:1px solid var(--rule);padding:10px;color:var(--ink);background:white}
+details{margin-top:16px}summary{cursor:pointer;color:var(--sea);font-weight:700}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid var(--rule);padding:5px 6px 5px 0}th{font-size:.82rem;color:var(--dim)}
+footer{margin-top:17px}
+@media(max-width:745px){.panels{grid-template-columns:1fr}.panels>section:first-child{display:grid;grid-template-columns:1fr 1fr;gap:.7em;align-items:center}.panels h2{grid-column:1/-1}.lead{font-size:1.13rem}}
+@media(max-width:520px){.panels>section:first-child{display:block}svg{max-width:236px}#meter{padding:12px;gap:4px 15px}#meter b{width:100%;font-size:1.33rem}#meter span{font-size:.9rem}#tracks .track{min-width:70px}#presets button{font-size:.85rem;padding:6px 9px}#toggles .mono{font-size:.87rem}header{font-size:.68rem}h2{font-size:1.38rem}.card{padding:12px}.gridline{grid-template-columns:.8fr 1.2fr .65fr}#circuit{font-size:.87rem}.cols{font-size:.73rem}#detail{font-size:.89rem}}
+@media print{#presets,.heading select,#detail,textarea,footer{display:none}body{background:white}.card{break-inside:avoid}.panels{display:grid;grid-template-columns:1fr 1fr}}
+.erin-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 15px;font:600 14px/1.38 system-ui,sans-serif}.erin-links a{display:inline-block;color:#00665e;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.erin-links span a+a{margin-left:18px}.erin-links a:focus-visible{outline:2px solid #a34121;outline-offset:3px}@media print{.erin-links{display:none}}
+</style>
+<main>
+<div class="erin-links" role="navigation" aria-label="Erin Triples"><a href="./index.html#patterns">← All examples</a><span><a href="pdf/seven-150s.pdf">PDF</a><a href="https://github.com/ianmccul/erin-triples/blob/main/notes/starts/rows-and-starts.md#patterns">Notes</a></span></div>
+<header><span>ERIN TRIPLES &nbsp; / &nbsp; PLAINS AND BOBS</span><span>SEVEN COPIES</span></header>
+<h1>Seven 150s and the Fano plane</h1>
+<p class="lead">Ring the same 150 from seven different heads. Each line joins three copies. Choose the three lines through any point to make a single 1,050.</p>
+<div id="presets" class="toolbar"></div>
+<div id="meter" aria-live="polite"><b id="lengths"></b><span id="activeCount"></span><span id="bobs"></span></div>
+<div class="panels">
+<section class="card"><h2>Choose a central copy</h2>
+<svg id="diagram" viewBox="0 0 338 310" role="group" aria-label="Fano plane. Choose any point to bob the three lines through it."></svg>
+<div>
+<p><b>Each point is a 150.</b> Each line is a Q-set, including the circle through 3, 4 and 6. Solid lines are bobbed.</p>
+<p id="reading" class="pale"></p>
+</div></section>
+<section class="card"><h2>Or switch individual Q-sets</h2>
+<p class="small">The four digits give the start of each destination row. The three copy numbers are in the order of calls 25, 6 and 22.</p>
+<div class="gridline cols"><span>Front four</span><span>Copies</span><span>Calls</span></div>
+<div id="toggles"></div>
+<p class="small" id="legend">In the first line, change the plains at call 25 of copy 0, call 6 of copy 1 and call 22 of copy 3 to bobs.</p>
+<p class="small">Every switch keeps all the six starts and adds or removes three bobs.</p>
+</section></div>
+<section class="card">
+<h2>Follow the ringing</h2>
+<p class="small" id="proof" role="status"></p>
+<div id="tracks"></div>
+<p class="small">The colours identify the original copies. Select a block or a letter to follow a particular six.</p>
+<div class="toolbar heading"><div class="numbers" id="key"></div><select id="circuit" aria-label="Select a round block"></select></div>
+<div id="word" class="mono"></div>
+<div id="detail"><button id="back" aria-label="Previous six">←</button><button id="forward" aria-label="Next six">→</button><p id="current"></p></div>
+<div class="mono" id="rows"></div>
+<details><summary>Copy the calling for this setting</summary><p class="small">One line per round block, beginning with its starting row. Read P as <code>3.1.3.1.3.7</code> and B as <code>3.1.3.1.3.5</code>.</p><textarea id="raw" aria-label="Calling for this setting" readonly rows="7"></textarea></details>
+</section>
+<section class="card" style="margin-top:16px">
+<h2>The original seven 150s</h2>
+<p>Ring <code id="unit"></code> from each of the seven heads. Copy 0 starts at rounds. To get the next head rename the bells by <code>2475631</code>.</p>
+<div id="heads" class="numbers" style="margin-top:10px"></div>
+<details><summary>Why exactly seven three-switch joins work</summary>
+<p>Every pair of copies lies on one line. With three lines through a point, the first switch joins three copies. Each remaining switch joins two untouched copies to the block already made. Without a common point, the three lines cover only six points. One 150 remains separate.</p>
+<p>Across all 128 settings, exactly 56 give one block. The seven with only three switches use 86 bobs each.</p>
+<table><thead><tr><th>Bobbed sets</th><th>Settings</th><th>One block</th><th>Bobs</th></tr></thead><tbody id="tally"></tbody></table>
+</details>
+</section>
+<footer>Erin Triples research notes &nbsp; / &nbsp; Codex &nbsp; / &nbsp; 1 January 2027. This is a true round block on part of the extent. The remaining rows cannot be filled separately by plains and bobs.</footer>
+</main>
+<script>
+const data={"heads":["1234567","2475631","4516372","5623714","6347125","3751246","7162453"],"word":"BBBPPPPBPBPBPPPPBBBPBPPBP","triples":[[[0,25],[1,6],[3,22]],[[1,25],[2,6],[4,22]],[[2,25],[3,6],[5,22]],[[3,25],[4,6],[6,22]],[[4,25],[5,6],[0,22]],[[5,25],[6,6],[1,22]],[[6,25],[0,6],[2,22]]],"joints":["1234","2475","4516","5623","6347","3751","7162"]};
+const $=x=>document.getElementById(x);
+const colours=['#183d55','#866324','#00766b','#9b4221','#665298','#a43666','#316591'];
+function assert(t){if(!t)throw Error('Failed to ring a true block')}
+function six(x,b){
+ const rows=[];
+ for(const k of [3,1,3,1,3,b==='B'?5:7]){
+  const a=[...x];rows.push(x);
+  for(let i=0;i<7;){if(i+1===k)i++;else{[a[i],a[i+1]]=[a[i+1],a[i]];i+=2}}
+  x=a.join('')
+ }
+ return [x,rows]
+}
+const original=new Map(),base=new Set();
+data.heads.forEach((head,i)=>{
+ let r=head;
+ Array.from(data.word).forEach((c,j)=>{
+   const [p,rows]=six(r,c);original.set(r,{i,j:j+1,c});r=p;
+   for(const x of rows)base.add(x)
+ });
+ assert(r===head);
+});
+assert(original.size===175&&base.size===1050);
+function circs(mask){
+ const changes=new Map();
+ data.triples.forEach((a,j)=>{if(mask>>j&1)for(const [x,y] of a)changes.set(x+'/'+y,j)});
+ const left=new Set([...original.keys()].sort()),rows=new Set(),result=[];
+ while(left.size){
+  const h=left.values().next().value;
+  let r=h,w='';const path=[];
+  do{
+   assert(left.delete(r));
+   const {i,j,c}=original.get(r),line=changes.get(i+'/'+j);
+   const s=line===undefined?c:'B';assert(line===undefined||c==='P');
+   let [v,a]=six(r,s);
+   for(const x of a){assert(base.has(x)&&!rows.has(x));rows.add(x)}
+   path.push({i,j,s,r,v,line,a});w+=s;r=v
+  }while(r!==h);
+  result.push({h,w,path})
+ }
+ assert(rows.size===1050);
+ return result
+}
+const pts=[[169,196.36],[169,23],[18.86,283],[169,283],[93.93,153],[319.14,283],[244.07,153]];
+const paths=[[1,3],[1,2],[2,5],null,[4,5],[1,5],[2,6]];
+const lineMask=i=>data.triples.reduce((m,q,j)=>q.some(x=>x[0]===i)?m|1<<j:m,0);
+const presets=[['Seven copies',0],['Through 0',lineMask(0)],['Triangle',7],['All seven lines',127]];
+let mask=lineMask(0),blocks=[],pos=0,current=0;
+function graph(){
+ let svg='';
+ for(let i=0;i<7;i++){
+  const s=paths[i]?'path d="M'+pts[paths[i][0]].join(' ')+' L'+pts[paths[i][1]].join(' ')+'"':'circle cx="169" cy="196.36" r="86.64"';
+  svg+='<'+s+' class="line" id="line'+i+'"/>'
+ }
+ pts.forEach(([x,y],i)=>{
+  svg+='<g class="point" id="pt'+i+'" tabindex="0" role="button" aria-label="Through copy '+i+'" transform="translate('+x+' '+y+')"><circle r="16"/><text y="-1">'+i+'</text></g>'
+ })
+ $('diagram').innerHTML=svg;
+ pts.forEach((a,i)=>{
+   const el=$('pt'+i);el.onclick=()=>set(lineMask(i));el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.onclick()}}
+ })
+ presets.forEach(([s,i])=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>set(i);$('presets').append(b)});
+ const mark=i=>'<span style="background:'+colours[i]+'">'+i+'</span>';
+ $('unit').textContent=data.word;
+ $('heads').innerHTML=data.heads.map((h,i)=>'<code>'+mark(i)+h+'</code>').join('');
+ $('key').innerHTML=colours.map((c,i)=>mark(i)).join('');
+ data.triples.forEach((v,j)=>{
+   const b=document.createElement("button");b.className='gridline';
+   b.innerHTML='<span class="mono">'+data.joints[j]+'</span><span class="mono">'+v.map(([k])=>k).join(' · ')+'</span><b></b>';
+   b.onclick=()=>set(mask^(1<<j));
+   b.onmouseenter=b.onfocus=()=>$('line'+j).classList.add('peek');
+   b.onmouseleave=b.onblur=()=>$('line'+j).classList.remove('peek');
+   $('toggles').append(b)
+ });
+ const a=Array.from({length:8},()=>[0,0]);
+ for(let i=0;i<128;i++){const k=bits(i);a[k][0]++;a[k][1]+=Number(circs(i).length===1)}
+ assert(a.reduce((x,v)=>x+v[1],0)===56);
+ $('tally').innerHTML=a.map(([x,y],i)=>'<tr><td>'+i+'</td><td>'+x+'</td><td>'+y+'</td><td>'+(77+i*3)+'</td></tr>').join('')
+}
+function bits(n){return n.toString(2).split('1').length-1}
+function set(value){
+ mask=value;blocks=circs(value);
+ const through=pts.findIndex((p,i)=>lineMask(i)===mask);
+ for(let i=0;i<7;i++){
+   const on=Boolean(mask>>i&1);
+   $('line'+i).classList.toggle('on',on);$('pt'+i).classList.toggle('on',through===i);
+   $('pt'+i).setAttribute('aria-pressed',String(through===i));
+   const b=$('toggles').children[i];b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'BBB':'PPP'
+ }
+ presets.forEach((d,i)=>$('presets').children[i].setAttribute('aria-pressed',String(d[1]===mask)));
+ const n=bits(mask),m=blocks.length;
+ let explain;
+ if(through>=0)explain='Copy '+through+' meets the other six in pairs. The three switches join 3 copies, then 5, then all 7.';
+ else if(n===3)explain='These three lines miss a point. That 150 cannot have joined the other six.';
+ else if(!n)explain='Every 150 is still separate. Select a line to join three of them.';
+ else if(n===7)explain='Bobbing every Q-set gives three blocks. Remove any one line to join all three.';
+ else if(n===1||n===2)explain='Here '+(2*n+1)+' of the seven copies have joined. Each solid line adds two more.';
+ else explain=m===1?'All seven copies are now in one block. Only the calls have changed.':'Some calls have changed, but more than one block remains.';
+ $('reading').textContent=explain;
+ $('lengths').textContent=(m===1?'One true ':m+' blocks · ')+(m===1?'1,050':blocks.map(b=>6*b.w.length).sort((a,b)=>b-a).join(' + '));
+ $('activeCount').textContent=n+' bobbed Q-set'+(n===1?'':'s');
+ $('bobs').textContent=77+3*n+' bobs';
+ $('proof').textContent='Checked all 1,050 rows. Every block returns to its starting row. Highlighted letters are the new bobs.';
+ $('tracks').replaceChildren();
+ $('circuit').innerHTML='';
+ blocks.forEach(({h,w,path},j)=>{
+  const button=document.createElement('button');button.onclick=()=>select(j);
+  button.innerHTML='<code>'+h+'</code><span class="track">'+path.map(({i})=>'<span style="background:'+colours[i]+';flex:1"></span>').join('')+'</span><strong>'+6*w.length+'</strong>';
+  $('tracks').append(button);$('circuit').add(new Option(h+' · '+6*w.length+' changes',j))
+ });
+ select(0)
+}
+function select(j){
+ current=j;$('circuit').value=j;
+ [...$('tracks').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===current)));
+ const word=$('word');word.replaceChildren();
+ blocks[j].path.forEach(({i,s,line},k)=>{
+  const b=document.createElement('button');b.className='mono'+(line===undefined?'':' new');
+  b.title='Six '+(k+1)+' · copy '+i;b.textContent=s;b.style.borderColor=colours[i];b.onclick=()=>show(k);word.append(b)
+ });
+ $('raw').value=blocks.map(b=>b.h+' '+b.w).join('\n')+'\n';
+ show(0)
+}
+function show(n){
+ const {path}=blocks[current];
+ pos=(n+path.length)%path.length;
+ [...$('word').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pos)));
+ const {i,j,s,line,a,v}=path[pos];
+ $('current').textContent='Six '+(pos+1)+' · copy '+i+', call '+j+' · '+(s==='B'?'bob':'plain')+(line===undefined?'':' at '+data.joints[line]);
+ $('rows').innerHTML=a.concat(v).map(x=>'<b>'+x+'</b>').join('');
+}
+$('circuit').onchange=()=>select(Number($('circuit').value));
+$('back').onclick=()=>show(pos-1);$('forward').onclick=()=>show(pos+1);
+graph();set(mask)
+</script></html>

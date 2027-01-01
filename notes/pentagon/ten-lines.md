@@ -1,6 +1,6 @@
 # Draw any part of Wren’s pentagon
 
-[Illustrated note](../../pdf/ten-lines.pdf) · [Choosing the exits](../../pdf/ten-exits.pdf) · [Download the interactive pentagon](https://raw.githubusercontent.com/ianmccul/erin-triples/main/callings/ten-lines.html) · [All 284 callings](../../data/ten-lines.tsv) · [Complete ZIP](../../downloads/ten-lines.zip)
+[Draw on the pentagon online](https://ianmccul.github.io/erin-triples/ten-lines.html) · [Illustrated note](../../pdf/ten-lines.pdf) · [Choosing the exits](../../pdf/ten-exits.pdf) · [Download the interactive pentagon](https://raw.githubusercontent.com/ianmccul/erin-triples/main/callings/ten-lines.html) · [All 284 callings](../../data/ten-lines.tsv) · [Complete ZIP](../../downloads/ten-lines.zip)
 
 Put **1, 2, 6, 3, 4** round a pentagon. Draw any of its sides and
 diagonals. As long as you draw at least one line, you can have all
